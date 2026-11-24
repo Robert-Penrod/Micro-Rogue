@@ -4,6 +4,6 @@ public class UpgradeCountTextSetter : TMProSetter
 {
     private void Update()
     {
-        TextMesh.text = $"{DungeonManager.I.Data.UpgradeCount}";
+        TextMesh.text = $"{DungeonManager.I.MainDungeonData.UpgradeCount}";
     }
 }

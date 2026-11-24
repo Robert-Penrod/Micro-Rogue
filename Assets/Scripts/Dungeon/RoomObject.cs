@@ -43,18 +43,18 @@ public class RoomObject : MonoBehaviour
         }
 
         // Random Init
-        int seed = _dungeonManager?.Data?.GetSeed() ?? System.DateTime.Now.Ticks.GetHashCode();
+        int seed = _dungeonManager?.MainDungeonData?.GetSeed() ?? System.DateTime.Now.Ticks.GetHashCode();
         Random.InitState(seed);
         Utils.RandomSeed();
 
         // Room Shape
-        var biome = _dungeonManager?.Data.Biome;
+        var biome = _dungeonManager?.MainDungeonData.Biome;
         _wildsRoomShapes.SetActive(biome == DungeonManager.BiomeEnum.Forest);
         _undergroundRoomShapes.SetActive(biome == DungeonManager.BiomeEnum.Cave);
         _dungeonRoomShapes.SetActive(biome == DungeonManager.BiomeEnum.Dungeon);
 
         // Scale
-        transform.localScale = Random.Range(0.9f, 1.1f) * _dungeonManager.Data.Coordinate.y.Remap(1f, 15f, 1f, 1.125f) * Vector3.one;
+        transform.localScale = Random.Range(0.9f, 1.1f) * _dungeonManager.MainDungeonData.Coordinate.y.Remap(1f, 15f, 1f, 1.125f) * Vector3.one;
 
         // Props
         WeightedList<GameObject> biomePropTable = biome switch
@@ -67,8 +67,8 @@ public class RoomObject : MonoBehaviour
         if (biomePropTable != null && biomePropTable.Entries.Count > 0)
         {
             float propCount = Random.Range(1, 5) + Random.Range(1, 5); // 2d4
-            propCount *= _dungeonManager.Data.RunLoop.Remap(1f, 3f, 1f, 1.25f);
-            propCount *= ((int)_dungeonManager.Data.Biome).Remap(1f, 3f, 1f, 1.25f);
+            propCount *= _dungeonManager.MainDungeonData.RunLoop.Remap(1f, 3f, 1f, 1.25f);
+            propCount *= ((int)_dungeonManager.MainDungeonData.Biome).Remap(1f, 3f, 1f, 1.25f);
             for (int i = 0; i < propCount; i++)
             {
                 var propPrefab = biomePropTable.SelectItem();

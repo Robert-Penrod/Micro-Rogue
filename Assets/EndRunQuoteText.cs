@@ -23,7 +23,7 @@ public class EndRunQuoteText : TMProSetter
         string quoteString = GeneralQuotes;
 
         int runFloorCount = DungeonManager.I.GetLoopRoomCount();
-        int floor = DungeonManager.I.Data.Coordinate.y;
+        int floor = DungeonManager.I.MainDungeonData.Coordinate.y;
         float runPercent = (float)floor / runFloorCount;
         if (runPercent >= 1f)
         {

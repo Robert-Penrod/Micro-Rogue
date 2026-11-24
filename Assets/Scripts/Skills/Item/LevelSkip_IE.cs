@@ -10,7 +10,7 @@ public class LevelSkip_IE : ItemEffect
         if (!_hasApplied)
         {
             _hasApplied = true;
-            DungeonManager.I.Data.LevelSkip += LevelsToSkip;
+            //DungeonManager.I.Data.LevelSkip += LevelsToSkip;
         }
     }
 }

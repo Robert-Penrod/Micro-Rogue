@@ -109,8 +109,6 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     }
     void HandleSubmit()
     {
-        Debug.Log("Button Submitting!!");
-
         if (!CanSubmit) return;
         _pressTick += _pressTime;
         OnSubmit?.Invoke();

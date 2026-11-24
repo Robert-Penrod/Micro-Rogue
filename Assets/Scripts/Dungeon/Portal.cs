@@ -7,7 +7,7 @@ public class Portal : MonoBehaviour
     public int GemCost = 0;
     public bool IsEnterable => GemCost <= Player.PlayerData.Gems;
 
-    public int Level => 1 + DungeonData.LevelSkip;
+    //public int Level => 1 + DungeonData.LevelSkip;
     float _targetScale = 0.8f;
 
     [SerializeField] bool _sampleDataOnStart = false;
@@ -35,7 +35,7 @@ public class Portal : MonoBehaviour
 
     float _lerpRot;
 
-    [field: SerializeField] public DungeonManager.DungeonData DungeonData { get; private set; }
+    [field: SerializeField] public DungeonData DungeonData { get; private set; }
 
     private void Start()
     {
@@ -52,7 +52,7 @@ public class Portal : MonoBehaviour
         // Init on Start
         if(_sampleDataOnStart)
         {
-            SetData(new DungeonManager.DungeonData(DungeonData.Seed, DungeonData.Coordinate));
+            SetData(new DungeonData(DungeonData.DungeonSeed));
         }
         else
         {
@@ -68,7 +68,7 @@ public class Portal : MonoBehaviour
         SetData(DungeonData);
     }
 
-    public void SetData(DungeonManager.DungeonData data)
+    public void SetData(DungeonData data)
     {
         // Init
         this.DungeonData = data;
@@ -84,7 +84,8 @@ public class Portal : MonoBehaviour
         }
 
         // Level Color
-        Color lvlColor = Level switch
+        int level = 1;
+        Color lvlColor = level switch
         {
             1 => Color.white,
             2 => Color.HSVToRGB(0.62f, 0.7f, 1f), // 125 starting = 0.49
@@ -112,8 +113,8 @@ public class Portal : MonoBehaviour
         */
 
         // Level Text
-        _lvlText.gameObject.SetActive(Level != 1 && IsEnterable);
-        _lvlText.text = $"+{Level}";
+        _lvlText.gameObject.SetActive(level != 1 && IsEnterable);
+        _lvlText.text = $"+{level}";
 
         // Cost Text
         _costText.gameObject.SetActive(GemCost > 0);
@@ -122,7 +123,7 @@ public class Portal : MonoBehaviour
         // Sprites
         _spriteRends.ForEach(spriteRend =>
         {
-            if (Level == 1) spriteRend.color = _initColor[spriteRend];
+            if (level == 1) spriteRend.color = _initColor[spriteRend];
             else
             {
                 spriteRend.color = lvlColor.Alpha(spriteRend.color.a);
@@ -130,7 +131,7 @@ public class Portal : MonoBehaviour
         });
 
         // Size
-        _baseScale = 0.8f * Level.Remap(1f, 2f, 1f, 1.25f);
+        _baseScale = 0.8f * level.Remap(1f, 2f, 1f, 1.25f);
 
         // Icons
         _eliteIcon.SetActive(DungeonData.EliteTier == 1);

@@ -124,12 +124,12 @@ public class MusicManager : MonoBehaviour
             PlayAudio(_upgradeMusic);
         }
         // Encounter Defeated
-        else if(DungeonManager.I.IsEncounterOver && DungeonManager.I.Data.Coordinate.y != 0)
+        else if(DungeonManager.I.IsEncounterOver && DungeonManager.I.MainDungeonData.Coordinate.y != 0)
         {
             PlayAudio(_sneakMusic);
         }
         // Hub
-        else if(DungeonManager.I.Data.Coordinate.y == 0)
+        else if(DungeonManager.I.MainDungeonData.Coordinate.y == 0)
         {
             PlayAudio(_hubMusic);
         }
@@ -142,12 +142,12 @@ public class MusicManager : MonoBehaviour
                 PlayAudio(_sneakMusic);
             }
             // Boss
-            else if (DungeonManager.I.Data.IsBoss)
+            else if (DungeonManager.I.MainDungeonData.IsBoss)
             {
                 PlayAudio(_bossMusic);
             }
             // Elite
-            else if (DungeonManager.I.Data.EliteTier > 0)
+            else if (DungeonManager.I.MainDungeonData.EliteTier > 0)
             {
 
                 PlayAudio(_eliteMusic);

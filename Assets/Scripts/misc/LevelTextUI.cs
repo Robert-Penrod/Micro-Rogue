@@ -14,6 +14,6 @@ public class LevelTextUI : TMProSetter
 
     private void Update()
     {
-        TextMesh.text = DungeonManager.I.Data.RoomNumber.ToString();
+        TextMesh.text = DungeonManager.I.MainDungeonData.Coordinate.y.ToString();
     }
 }

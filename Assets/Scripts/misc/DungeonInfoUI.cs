@@ -29,18 +29,18 @@ public class DungeonInfoUI : MonoBehaviour
     void UpdateUI()
     {
         // Boss/Elite Images
-        _eliteimage.enabled = DungeonManager.I?.Data?.EliteTier > 0;
+        _eliteimage.enabled = DungeonManager.I?.MainDungeonData?.EliteTier > 0;
         _eliteimage.gameObject.SetActive(_eliteimage.enabled);
-        _bossImage.enabled = DungeonManager.I?.Data?.IsBoss ?? false;
+        _bossImage.enabled = DungeonManager.I?.MainDungeonData?.IsBoss ?? false;
         _bossImage.gameObject.SetActive(_bossImage.enabled);
-        _finalBossImage.enabled = DungeonManager.I?.Data?.IsFinalBoss ?? false;
+        _finalBossImage.enabled = DungeonManager.I?.MainDungeonData?.IsFinalBoss ?? false;
         _finalBossImage.gameObject.SetActive(_finalBossImage.enabled);
 
         // Tier
-        _runTierText.text = Utils.ToRomanNumeral((DungeonManager.I?.Data?.RunTier) ?? 0);
+        _runTierText.text = Utils.ToRomanNumeral((DungeonManager.I?.MainDungeonData?.RunTier) ?? 0);
 
         // Loop / Relic
-        int runLoopCount = DungeonManager.I?.Data?.RunLoop ?? 0;
+        int runLoopCount = DungeonManager.I?.MainDungeonData?.RunLoop ?? 0;
         bool hasCollectedRelic = DungeonManager.I?.GetHasCollectedRelic() ?? false;
         _relicObj.SetActive(!hasCollectedRelic);
         _loopObj.SetActive(hasCollectedRelic);

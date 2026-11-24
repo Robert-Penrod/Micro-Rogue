@@ -20,7 +20,7 @@ public class CombatEncounterObject : MonoBehaviour
 
     public void SpawnEncounter(float mult = 1f)
     {
-        if (DungeonManager.I.Data.Coordinate.y == 0)
+        if (DungeonManager.I.MainDungeonData.Coordinate.y == 0)
         {
             Destroy(this.gameObject);
             return;
@@ -28,37 +28,37 @@ public class CombatEncounterObject : MonoBehaviour
 
         List<Actor> newEnemiesList = new();
         _spawnNum++;
-        Random.InitState(DungeonManager.I.Data.GetSeed());
+        Random.InitState(DungeonManager.I.MainDungeonData.GetSeed());
 
-        var dungeonData = DungeonManager.I.Data;
+        var dungeonData = DungeonManager.I.MainDungeonData;
 
         // Init
 
         // CALCULATE BUDGET
-        float budget = PlayerManager.I.PlayerList.Count * (DungeonManager.I.Data.RoomNumber).ClampMin(0);
+        float budget = PlayerManager.I.PlayerList.Count * (DungeonManager.I.MainDungeonData.Coordinate.y).ClampMin(0);
 
         // nerf
         budget = (budget * 0.9f).ClampMin(1f);
 
         //budget += ((float)dungeonData.Biome).Remap(1f, 3f, 1f, 2f, false);
 
-        budget *= DungeonManager.I.Data.EliteTier > 0 ? 1.1f : 1f;
+        budget *= DungeonManager.I.MainDungeonData.EliteTier > 0 ? 1.1f : 1f;
 
         budget *= _isBoss ? 1.1f : 1f;
         budget *= _isFinalBoss ? 1.2f : 1f;
 
         //budget *= DungeonManager.I.Data.RunLoop.Remap(1f, 2f, 1f, 1.1f, false);
 
-        budget *= ((DungeonManager.I.Data.Coordinate.y - 1) % 10).Remap(0f, 9f, 1f, 1.1f);
+        budget *= ((DungeonManager.I.MainDungeonData.Coordinate.y - 1) % 10).Remap(0f, 9f, 1f, 1.1f);
 
-        budget *= DungeonManager.I.Data.RunLoop.Remap(1f, 2f, 1f, 1.15f, false).ClampMin(1f);
+        budget *= DungeonManager.I.MainDungeonData.RunLoop.Remap(1f, 2f, 1f, 1.15f, false).ClampMin(1f);
         budget *= DungeonManager.I.GetLootMult();
 
         budget *= mult;
 
-        budget += (DungeonManager.I.Data.EliteTier * 1f);
-        budget += 1f * (DungeonManager.I.Data.RunLoop - 1f);
-        budget += 0.25f * (DungeonManager.I.Data.RunTier - 1f);
+        budget += (DungeonManager.I.MainDungeonData.EliteTier * 1f);
+        budget += 1f * (DungeonManager.I.MainDungeonData.RunLoop - 1f);
+        budget += 0.25f * (DungeonManager.I.MainDungeonData.RunTier - 1f);
 
         budget = budget.ClampMin(1);
 
@@ -94,7 +94,7 @@ public class CombatEncounterObject : MonoBehaviour
         {
             float weight = enemyEntry.Weight;
 
-            var biomeMult = DungeonManager.I.Data.Biome switch
+            var biomeMult = DungeonManager.I.MainDungeonData.Biome switch
             {
                 DungeonManager.BiomeEnum.Forest => enemyEntry.Item.WildsAffinity,
                 DungeonManager.BiomeEnum.Cave => enemyEntry.Item.UndergroundAffinity,
@@ -124,7 +124,7 @@ public class CombatEncounterObject : MonoBehaviour
         if (Random.value < 0.5f) typeCount++;
         if (typeCount == 1 && Random.value < 0.5f) typeCount++;
         if (Random.value < 0.25f) typeCount *= 2;
-        typeCount += DungeonManager.I.Data.RunTier - 1;
+        typeCount += DungeonManager.I.MainDungeonData.RunTier - 1;
         for(int i = 0; i < typeCount && enemyTable.Entries.Count > 0; i++)
         {
             var selectedEntry = enemyTable.SelectAndRemoveEntry();
@@ -138,7 +138,7 @@ public class CombatEncounterObject : MonoBehaviour
         //if (DungeonManager.I.Data.IsElite) absoluteMax = (int)(absoluteMax * 1.5f);
         //if (_isBoss) absoluteMax = (absoluteMax / 2).ClampMin(1);
         //max = Mathf.Min((int)budget, absoluteMax);
-        var data = DungeonManager.I.Data;
+        var data = DungeonManager.I.MainDungeonData;
         int enemyCount = Random.Range(1, 1 + max);
         //if (enemyCount == 1) enemyCount = Random.Range(1, 1 + max);
         if (enemyCount == 1) enemyCount++;
@@ -156,7 +156,7 @@ public class CombatEncounterObject : MonoBehaviour
             if ((_isBoss || _isFinalBoss) && encounterCount == 0)
             {
                 // Final Boss
-                selectedTypeActor = _bossTable.Entries[((DungeonManager.I.Data.Coordinate.y-5) / 5) % _bossTable.Entries.Count].Item; // _bossTable.SelectItem();
+                selectedTypeActor = _bossTable.Entries[((DungeonManager.I.MainDungeonData.Coordinate.y-5) / 5) % _bossTable.Entries.Count].Item; // _bossTable.SelectItem();
                 Debug.Log("Selected Boss: " + selectedTypeActor.name);
             }
             else
@@ -198,7 +198,7 @@ public class CombatEncounterObject : MonoBehaviour
                 if (brain != null)
                 {
                     brain.Difficulty = 0.9f;
-                    brain.Difficulty *= DungeonManager.I.Data.RunTier.Remap(1f, 3f, 1f, 1.25f);
+                    brain.Difficulty *= DungeonManager.I.MainDungeonData.RunTier.Remap(1f, 3f, 1f, 1.25f);
                 }
             }
 
@@ -295,20 +295,8 @@ public class CombatEncounterObject : MonoBehaviour
 
     private void Start()
     {
-        int DungeonLength = DungeonManager.I.GetLoopRoomCount();
-        int prevY = DungeonManager.I.PreviousData.Coordinate.y;
-        int currY = DungeonManager.I.Data.Coordinate.y;
-        int normalizer = prevY / 5;
-        prevY -= 5 * normalizer;
-        currY -= 5 * normalizer;
-
-        Debug.Log($"prevY ({prevY}), currY ({currY})");
-
-        _isBoss = prevY < 5 && currY >= 5;
-        _isFinalBoss = prevY < DungeonLength && currY >= DungeonLength;
-        DungeonManager.I.Data.IsBoss = _isBoss;
-        DungeonManager.I.Data.IsFinalBoss = _isFinalBoss;
-        DungeonManager.I.OnDungeonDataChanged?.Invoke();
+        _isBoss = DungeonManager.I.MainDungeonData.IsBoss;
+        _isFinalBoss = DungeonManager.I.MainDungeonData.IsFinalBoss;
 
         LoadTables();
         SpawnEncounter();
@@ -323,14 +311,14 @@ public class CombatEncounterObject : MonoBehaviour
 
     private void FixedUpdate()
     {
-        var dungeonData = DungeonManager.I.Data;
+        var dungeonData = DungeonManager.I.MainDungeonData;
 
         // Wave Spawner
         if (!IsEncounterOver && _enemyList.Count > 0)
         {
             bool isPlayersDetected = _enemyBrainList.FindAll(enemyBrain => enemyBrain.State != "Idle").Count > 0;
             float reinforcementSpeed = isPlayersDetected ? 1f : 0.25f;
-            float reinforcementTime = 59f + (DungeonManager.I?.Data?.Coordinate.y ?? 0f);
+            float reinforcementTime = 59f + (DungeonManager.I?.MainDungeonData?.Coordinate.y ?? 0f);
 
             _spawnTick += reinforcementSpeed * Time.fixedDeltaTime;
             _spawnTime = reinforcementTime;// (_spawnNum).Remap(1f, 3f, reinforcementTime, reinforcementTime * 0.5f);
@@ -366,8 +354,8 @@ public class CombatEncounterObject : MonoBehaviour
 
             if(_isFinalBoss && !DungeonManager.I.GetHasCollectedRelic())
             {
-                var biome = DungeonManager.I.Data.Biome;
-                var tier = DungeonManager.I.Data.RunTier;
+                var biome = DungeonManager.I.MainDungeonData.Biome;
+                var tier = DungeonManager.I.MainDungeonData.RunTier;
                 DungeonManager.IncreaseMaxTier(biome);
                 DungeonManager.SetHasCollectedRelic(biome, tier);
                 Player.PlayerData.Relics += 1;
@@ -378,7 +366,7 @@ public class CombatEncounterObject : MonoBehaviour
                 this.DelayedInvoke(0.375f, () =>
                 {
                     var clip = _bossWinAudio;
-                    if (DungeonManager.I.Data.IsFinalBoss) clip = _finalBossWinAudio;
+                    if (DungeonManager.I.MainDungeonData.IsFinalBoss) clip = _finalBossWinAudio;
                     AudioSpawner.PlayAudio(clip);
                     _playedWinAudio = true;
                 });

@@ -30,8 +30,8 @@ public class ActorLootDropper : MonoBehaviour
         //Debug.Log("Looting: " + lootingLevel);
         dropCount *= 1f + 0.1f * lootingLevel;
 
-        if (DungeonManager.I.Data.IsBoss) dropCount *= 1.25f;
-        dropCount *= DungeonManager.I.Data.EliteTier.Remap(0, 1, 1, 1.125f);
+        if (DungeonManager.I.MainDungeonData.IsBoss) dropCount *= 1.25f;
+        dropCount *= DungeonManager.I.MainDungeonData.EliteTier.Remap(0, 1, 1, 1.125f);
 
         dropCount *= DungeonManager.I.GetLootMult();
 
@@ -75,7 +75,7 @@ public class ActorLootDropper : MonoBehaviour
 
     void DoSpawn()
     {
-        var selectedItem = ((DungeonManager.I.Data.IsBoss && Random.value < 0.2f) || (Random.value < 0.05f * DungeonManager.I.Data.EliteTier))? GemPrefab : LootPrefabTable.SelectItem();
+        var selectedItem = ((DungeonManager.I.MainDungeonData.IsBoss && Random.value < 0.2f) || (Random.value < 0.05f * DungeonManager.I.MainDungeonData.EliteTier))? GemPrefab : LootPrefabTable.SelectItem();
 
         int gemCuttingLevel = Player.GetUnlockedStringCount("Gem Cutting");
         //Debug.Log("Gem Cutting: " + gemCuttingLevel);

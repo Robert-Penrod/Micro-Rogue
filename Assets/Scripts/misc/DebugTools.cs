@@ -50,6 +50,7 @@ public class DebugTools : MonoBehaviour
         // Upgrade
         if(Input.GetKeyDown(KeyCode.U))
         {
+            /*
             if(Input.GetKey(KeyCode.LeftShift))
             {
                 DungeonManager.I.PreviousData = DungeonManager.I.Data;
@@ -60,6 +61,7 @@ public class DebugTools : MonoBehaviour
                 DungeonManager.I.PreviousData = DungeonManager.I.Data;
                 DungeonManager.I.PreviousData.EliteTier = 0;
             }
+            */
 
             if(!UpgradeManager.I.IsUpgrading)
             {
@@ -128,7 +130,7 @@ public class DebugTools : MonoBehaviour
         // Level Skip
         if(Input.GetKeyDown(KeyCode.N))
         {
-            DungeonManager.I.Data.UpgradeCount++;
+            DungeonManager.I.MainDungeonData.UpgradeCount++;
         }
 
         // Kill

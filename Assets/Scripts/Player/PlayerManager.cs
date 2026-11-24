@@ -202,7 +202,10 @@ public class PlayerManager : PersistantSingleton<PlayerManager>
         }
         OnPlayerJoin?.Invoke(player);
 
-        player.transform.position = Vector2.down * 100f;
+        this.DelayedInvoke(-1, () =>
+        {
+            player.Actor.transform.position = Vector2.down * 100f;
+        });
     }
 
     void OnPlayerLeft(PlayerInput playerInput)

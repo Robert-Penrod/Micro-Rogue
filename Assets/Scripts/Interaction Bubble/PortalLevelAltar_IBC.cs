@@ -27,7 +27,7 @@ public class PortalLevelAltar_IBC : IBC
         Player.PlayerData.Gems -= GetUpgradeCost();
         GetPortals().ForEach(portal =>
         {
-            portal.DungeonData.Coordinate.y += 1;
+            //portal.DungeonData.Coordinate.y += 1;
             portal.UpdateUI();
         });
         upgradeLevel++;

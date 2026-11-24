@@ -16,9 +16,9 @@ public class LevelPips : MonoBehaviour
     {
         DungeonManager.I.OnDungeonDataChanged += () =>
         {
-            SetLevel(DungeonManager.I.Data.Coordinate.y);
+            SetLevel(DungeonManager.I.MainDungeonData.Coordinate.y);
         };
-        SetLevel(DungeonManager.I.Data.Coordinate.y);
+        SetLevel(DungeonManager.I.MainDungeonData.Coordinate.y);
     }
 
     void SetLevel(int level)

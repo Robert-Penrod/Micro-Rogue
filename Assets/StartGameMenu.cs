@@ -88,7 +88,7 @@ public class StartGameMenu : MonoBehaviour
         {
             if (i >= 0 && !rightActive)
             {
-                Debug.Log("Selecting Left!");
+                //Debug.Log("Selecting Left!");
                 this.DelayedInvoke(-1, () =>
                 {
                     EventSystem.current.SetSelectedGameObject(_biomeLeft.gameObject);
@@ -96,7 +96,7 @@ public class StartGameMenu : MonoBehaviour
             }
             else if (i <= 0 && !leftActive)
             {
-                Debug.Log("Selecting Right!");
+                //Debug.Log("Selecting Right!");
                 this.DelayedInvoke(-1, () =>
                 {
                     EventSystem.current.SetSelectedGameObject(_biomeRight.gameObject);
@@ -137,18 +137,17 @@ public class StartGameMenu : MonoBehaviour
 
     void ScrollUpdate()
     {
-        DungeonManager.I.Data.Biome = GetSelectedBiome().BiomeType;
-        DungeonManager.I.Data.RunTier = SelectedTier;
+        DungeonManager.I.MainDungeonData.Biome = GetSelectedBiome().BiomeType;
+        DungeonManager.I.MainDungeonData.RunTier = SelectedTier;
         DungeonManager.I.UpdateBiomeTextures();
 
         int lootBonus = (int)((DungeonManager.I.GetLootMult() - 1f) * 100f);
-        Debug.Log(lootBonus);
         _infoText.text = lootBonus > 1? $"Loot: +{lootBonus}%" : string.Empty;
 
         _checkImage.enabled = DungeonManager.I.GetHasCollectedRelic();
 
         var selectedObject = EventSystem.current.currentSelectedGameObject;
-        Debug.Log("Selected: " + selectedObject.name + " " + selectedObject.activeInHierarchy);
+        //Debug.Log("Selected: " + selectedObject.name + " " + selectedObject.activeInHierarchy);
         if (selectedObject == null || !selectedObject.activeInHierarchy)
         {
             this.DelayedInvoke(-1, () =>

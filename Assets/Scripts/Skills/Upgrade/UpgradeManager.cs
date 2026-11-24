@@ -87,9 +87,9 @@ public class UpgradeManager : Singleton<UpgradeManager>
         var actorSkillList = skillSystem.SkillList;
 
         int maxSkillCount = 3;
-        if (DungeonManager.I?.Data == null) maxSkillCount = 1000;
-        else maxSkillCount += (DungeonManager.I.Data.Coordinate.y / 5);
-        maxSkillCount += DungeonManager.I.Data.RunTier - 1;
+        if (DungeonManager.I?.MainDungeonData == null) maxSkillCount = 1000;
+        else maxSkillCount += (DungeonManager.I.MainDungeonData.Coordinate.y / 5);
+        maxSkillCount += DungeonManager.I.MainDungeonData.RunTier - 1;
 
         bool hasDamageSkill = actorSkillList.Find(x => x.Stats.Damage.Value > 0) != null;
 

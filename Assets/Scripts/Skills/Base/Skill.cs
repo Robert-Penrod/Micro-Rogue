@@ -264,9 +264,9 @@ public class Skill : MonoBehaviour
         }
 
         // Intro nerfing
-        int floor = DungeonManager.I.Data.Coordinate.y;
-        int tier = DungeonManager.I.Data.RunTier;
-        var biome = DungeonManager.I.Data.Biome;
+        int floor = DungeonManager.I.MainDungeonData.Coordinate.y;
+        int tier = DungeonManager.I.MainDungeonData.RunTier;
+        var biome = DungeonManager.I.MainDungeonData.Biome;
         if (!Actor.IsPlayer() && floor <= 2 && tier == 1 && biome == DungeonManager.BiomeEnum.Forest)
         {
             cooldownMult *= floor.Remap(1f, 2f, 0.5f, 0.75f);

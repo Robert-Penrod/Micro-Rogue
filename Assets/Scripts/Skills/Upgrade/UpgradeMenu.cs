@@ -23,7 +23,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
 
     public int GetUpgradeCost()
     {
-        return 5 + DungeonManager.I.Data.Coordinate.y - 1;
+        return 5 + DungeonManager.I.MainDungeonData.Coordinate.y - 1;
     }
 
     protected override void Awake()

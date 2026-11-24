@@ -45,7 +45,7 @@ public class GameOverMenu : SimpleMenu
         string valueStrings = string.Empty;
 
         // Get Info
-        int floor = DungeonManager.I.Data.Coordinate.y;
+        int floor = DungeonManager.I.MainDungeonData.Coordinate.y;
         int gold = PlayerManager.I.PlayerList[0].Data.Gold;
         int gems = DungeonManager.I.RunInfoData.GemsCollected;
         float runTime = DungeonManager.I.RunInfoData.RunTime;

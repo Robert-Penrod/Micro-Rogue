@@ -20,7 +20,7 @@ public class DungeonFog : MonoBehaviour
         DungeonManager.I.OnDungeonDataChanged += () =>
         {
             //_spriteRend.enabled = DungeonManager.I.Data.Coordinate.y > 0;
-            Random.InitState(DungeonManager.I.Data.GetSeed());
+            Random.InitState(DungeonManager.I.MainDungeonData.GetSeed());
             _dungeonScaleMult = Random.Range(0.8f, 1f);
         };
     }
@@ -34,10 +34,10 @@ public class DungeonFog : MonoBehaviour
         if (UpgradeMenu.I.IsOpen) targetSize *= 1.25f;
 
         // Underground
-        if (DungeonManager.I?.Data?.Biome == DungeonManager.BiomeEnum.Cave) targetSize *= 0.75f;
+        if (DungeonManager.I?.MainDungeonData?.Biome == DungeonManager.BiomeEnum.Cave) targetSize *= 0.75f;
 
         // Hub
-        if(DungeonManager.I?.Data?.Coordinate.y <= 0)
+        if(DungeonManager.I?.MainDungeonData?.Coordinate.y <= 0)
         {
             targetSize *= 1.5f;
         }

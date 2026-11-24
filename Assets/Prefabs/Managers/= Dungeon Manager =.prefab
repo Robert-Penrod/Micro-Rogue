@@ -49,8 +49,10 @@ MonoBehaviour:
   _roomGeneratorPrefab: {fileID: 2854186638405631178, guid: 3697898c1a6b8334a94d62523c77d27d, type: 3}
   _encounterGeneratorPrefab: {fileID: 7529052086710301278, guid: bf3228c70a03c6e408693a2d71d5abe5, type: 3}
   _portalPrefab: {fileID: 4188905236096137848, guid: 10bd9cf1632146542998cff96dd27f73, type: 3}
+  CombatEncounter: {fileID: 0}
   _wallMat: {fileID: 2100000, guid: 906e4233ae90063409548ddd64f5e6bf, type: 2}
   _floorMat: {fileID: 2100000, guid: ef209b48ba7fbae4d89bbce8d9c1f631, type: 2}
+  IsGameOver: 0
   _portalFinishSound: {fileID: 0}
   WildsIcon: {fileID: -3405617218648237640, guid: ecfed98ba4829a54fa4055fac2ca8499, type: 3}
   UndergroundIcon: {fileID: 3583196725970279109, guid: ecfed98ba4829a54fa4055fac2ca8499, type: 3}
@@ -58,24 +60,27 @@ MonoBehaviour:
   _wildsData: {fileID: 11400000, guid: 89a3e199965d579438cbeec02d348ec6, type: 2}
   _undergroundData: {fileID: 11400000, guid: 298d3dbfa9ca2c1448fc4661e9ec66f8, type: 2}
   _dungeonData: {fileID: 11400000, guid: ea8d8f8a06307574fb22c6bd762ae06b, type: 2}
-  Data:
-    Seed: 0
+  RunInfoData:
+    GemsCollected: 0
+    RunTime: 0
+  MainDungeonData:
+    DungeonSeed: 0
+    RunTier: 1
+    Biome: 1
     Coordinate: {x: 0, y: 0}
-    Biome: 0
-    Tags:
-      _entries: []
-    IsElite: 0
-    IsBoss: 0
-    IsFinalBoss: 0
+    UpgradeCount: 1
+    EliteTier: 0
+    BossTier: 0
+    FinalBossTier: 0
   PreviousData:
-    Seed: 0
-    Coordinate: {x: 0, y: 0}
+    DungeonSeed: 0
+    RunTier: 0
     Biome: 0
-    Tags:
-      _entries: []
-    IsElite: 0
-    IsBoss: 0
-    IsFinalBoss: 0
+    Coordinate: {x: 0, y: 0}
+    UpgradeCount: 0
+    EliteTier: 0
+    BossTier: 0
+    FinalBossTier: 0
 --- !u!1 &3038512524374721657
 GameObject:
   m_ObjectHideFlags: 0

@@ -165,7 +165,7 @@ public class Actor : MonoBehaviour
             {
                 string s = upgradeString.ToLower().Trim();
 
-                Debug.Log("Upgrade String:" + s);
+               // Debug.Log("Upgrade String:" + s);
 
                 if (s.Equals("health"))
                 {

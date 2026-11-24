@@ -17,7 +17,7 @@ public class MapSelectionUI : MonoBehaviour
 
     void UpdateUI()
     {
-        var data = DungeonManager.I.Data;
+        var data = DungeonManager.I.MainDungeonData;
         TitleText.text = data.Biome.ToString();
         DescriptionText.text = data.Biome switch
         {
