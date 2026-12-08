@@ -24,6 +24,7 @@ public class SIE_Projectile : SIE, IPoolable
     [SerializeField] AudioClip _hitClip;
     [SerializeField] AudioClip _wallHitClip;
 
+
     // Stats
     float _speed => _skill.Stats.Speed.Value;
     float _hitboxDelay => Constants.SkillStats.HitboxDelay;
@@ -32,6 +33,7 @@ public class SIE_Projectile : SIE, IPoolable
     int _damage => (int)_skill.Stats.Damage.Value;
     float _lunge => _skill.Stats.Lunge.Value;
     float _piercePercent => _pierceCount.Remap(0f, _pierce, 0f, 1f);
+    float _size => _skill.Stats.Size.Value;
 
     Skill _skill;
 
@@ -58,8 +60,8 @@ public class SIE_Projectile : SIE, IPoolable
             _skillInstance.OnActivated += Launch;
             _skillInstance.OnEnd += () =>
             {
-                _rb.linearVelocity = Vector2.zero;
-                _rb.angularVelocity = 0f;
+                _rb.linearVelocity *= 0.25f;
+                _rb.angularVelocity *= 0.75f;
             };
 
             _skill = _skillInstance.Skill;
@@ -132,12 +134,22 @@ public class SIE_Projectile : SIE, IPoolable
         }
     }
 
+    private void Update()
+    {
+        if(_skillInstance.State == SkillInstance.SkillInstanceState.Activated)
+        {
+            float s = transform.localScale.x.Lerp(_size, 3f * Time.deltaTime);
+            transform.localScale = (s * Vector3.one).SetZ(1f);
+        }
+    }
+
     private void FixedUpdate()
     {
         if(_skill.Actor == null)
         {
             _skillInstance.State = SkillInstance.SkillInstanceState.End;
         }
+
 
         if (_attached && _rb != null)
         {
@@ -148,6 +160,13 @@ public class SIE_Projectile : SIE, IPoolable
             }
             _rb.linearVelocity = vel;
         }
+
+        /*
+        if(_attached && _rb != null)
+        {
+            _rb.position = _skill?.Actor?.Body?.position ?? _rb.position;
+        }
+        */
 
         if (_rb == null) return;
 
@@ -206,7 +225,7 @@ public class SIE_Projectile : SIE, IPoolable
             if (startupPierceMult > 0f) SlowProjectile(_wallSlowLerp);
         }
 
-        // Hitbox Delay Check
+        // Hitbox Delay Return
         if (!PassesHitboxDelay(col)) { return; }
         bool PassesHitboxDelay(Collider2D c)
         {
@@ -279,11 +298,11 @@ public class SIE_Projectile : SIE, IPoolable
             }
         }
         //.
-        void SlowProjectile(float lerp = 1f)
+        void SlowProjectile(float effectMag = 1f)
         {
             if (_rb == null) return;
-            _rb.linearVelocity *= 1f.Lerp(0.75f, lerp);
-            _rb.angularVelocity *= 1f.Lerp(0.875f, lerp);
+            //_rb.linearVelocity *= 1f.Lerp(0.75f, effectMag);
+            //_rb.angularVelocity *= 1f.Lerp(0.875f, effectMag);
         }
 
         // Knockback
@@ -301,7 +320,7 @@ public class SIE_Projectile : SIE, IPoolable
             hitBody.AddForce(7.5f * knockbackForce, ForceMode2D.Impulse); // 5f
 
             // Screen Shake
-            float screenShakeMult = 1f;
+            float screenShakeMult = 1.5f;
             float amp = Random.Range(0.2f, 0.3f);
             float freq = Random.Range(2.5f, 3.5f);
             if (hitActor != null) screenShakeMult *= damageDone.Remap(0f, 0.25f * hitActor.Stats.HealthMax.Value, 0.25f, 1f);

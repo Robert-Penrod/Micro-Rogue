@@ -26,6 +26,11 @@ public class DungeonInfoUI : MonoBehaviour
         UpdateUI();
     }
 
+    private void Update()
+    {
+        //UpdateUI();
+    }
+
     void UpdateUI()
     {
         // Boss/Elite Images
@@ -44,6 +49,6 @@ public class DungeonInfoUI : MonoBehaviour
         bool hasCollectedRelic = DungeonManager.I?.GetHasCollectedRelic() ?? false;
         _relicObj.SetActive(!hasCollectedRelic);
         _loopObj.SetActive(hasCollectedRelic);
-        _loopText.text = runLoopCount.ToString();
+        _loopText.text = (1+runLoopCount).ToString();
     }
 }

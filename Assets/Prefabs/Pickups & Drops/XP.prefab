@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 208135260577969270, guid: 39161d714c1dc0149aba621f45b6de26, type: 3}
+      propertyPath: Freq
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 658214836790497685, guid: 39161d714c1dc0149aba621f45b6de26, type: 3}
       propertyPath: m_Radius
       value: 0.2

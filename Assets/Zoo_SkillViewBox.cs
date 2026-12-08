@@ -4,14 +4,17 @@ using UnityEngine;
 public class Zoo_SkillViewBox : MonoBehaviour
 {
     [Header("Params")]
-    [SerializeReference] List<Skill> _skillToPreview;
+    [SerializeReference] List<Skill> _skillToPreview = new();
 
     [Header("Reference")]
     [SerializeField] ActorSkillSystem _skillSystem;
 
     private void OnValidate()
     {
-        this.gameObject.name = (_skillToPreview.Count > 0? _skillToPreview[0].name : string.Empty) + "_PreviewBox";
+        if (_skillToPreview.Count > 0 && _skillToPreview[0] != null)
+        {
+            this.gameObject.name = (_skillToPreview.Count > 0 ? _skillToPreview[0].name : string.Empty) + "_PreviewBox";
+        }
     }
 
     private void Start()

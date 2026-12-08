@@ -189,24 +189,30 @@ public class UnlockNodeButton : MonoBehaviour
             PlayAudio(unlocked ? _unlockSound : _errorSound);
         };
 
-        if(IsRoot)
+        // Propogate Cost
+        NodeData.GemCost = 2;
+        if (IsRoot)
         {
-            // Propogate Cost
-            List<UnlockNodeButton> children = new();
-            List<UnlockNodeButton> frontier = new(Children);
-            int depth = 2;
-            while (frontier.Count > 0)
+            this.DelayedInvoke(-1, () =>
             {
-                children.Clear();
-                foreach (UnlockNodeButton frontierNode in frontier)
+
+                List<UnlockNodeButton> children = new();
+                List<UnlockNodeButton> frontier = new(Children);
+                int depth = 2;
+                while (frontier.Count > 0)
                 {
-                    frontierNode.NodeData.GemCost = (int)2f.Pow(depth);
-                    children.AddRange(frontierNode.Children);
+                    children.Clear();
+                    foreach (UnlockNodeButton frontierNode in frontier)
+                    {
+                        int depthCost = (int)2f.Pow(depth);
+                        if (frontierNode.NodeData.GemCost < depthCost) frontierNode.NodeData.GemCost = depthCost;
+                        children.AddRange(frontierNode.Children);
+                    }
+                    frontier.Clear();
+                    frontier.AddRange(children);
+                    depth++;
                 }
-                frontier.Clear();
-                frontier.AddRange(children);
-                depth++;
-            }
+            });
         }
 
         Random.InitState(GetNodeId().GetHashCode());

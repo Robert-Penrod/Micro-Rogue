@@ -130,7 +130,16 @@ public class DebugTools : MonoBehaviour
         // Level Skip
         if(Input.GetKeyDown(KeyCode.N))
         {
-            DungeonManager.I.MainDungeonData.UpgradeCount++;
+            if (Input.GetKey(KeyCode.LeftShift))
+            {
+                DungeonManager.I.MainDungeonData.BossTier = DungeonManager.I.MainDungeonData.IsBoss ? 0 : 1;
+                DungeonManager.I.OnDungeonDataChanged?.Invoke();
+            }
+            else
+            {
+                DungeonManager.I.MainDungeonData.UpgradeCount++;
+                DungeonManager.I.OnDungeonDataChanged?.Invoke();
+            }
         }
 
         // Kill

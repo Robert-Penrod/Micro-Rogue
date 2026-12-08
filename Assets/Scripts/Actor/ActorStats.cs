@@ -5,7 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class ActorStats
 {
-    public enum ActorStatTypes { None = 0, MaxHealth = 10, Damage = 15, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
+    public enum ActorStatTypes { None = 0, MaxHealth = 10, Damage = 15, SkillRate = 17, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
 
     [SerializeField] int _health;
     public int Health
@@ -42,6 +42,7 @@ public class ActorStats
     public Stat StaticResist = new Stat("Static Resist", 0);
 
     public Stat Damage = new Stat("Damage");
+    public Stat SkillRate = new Stat("Skill Rate", 1f);
 
     public static string GetUnits(ActorStatTypes type)
     {
@@ -50,6 +51,7 @@ public class ActorStats
            ActorStatTypes.MaxHealth => "hp",
            ActorStatTypes.MoveSpeed => "m/s",
            ActorStatTypes.DodgeRate => "s",
+           ActorStatTypes.SkillRate => "/s",
             _ => "",
         };
     }
@@ -95,6 +97,8 @@ public class ActorStats
                 return FrostResist;
             case ActorStatTypes.StaticResist:
                 return StaticResist;
+            case ActorStatTypes.SkillRate:
+                return SkillRate;
             default:
                 return null;
         }

@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 2497229969752659803, guid: 5c02085eb5a964142b2cc49962151119, type: 3}
     - target: {fileID: 3054739362383696392, guid: 6884a758511154b4d89f426fb7cae957, type: 3}
       propertyPath: _dps
-      value: 3.75
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3054739362383696392, guid: 6884a758511154b4d89f426fb7cae957, type: 3}
       propertyPath: Description
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3054739362383696392, guid: 6884a758511154b4d89f426fb7cae957, type: 3}
       propertyPath: Stats.Damage.BaseValue
-      value: 10
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3054739362383696392, guid: 6884a758511154b4d89f426fb7cae957, type: 3}
       propertyPath: UpgradeList.Array.size

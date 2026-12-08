@@ -9,6 +9,9 @@ public class Actor : MonoBehaviour
 {
     public string GetName() => this.gameObject.name.Split("(")[0].Split("Variant")[0].Trim();
 
+    public bool IsActive = true;
+    public bool IsBoss = false;
+
     [Header("Info")]
     public int Tier = 0;
     [SerializeField] int _lvl;
@@ -56,14 +59,16 @@ public class Actor : MonoBehaviour
 
     // References
     public GameObject DeathDrop;
+    public GameObject BossDeathParticles;
     public AudioClip DeathClip;
     public Rigidbody2D Body { get; private set; }
     public ActorMoveController MoveController { get; private set; }
     public ActorSenses Senses { get; private set; }
     public ActorSkillSystem SkillSystem { get; private set; }
+    public ActorSFX SFX { get; private set; }
 
     // Events
-    public Action OnTakeDamage;
+    public Action<float> OnTakeDamage;
     public Action<SkillInstance> OnWasHit;
     public Action OnUpgrade;
     public Action OnDeath;
@@ -104,11 +109,13 @@ public class Actor : MonoBehaviour
     private void Awake()
     {
         DeathDrop.gameObject.SetActive(false);
+        BossDeathParticles.gameObject.SetActive(false);
         Body = GetComponent<Rigidbody2D>();
         _initialLinearDamping = Body.linearDamping;
         MoveController = GetComponent<ActorMoveController>();
         Senses = GetComponent<ActorSenses>();
         SkillSystem = GetComponentInChildren<ActorSkillSystem>();
+        SFX = GetComponent<ActorSFX>();
 
         // Init
         IsAlive = true;
@@ -154,18 +161,18 @@ public class Actor : MonoBehaviour
         _skillSystem = SkillSystem;
     }
 
-    private void Start()
+    public void InitUpgradeStrings()
     {
-        if(IsPlayer())
+        if (IsPlayer())
         {
             // Load
             //Debug.Log(Player.GetUnlockedString());
             string[] upgradeStrings = Player.GetUnlockedStringsArray();
-            foreach(string upgradeString in upgradeStrings)
+            foreach (string upgradeString in upgradeStrings)
             {
                 string s = upgradeString.ToLower().Trim();
 
-               // Debug.Log("Upgrade String:" + s);
+                // Debug.Log("Upgrade String:" + s);
 
                 if (s.Equals("health"))
                 {
@@ -174,36 +181,39 @@ public class Actor : MonoBehaviour
                     Stats.SetHealthPercent(1f);
                 }
 
-                if(s.Equals("defense"))
+                if (s.Equals("defense"))
                 {
                     Debug.Log("Defense Upgrade!");
                     Stats.Defense.BaseValue += 1;
                 }
 
-                if(s.Equals("speed"))
+                if (s.Equals("speed"))
                 {
                     Stats.MoveSpeed.BaseValue += 0.2f;
                 }
 
-                if(s.Equals("dodge"))
+                if (s.Equals("dodge"))
                 {
-                    Stats.DodgeRate.BaseValue += 0.1f; 
+                    Stats.DodgeRate.BaseValue += 0.1f;
                 }
 
-                if(s.Equals("evasion"))
+                if (s.Equals("evasion"))
                 {
                     Stats.Evasion.BaseValue += 1;
                 }
 
-                if(s.Equals("damage"))
+                if (s.Equals("damage"))
                 {
                     Stats.Damage.BaseValue += 0.1f;
                 }
 
-                if(s.Equals("trove"))
+                /*
+                var playerData = GetComponentInParent<Player>().Data;
+                if (s.Equals("trove") && playerData.Gold == 0)
                 {
-                    GetComponentInParent<Player>().Data.Gold += 50;
+                    playerData.Gold += 50;
                 }
+                */
             }
         }
     }
@@ -219,12 +229,23 @@ public class Actor : MonoBehaviour
         {
             this.DelayedInvoke(0.25f * Random.Range(0.9f, 1.1f), () =>
             {
-                // Death Drop
+                var pSystemList = new List<ParticleSystem>(DeathDrop.GetComponentsInChildren<ParticleSystem>());
+
+                // Death Drop / Boss Particles
                 DeathDrop.transform.SetParent(null);
                 DeathDrop.gameObject.SetActive(true);
-                var pSystemList = new List<ParticleSystem>(DeathDrop.GetComponentsInChildren<ParticleSystem>());
-                var p = DeathDrop.GetComponent<ParticleSystem>();
-                pSystemList.Add(p);
+
+                if(IsBoss)
+                {
+                    BossDeathParticles.transform.SetParent(null);
+                    BossDeathParticles.gameObject.SetActive(true);
+                    var bossDeathParticles = BossDeathParticles.GetComponent<ParticleSystem>();
+                    pSystemList.Add(bossDeathParticles);
+                }
+                var deathDropParticles = DeathDrop.GetComponent<ParticleSystem>();
+                pSystemList.Add(deathDropParticles);
+
+                
 
                 foreach(ParticleSystem pSystem in pSystemList)
                 {
@@ -249,7 +270,7 @@ public class Actor : MonoBehaviour
 
         OnDeath?.Invoke();
 
-        Debug.Log($"{this.gameObject.name} died");
+        //Debug.Log($"{this.gameObject.name} died");
     }
 
     public bool IsInUI { get; private set; }
@@ -462,7 +483,7 @@ public class Actor : MonoBehaviour
         // Do damage
         damage = (int)damage;
         Stats.Health -= (int)damage;
-        OnTakeDamage?.Invoke();
+        OnTakeDamage?.Invoke((int)damage);
 
         Sprite blockSprite = null;
         Color blockColor = Color.clear;
@@ -554,6 +575,12 @@ public class Actor : MonoBehaviour
 
         // Return
         return (int)damage;
+    }
+
+    internal void Kill()
+    {
+
+        Stats.Health = 0;
     }
 
     void PlayAudio(AudioClip clip)

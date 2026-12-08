@@ -73,7 +73,7 @@ public class Portal : MonoBehaviour
         // Init
         this.DungeonData = data;
         this._textMesh.text = $"{DungeonData.Coordinate.x}, {DungeonData.Coordinate.y}";
-        Debug.Log($"Setting Portal Data: {DungeonData.Coordinate.x}, {DungeonData.Coordinate.y}");
+        //Debug.Log($"Setting Portal Data: {DungeonData.Coordinate.x}, {DungeonData.Coordinate.y}");
 
         // Biome
         if (_biomeIcon != null)

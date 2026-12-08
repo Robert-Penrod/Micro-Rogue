@@ -205,7 +205,11 @@ public class Skill : MonoBehaviour
     #region Update / Cooldown
     private void FixedUpdate()
     {
+        if (!Actor.IsActive) return;
+
         float cooldownMult = 1f;
+
+        cooldownMult *= Actor.Stats.SkillRate.Value;
 
         // Temp Stats
         float activeSkillMult = 1f;

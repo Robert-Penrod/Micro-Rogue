@@ -21,7 +21,7 @@ public class SIE_E_Fade : SIE, IPoolable
         _skillInstance.OnEnd += () =>
         {
             _initAlpha = _colorController.Color.a;
-            if (_rb != null) _rb.linearVelocity *= 0f;
+            //if (_rb != null) _rb.linearVelocity *= 0f;
         };
     }
 

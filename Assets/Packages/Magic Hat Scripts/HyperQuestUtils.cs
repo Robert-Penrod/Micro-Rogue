@@ -372,6 +372,17 @@ public static class TypeExtensions
     /// <param name="y">New ending vaue.</param>
     /// <param name="doClamp">Whether or not to clamp the mapped value between x and y.</param>
     /// <returns></returns>
+    public static float Remap(this float value, float a, float b, float c, float x, float y, float z, bool doClamp = true)
+    {
+        if(value < b)
+        {
+            return value.Remap(a, b, x, y, doClamp);
+        }
+        else
+        {
+            return value.Remap(b, c, y, z, doClamp);
+        }
+    }
     public static float Remap(this int value, float a, float b, float x, float y, bool doClamp = true) => ((float)value).Remap(a, b, x, y, doClamp);
     public static float Remap(this float value, float a, float b, float x, float y, bool doClamp = true)
     {

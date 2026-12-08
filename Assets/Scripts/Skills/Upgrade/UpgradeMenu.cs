@@ -12,6 +12,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
     [SerializeField] Transform _actorPlatform;
     [SerializeField] GameObject _rarityFlipGFX;
     [SerializeField] Button _rerollButton;
+    [SerializeField] Button _stairButton;
     [SerializeField] GameObject _toggleObjects;
     List<SpriteRenderer> _upgradeBgSprite = new();
     Dictionary<SpriteRenderer, float> _upgradeBgAlphaInit = new();
@@ -21,9 +22,14 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
     public bool IsOpen { get; private set; }
     public Actor _actorToUpgrade;
 
-    public int GetUpgradeCost()
+    public int GetRerollCost()
     {
-        return 5 + DungeonManager.I.MainDungeonData.Coordinate.y - 1;
+        return 5 + DungeonManager.I.MainDungeonData.Coordinate.y;
+    }
+
+    public int GetStairsCost()
+    {
+        return 2 * GetRerollCost();
     }
 
     protected override void Awake()
@@ -74,20 +80,16 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
         }
     }
 
-    void RollUpgradeCards()
+    void UIUpdate()
     {
-        //Debug.Log("Rerolling");
-        float rarityFlip = (DungeonManager.I.PreviousData?.EliteTier > 0) ? 5f : 0f; 
-        float newSkillMult = (DungeonManager.I.PreviousData?.EliteTier > 0) ? 5f : 1f;
-        _rarityFlipGFX.SetActive(rarityFlip > 0);
-        SetUpgradeOptions(UpgradeManager.I.GetUpgradeOptions(_actorToUpgrade, rarityFlip: rarityFlip, newSkillMult: newSkillMult));
-
         bool canReroll = ActorCanReroll(_actorToUpgrade);
         _rerollButton.gameObject.SetActive(canReroll);
+        bool canBuyStairs = ActorCanByStairs(_actorToUpgrade);
+        _stairButton.gameObject.SetActive(canBuyStairs);
 
         var currentSelectedGameObject = EventSystem.current.currentSelectedGameObject;
 
-        if (currentSelectedGameObject == null || (!canReroll && currentSelectedGameObject == _rerollButton.gameObject))
+        if (currentSelectedGameObject == null || (!canReroll && currentSelectedGameObject == _rerollButton.gameObject) || (!canBuyStairs && currentSelectedGameObject == _stairButton.gameObject))
         {
             EventSystem.current.SetSelectedGameObject(_upgradeCardList[0].gameObject);
         }
@@ -95,23 +97,64 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
 
     public void BuyReroll()
     {
+        if (!ActorCanReroll(_actorToUpgrade)) return;
+
         if(_actorToUpgrade.IsPlayer())
         {
             var player = _actorToUpgrade.GetComponentInParent<Player>();
-            player.Data.Gold -= GetUpgradeCost();
+            player.Data.Gold -= GetRerollCost();
         }
 
         RollUpgradeCards();
     }
+    void RollUpgradeCards()
+    {
+        //Debug.Log("Rerolling");
+        bool doRarityFlip = (DungeonManager.I.PreviousData.EliteTier > 0) || DungeonManager.I.PreviousData.IsBoss || DungeonManager.I.PreviousData.IsFinalBoss;
+        float rarityFlip = doRarityFlip ? 5f : 0f;
+        float newSkillMult = doRarityFlip ? 5f : 1f;
+        _rarityFlipGFX.SetActive(rarityFlip > 0);
+        SetUpgradeOptions(UpgradeManager.I.GetUpgradeOptions(_actorToUpgrade, rarityFlip: rarityFlip, newSkillMult: newSkillMult));
 
-    public bool ActorCanReroll(Actor actor)
+        UIUpdate();
+    }
+
+    public void BuyStairs()
+    {
+        if (!ActorCanByStairs(_actorToUpgrade)) return;
+
+        if(_actorToUpgrade.IsPlayer())
+        {
+            var player = _actorToUpgrade.GetComponentInParent<Player>();
+            player.Data.Gold -= GetStairsCost();
+        }
+
+        DungeonManager.I.MainDungeonData.UpgradeCount++;
+
+        UIUpdate();
+    }
+
+    bool ActorCanByStairs(Actor actor)
+    {
+        if (actor == null) return false;
+
+        if (actor.IsPlayer())
+        {
+            var player = actor.GetComponentInParent<Player>();
+            return player.Data.Gold >= GetStairsCost();
+        }
+
+        return false;
+    }
+
+    bool ActorCanReroll(Actor actor)
     {
         if (actor == null) return false;
 
         if(actor.IsPlayer())
         {
             var player = actor.GetComponentInParent<Player>();
-            return player.Data.Gold >= GetUpgradeCost();
+            return player.Data.Gold >= GetRerollCost();
         }
 
         return false;

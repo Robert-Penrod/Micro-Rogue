@@ -30,7 +30,7 @@ public class GameOverMenu : SimpleMenu
                     // Gold -> Gem Conversion
                     PlayerManager.I.PlayerList.ForEach(player =>
                     {
-                        Player.PlayerData.Gems += player.Data.Gold / 20;
+                        //Player.PlayerData.Gems += player.Data.Gold / 20;
                         player.Data.Gold = 0;
                     });
                 }

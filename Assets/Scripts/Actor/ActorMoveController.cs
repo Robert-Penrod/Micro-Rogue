@@ -44,6 +44,12 @@ public class ActorMoveController : MonoBehaviour
 
     public void Ctrl_Move(Vector2 moveDir)
     {
+        if (!_actor.IsActive)
+        {
+            moveDir = Vector2.zero;
+            return;
+        }
+
         if (IsDodging) return;
 
         if(moveDir.sqrMagnitude < 0.01f)
@@ -55,6 +61,8 @@ public class ActorMoveController : MonoBehaviour
 
     public bool Ctrl_Dodge(Vector2 dodgeVector, float dodgeTimeMult = 1f)
     {
+        if (!_actor.IsActive) return false;
+
         // Dodge not cooled down || no move input
         if (DodgeCooldownPercent < 1f || MoveDir.sqrMagnitude < 0.01f) return false;
 
@@ -85,6 +93,8 @@ public class ActorMoveController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!_actor.IsActive) return;
+
         if(_actor.IsParalyzed)
         {
             _body.linearVelocity -= 1f * _body.linearVelocity * Time.fixedDeltaTime;
@@ -92,7 +102,7 @@ public class ActorMoveController : MonoBehaviour
         }
 
         // Param
-        float hopFactor = 1f;
+        float hopFactor = 1.25f;
 
         // Knockback
         if (KnockbackState > 0)
@@ -122,12 +132,12 @@ public class ActorMoveController : MonoBehaviour
         }        
         else if(MoveType == MoveTypeEnum.Hop)
         {
-            if(_hopTick < 1f) _hopTick += 0.666f * moveSpeed * Time.deltaTime / hopFactor;
+            if(_hopTick < 1f) _hopTick += 0.5f * moveSpeed * Time.deltaTime / hopFactor;
             if(_hopTick >= 1f && MoveDir.magnitude > 0.01f)
             {
                 _hopTick -= 1f;
                 _body.AddDecayForce(hopFactor * 0.25f * moveSpeed * MoveDir.normalized);
-                _body.AddDampForce(hopFactor * 1f * moveSpeed * MoveDir.normalized);
+                //_body.AddDampForce(hopFactor * 1f * moveSpeed * MoveDir.normalized);
             }
         }
     }

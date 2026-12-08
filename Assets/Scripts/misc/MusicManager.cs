@@ -26,7 +26,7 @@ public class MusicManager : MonoBehaviour
     List<AudioClip> _sneakMusicClips;
     AudioSourceLerper _sneakMusic;
 
-    float _musicVol = 0.2f;
+    float _musicVol = 1f;//0.2f;
 
     List<AudioSourceLerper> _audioLerpers = new();
 
@@ -136,15 +136,15 @@ public class MusicManager : MonoBehaviour
         // Combat
         else
         {
-            // Sneak
-            if(visibleEnemyCount == 0)
-            {
-                PlayAudio(_sneakMusic);
-            }
             // Boss
-            else if (DungeonManager.I.MainDungeonData.IsBoss)
+            if (DungeonManager.I.MainDungeonData.IsBoss || DungeonManager.I.MainDungeonData.IsFinalBoss)
             {
                 PlayAudio(_bossMusic);
+            }
+            // Sneak
+            else if (visibleEnemyCount == 0)
+            {
+                PlayAudio(_sneakMusic);
             }
             // Elite
             else if (DungeonManager.I.MainDungeonData.EliteTier > 0)

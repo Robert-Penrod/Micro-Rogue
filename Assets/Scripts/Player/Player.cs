@@ -157,7 +157,7 @@ public class Player : MonoBehaviour
         }
         static string GetUnlockedSkillString()
         {
-            return PlayerPrefs.GetString("UnlockedSkills", "Sword, Dagger, Fireball, Vitality");
+            return PlayerPrefs.GetString("UnlockedSkills", "Sword, Dagger, Growth Tome, Vitality");
         }
     }
     public PlayerData Data;

@@ -85,6 +85,7 @@ public class ActorSenses : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        if (!_actor.IsActive) return;
         UpdateScaneTimers(Time.fixedDeltaTime);
     }
 
@@ -140,6 +141,10 @@ public class ActorSenses : MonoBehaviour
         EnemyActors.Clear();
         AllyActors.Clear();
         List<Actor> actorList = Utils.ComponentScan<Actor>(transform.position, _actorSenseDist, true, LayerMask.GetMask("Actor"));
+        actorList.Sort((x, y) =>
+        {
+            return (int)((x.transform.position - transform.position).sqrMagnitude - (y.transform.position - transform.position).sqrMagnitude).Sign();
+        });
         actorList.ForEach(x =>
         {
             if (x == _actor) return;

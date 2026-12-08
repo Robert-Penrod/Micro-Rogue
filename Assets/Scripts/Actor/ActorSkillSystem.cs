@@ -208,6 +208,8 @@ public class ActorSkillSystem : MonoBehaviour
         {
             foreach (SkillInstance skillInstance in skill.SkillInstances)
             {
+                if (skillInstance == null) continue;
+
                 // get info
                 bool skillStarting = skillInstance.State == SkillInstance.SkillInstanceState.Start;
                 bool skillDoesDamage = skillInstance.Skill.Stats.Damage.Value > 0;
@@ -236,6 +238,8 @@ public class ActorSkillSystem : MonoBehaviour
         {
             foreach (SkillInstance skillInstance in skill.SkillInstances)
             {
+                if (skillInstance == null) continue;
+
                 // get info
                 bool skillStarting = skillInstance.State == SkillInstance.SkillInstanceState.Start;
                 bool skillDoesDamage = skillInstance.Skill.Stats.Damage.Value > 0;

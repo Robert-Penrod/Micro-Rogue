@@ -21,14 +21,14 @@ public class CamShaker : Singleton<CamShaker>
     private void Update()
     {
         // Smoothly interpolate the current shake amount towards the target shake amount
-        _currentShakeAmount = Vector2.Lerp(_currentShakeAmount, _targetShakeAmount, 2f * decreaseFactor * Time.deltaTime);
+        _currentShakeAmount = Vector2.Lerp(_currentShakeAmount, _targetShakeAmount, 2f * decreaseFactor * Time.deltaTime); // 2f
 
         // Apply the shake effect to the sinusoidAnimator
         _sinusoidAnimator.Amp = _currentShakeAmount.x;
         _sinusoidAnimator.Freq = 1f + _currentShakeAmount.y;
 
         // Decrease the target shake amount over time
-        _targetShakeAmount = Vector2.MoveTowards(_targetShakeAmount, Vector2.zero, 0.5f * decreaseFactor * Time.deltaTime);
+        _targetShakeAmount = Vector2.MoveTowards(_targetShakeAmount, Vector2.zero, 0.5f * decreaseFactor * Time.deltaTime); // 0.5f
         CameraManager.I.Zoom(_targetShakeAmount.x.Remap(0f, 1f, 1f, 1.1f), this);
 
         // Directional Offset

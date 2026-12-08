@@ -176,6 +176,10 @@ public class DungeonManager : Singleton<DungeonManager>
     {
         return GetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier);
     }
+    public void SetHasCollectedRelic()
+    {
+        SetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier);
+    }
     public static void SetHasCollectedRelic(BiomeEnum biomeType, int tier)
     {
         PlayerPrefs.SetInt($"Relic_{biomeType}_{tier}", 1);
@@ -274,7 +278,7 @@ public class DungeonManager : Singleton<DungeonManager>
 
     IEnumerator GenerateLevel_Co(int seed = 0)
     {
-        Debug.Log("Generating Level?");
+        //Debug.Log("Generating Level?");
         if(DungeonTransform == null) DungeonTransform = new GameObject("Dungeon").transform;
 
         PlayerPrefs.SetInt("LastBiomeIndex", (int)MainDungeonData.Biome);
@@ -363,12 +367,24 @@ public class DungeonManager : Singleton<DungeonManager>
 
     public void StartGame()
     {
+        MainDungeonData.DungeonSeed = System.DateTime.Now.Ticks.GetHashCode();
+
         CameraManager.I.LockOnCamera();
 
         if (PlayerManager.I.PlayerList.Count == 0)
         {
             PlayerManager.I.JoinPlayerByLastInputDevice();
         }
+
+        // TROVE Upgrade
+        int troveValue = 10;
+        int troveUpgradeCount = Player.GetUnlockedStringsList().FindAll(x => x.Equals("Trove")).Count;
+        int startingGold = troveValue * troveUpgradeCount;
+        PlayerManager.I.PlayerList.ForEach(player =>
+        {
+            player.Data.Gold += startingGold;
+            player.Actor.InitUpgradeStrings();
+        });
 
         this.DelayedInvoke(-1, () =>
         {
@@ -481,7 +497,7 @@ public class DungeonManager : Singleton<DungeonManager>
     }
     void TravelPortal()
     {
-        Debug.Log("Traveling Portal");
+        //Debug.Log("Traveling Portal");
         IsEncounterOver = false;
         StartCoroutine(Coroutine());
         IEnumerator Coroutine()
@@ -523,7 +539,7 @@ public class DungeonManager : Singleton<DungeonManager>
                 MainDungeonData.UpgradeCount--;
                 OnDungeonDataChanged?.Invoke();
             }
-            Debug.Log($"newY: {MainDungeonData.Coordinate.y}");
+            //Debug.Log($"newY: {MainDungeonData.Coordinate.y}");
 
             // Generate Level
             if (_hub != null) _hub.gameObject.SetActive(false);
@@ -577,7 +593,7 @@ public class DungeonManager : Singleton<DungeonManager>
             _portalTick += Time.deltaTime;
             if(_portalTick >= Constants.DungeonStats.PortalTime)
             {
-                Debug.Log("Walked Through Portal");
+                //Debug.Log("Walked Through Portal");
                 TravelPortal();
             }
         }

@@ -372,6 +372,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4869268711060987471, guid: 354961308e09ddb47b6419cbab8077d9, type: 3}
+      propertyPath: _submitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f24dc6456bd22304d95e16993a9ff95e, type: 3}
     - target: {fileID: 5559967311929720632, guid: 354961308e09ddb47b6419cbab8077d9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

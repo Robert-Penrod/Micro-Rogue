@@ -10489,7 +10489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _statusSound: {fileID: 0}
-  _maxAlpha: 0.75
+  _maxAlpha: 0.5
   StatusType: 3
 --- !u!1 &3479106750429308978
 GameObject:
@@ -15425,6 +15425,7 @@ Transform:
   - {fileID: 7042130725728082641}
   - {fileID: 1470200006185346566}
   - {fileID: 7548287743997618437}
+  - {fileID: 1665687169742946515}
   m_Father: {fileID: 1754554369613811522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3955733067575492667
@@ -31443,6 +31444,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02ccec735f1302342bd0d93959848fb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsActive: 1
+  IsBoss: 0
   Tier: 0
   _lvl: 0
   StartingSkillCount: 0
@@ -31488,6 +31491,9 @@ MonoBehaviour:
     Damage:
       BaseValue: 0
       statModifiers: []
+    SkillRate:
+      BaseValue: 1
+      statModifiers: []
   Tags:
     _entries:
     - tag: 0
@@ -31505,6 +31511,7 @@ MonoBehaviour:
   Static: 0
   Webbed: 0
   DeathDrop: {fileID: 6048036962307525171}
+  BossDeathParticles: {fileID: 1665687169742946514}
   DeathClip: {fileID: 8300000, guid: 4b42ee95f5dce814bac999c70d3288bc, type: 3}
   _spriteRend: {fileID: 1548810938185463985}
   _armorSprite: {fileID: -2492445281749286660, guid: ecfed98ba4829a54fa4055fac2ca8499, type: 3}
@@ -31647,6 +31654,7 @@ MonoBehaviour:
   GemPrefab: {fileID: 5654145385359071539, guid: 9dbdb58c609812748a8b46be2b20a8cf, type: 3}
   XpPrefab: {fileID: 7512805904016728388, guid: 416502fbceb06c24f97e8ce9031de227, type: 3}
   HealthPrefab: {fileID: 7512805904016728388, guid: 2241b06666b756e478b76b10bdb3f607, type: 3}
+  BossRelicPrefab: {fileID: 5654145385359071539, guid: 86d80a3a24dab7e47841b5af79907aba, type: 3}
 --- !u!114 &-2264874766299332809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36810,3 +36818,86 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1001 &874219205576406917
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9141600922672039181}
+    m_Modifications:
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962562403250009943, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+      propertyPath: m_Name
+      value: Boss Death Particles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+--- !u!1 &1665687169742946514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1962562403250009943, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+  m_PrefabInstance: {fileID: 874219205576406917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1665687169742946515 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1962562403250009942, guid: 51b2150a2f2222f43af0068ab0c22e45, type: 3}
+  m_PrefabInstance: {fileID: 874219205576406917}
+  m_PrefabAsset: {fileID: 0}

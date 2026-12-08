@@ -41,7 +41,7 @@ public class ActorSFX : MonoBehaviour
 
             _npcBrain.OnLostTrail += () =>
             {
-                PlayAudio(0.75f);
+                PlayAudio(0.5f);
             };
         }
 
@@ -50,21 +50,25 @@ public class ActorSFX : MonoBehaviour
             PlayAudio(0.75f, 0.75f);
         };
 
-        /*
-        _actor.OnTakeDamage += () =>
+        _actor.OnTakeDamage += (float damage) =>
         {
-            if (Random.value < 0.25f)
+            float damageMult = (damage / _actor.Stats.HealthMax.Value).Remap(0f, 0.2f, 0.5f, 1f);
+            if (Random.value < 0.5f)
             {
-                PlayAudio(0.75f, 1f);
+                PlayAudio(damageMult * (_actor.IsBoss ? 0.8f : 0.25f));
             }
         };
-        */
     }
 
     void Speak(AudioClip clip, float intensity = 1f, float pitchMult = 1f)
     {
-        AudioSpawner.PlayAudioWithRandPitch(clip, 0.15f, pitchMult, intensity * 0.5f, transform.position);
+        AudioSpawner.PlayAudioWithRandPitch(clip, 0.2f, pitchMult, intensity * 0.5f, transform.position);
         _speakParticles.Play();
+
+        if(_actor.IsBoss)
+        {
+            CamShaker.I.Shake(0.75f * intensity, 1f * intensity * pitchMult);
+        }
     }
 
     public void PlayAudio(float intensity = 1f, float pitchMult = 1f)
@@ -73,6 +77,7 @@ public class ActorSFX : MonoBehaviour
         Random.InitState(_actor.GetInstanceID().GetHashCode() + 3);
         var clip = _actorClip.GetRandomElement();
         Utils.RandomSeed();
+        if (_actor.IsBoss) pitchMult *= 0.75f;
         Speak(clip, intensity, pitchMult);
     }
 }

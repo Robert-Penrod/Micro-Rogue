@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 
 public class CameraManager : Singleton<CameraManager>
 {
+    public Transform OverrideTarget;
     [SerializeField] bool _isLockedOn = false;
     [SerializeField] float _zoomLerpSpeed = 12f;
     [SerializeField] float _offsetLerpSpeed = 12f;
@@ -81,6 +82,12 @@ public class CameraManager : Singleton<CameraManager>
 
     private void Update()
     {
+        if(OverrideTarget != null)
+        {
+            _camTarget.enabled = false;
+            _camTarget.transform.position = _camTarget.transform.position.Lerp(OverrideTarget.transform.position, 1f * _offsetLerpSpeed * Time.deltaTime);
+        }
+
         _camTarget.enabled = _isLockedOn;
         if (_isLockedOn)
         {

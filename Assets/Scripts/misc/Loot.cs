@@ -18,7 +18,8 @@ public class Loot : Pickup, IPoolable
     float _spawnTime = 0.25f;
     float _spawnTick;
 
-    float _fadeTime = 0.3f;
+    public float FadeMult = 1f;
+    float _fadeTime = 0.3f; // 0.3f
     float _fadeTick;
 
     Rigidbody2D _body;
@@ -69,7 +70,7 @@ public class Loot : Pickup, IPoolable
         {
             if (_wasPickedUp || (LifeTime > 0 && _body.linearVelocity.magnitude < 0.01f))
             {
-                _fadeTick += Time.deltaTime;
+                _fadeTick += FadeMult * Time.deltaTime;
             }
 
             if(_wasPickedUp)
@@ -79,11 +80,11 @@ public class Loot : Pickup, IPoolable
                 this.gameObject.SetCollidersEnabled2D(false);
             }
 
-            if (LifeTime > 0)
+            if (_fadeTime > 0)
             {
                 float fadePercent = _fadeTick / _fadeTime;
-                targetAlpha = fadePercent.RemapPercent(0.5f, 0f);
-                targetScale = fadePercent.RemapPercent(0.75f, 0.75f);
+                targetAlpha = fadePercent.RemapPercent(1f, 0f);
+                targetScale = fadePercent.Remap(0f, 1f, 1f, 0.75f);
                 lerpMult = fadePercent.RemapPercent(2f, 100f);
             }
         }
@@ -94,7 +95,7 @@ public class Loot : Pickup, IPoolable
 
         float lerpSpeed = 12f;
         transform.localScale = Vector3.one * transform.localScale.x.Lerp(targetScale, lerpMult * lerpSpeed * Time.deltaTime);
-        LerpAlpha(targetAlpha, lerpSpeed * Time.deltaTime);
+        LerpAlpha(targetAlpha, lerpMult * lerpSpeed * Time.deltaTime);
     }
 
     void SetAlpha(float alpha)
@@ -139,6 +140,11 @@ public class Loot : Pickup, IPoolable
                 break;
             case LootType.Relic:
                 Player.PlayerData.Relics += Value;
+                if (DungeonManager.I != null)
+                {
+                    DungeonManager.I.SetHasCollectedRelic();
+                    DungeonManager.I.OnDungeonDataChanged?.Invoke();
+                }
                 break;
             case LootType.XP:
                 Player.PlayerData.XP += Value;

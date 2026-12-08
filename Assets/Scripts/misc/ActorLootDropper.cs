@@ -11,6 +11,7 @@ public class ActorLootDropper : MonoBehaviour
     public GameObject GemPrefab;
     public GameObject XpPrefab;
     public GameObject HealthPrefab;
+    public GameObject BossRelicPrefab;
 
     Actor _actor;
 
@@ -30,10 +31,12 @@ public class ActorLootDropper : MonoBehaviour
         //Debug.Log("Looting: " + lootingLevel);
         dropCount *= 1f + 0.1f * lootingLevel;
 
-        if (DungeonManager.I.MainDungeonData.IsBoss) dropCount *= 1.25f;
+        //if (DungeonManager.I.MainDungeonData.IsBoss) dropCount *= 1.25f;
         dropCount *= DungeonManager.I.MainDungeonData.EliteTier.Remap(0, 1, 1, 1.125f);
 
         dropCount *= DungeonManager.I.GetLootMult();
+
+        dropCount *= _actor.IsBoss ? 2f : 1f;
 
         // Camp Upgrade
         //dropCount *= Player.CampUpgradeData.LootMultiplier;
@@ -54,12 +57,24 @@ public class ActorLootDropper : MonoBehaviour
         {
             DoSpawn();
         }
-        
 
-        for(int i = 0; i < actorLevel; i++)
+
+        int xpDropCount = actorLevel;
+        xpDropCount = (int)(xpDropCount * (_actor.IsBoss ? 2f : 1f));
+        for (int i = 0; i < xpDropCount; i++)
         {
             LootDrop(XpPrefab);
             //LootDrop(HealthPrefab);
+        }
+
+        if(_actor.IsBoss && DungeonManager.I.MainDungeonData.IsFinalBoss)
+        {
+            if(!DungeonManager.I.GetHasCollectedRelic())
+            {
+                LootDrop(BossRelicPrefab);
+                //DungeonManager.SetHasCollectedRelic(DungeonManager.I.MainDungeonData.Biome, DungeonManager.I.MainDungeonData.RunTier);
+                //Player.PlayerData.Relics++;
+            }
         }
 
         // Fractional drop count

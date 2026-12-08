@@ -206,6 +206,7 @@ public class SimpleButton_Old : MonoBehaviour, ISelectHandler, IDeselectHandler,
     {
         _audioSource.volume = 1f;
         _audioSource.pitch = 1f + 0.1f * Random.Range(-1f, 1f);
-        _audioSource.PlayOneShot(clip);
+        AudioSpawner.PlayAudio(clip, _audioSource.volume, _audioSource.pitch);
+        //_audioSource.PlayOneShot(clip);
     }
 }

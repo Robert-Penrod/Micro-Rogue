@@ -75,7 +75,7 @@ public class SimpleNPCBrain : ActorBrain
 
     private void Start()
     {
-        _actor.OnTakeDamage += () =>
+        _actor.OnTakeDamage += (float damage) =>
         {
             if(NoticeMag < 1f) NoticeMag += 1f;
         };

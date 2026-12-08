@@ -8,6 +8,8 @@ public class SIE_S_Telegraph : SIE, IPoolable
     [SerializeField] bool _isHeld = true;
     [SerializeField] Transform _passiveLerpTransform;
 
+    public bool ScaleOverLifetime = false;
+
     float _size => _skillInstance.Skill.Stats.Size.Value;
     float _telegraphTime => _skillInstance.Skill.TelegraphTime;
 
@@ -73,6 +75,29 @@ public class SIE_S_Telegraph : SIE, IPoolable
             _passiveLerpTransform.localRotation = Quaternion.Euler(0f, 0f, lerpAngle);
         }
 
+        if (ScaleOverLifetime)
+        {
+            if (_skillInstance.State != SkillInstance.SkillInstanceState.End)
+            {
+                float targetSize = _size;
+                float midpointSize = 0.5f;
+                if (_skillInstance.State == SkillInstance.SkillInstanceState.Start)
+                {
+                    targetSize = _skillInstance.StartPercent.RemapPercent(0f, midpointSize);
+                }
+                else
+                {
+                    targetSize = _skillInstance.ActivePercent.Remap(0f, 0.5f, 1f, midpointSize, 1f, midpointSize);
+                    if (_skillInstance.ActivePercent >= 1f)
+                    {
+                        targetSize *= _skillInstance.EndPercent.RemapPercent(1f, 0.25f);
+                    }
+                }
+                transform.SetLossyScale(_initScale * targetSize);
+            }
+        }
+
+
         if (_skillInstance.State != SkillInstance.SkillInstanceState.Start) return;
 
         if (_skillInstance.Skill == null) _skillInstance.State = SkillInstance.SkillInstanceState.End;
@@ -88,13 +113,26 @@ public class SIE_S_Telegraph : SIE, IPoolable
         _skillInstance.StartPercent += startPercentMult * (Time.deltaTime / _telegraphTime);
 
         // Alpha
-        float alphaPercent = Mathf.Pow(_skillInstance.StartPercent.Remap(0f, 0.5f, 0f, 1f), 1.25f);
+        float alphaPercent = Mathf.Pow(_skillInstance.StartPercent.Remap(0f, 0.5f, 0f, 1f), 1f);
         float alpha = alphaPercent;
         alpha *= _skillInstance.StartPercent.Remap(0.9f, 1f, 0.9f, 1f);
         _colorController.SetAlpha(0.9f * Constants.SkillStats.BaseAlpha * alpha);
 
         // Scale
-        transform.SetLossyScale(_initScale * _skillInstance.StartPercent.RemapPercent(0f, _size));
+        /*
+        if (ScaleOverLifetime)
+        {
+            Debug.Log("ActivePercent: " + _skillInstance.ActivePercent);
+            Debug.Log("ActivePercentRemap: " + _skillInstance.ActivePercent.Remap(0f, 0.5f, 1f, 0f, _size, 0f));
+            Debug.Log("Size: " + _size);
+            Debug.Log("InitScale: " + _initScale);
+            transform.SetLossyScale(_initScale * _skillInstance.ActivePercent.Remap(0f, 0.5f, 1f, 0f, _size, 0f));
+        }
+        */
+        if(!ScaleOverLifetime)
+        {
+            transform.SetLossyScale(_initScale * _skillInstance.StartPercent.RemapPercent(0f, _size));
+        }
         //transform.localScale = _initScale * _skillInstance.StartPercent.RemapPercent(0f, _size);
 
         // Next

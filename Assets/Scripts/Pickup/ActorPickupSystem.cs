@@ -9,21 +9,38 @@ public class ActorPickupSystem : MonoBehaviour
 
     [HideInInspector] public Actor PickupActor;
 
+    int _magnetUpgradeCount = 0;
+
+    float _magnetMult => 1f + _magnetUpgradeCount * 0.5f;
+
     private void Awake()
     {
         PickupActor = GetComponent<Actor>();
     }
 
+    private void Start()
+    {
+        PickupActor.OnUpgrade += () =>
+        {
+            _magnetUpgradeCount = Player.GetUnlockedStringsList().FindAll(x => x.Equals("Magnet")).Count;
+        };
+        _magnetUpgradeCount = Player.GetUnlockedStringsList().FindAll(x => x.Equals("Magnet")).Count;
+    }
+
     private void OnDrawGizmosSelected()
     {
-        Gizmos.DrawWireSphere(transform.position, Range);
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(transform.position, _magnetMult * Range);
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, PickupRange);
     }
 
     private void FixedUpdate()
     {
-        Collider2D[] colArray = Physics2D.OverlapCircleAll(transform.position, Range, LayerMask.GetMask("Pickup"));
+        
+        Debug.Log("MagnetMult: " + _magnetMult);
+        float range = _magnetMult * Range;
+        Collider2D[] colArray = Physics2D.OverlapCircleAll(transform.position, range, LayerMask.GetMask("Pickup"));
         foreach (Collider2D col in colArray)
         {
             var pickup = col.GetComponent<Pickup>();

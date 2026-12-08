@@ -12,6 +12,6 @@ public class RerollButton : MonoBehaviour
 
     void UpdateText()
     {
-        _costText.text = "-" + (UpgradeMenu.I?.GetUpgradeCost() ?? 5).ToString();
+        _costText.text = "-" + (UpgradeMenu.I?.GetRerollCost() ?? 5).ToString();
     }
 }

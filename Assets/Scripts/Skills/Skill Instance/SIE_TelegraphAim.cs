@@ -55,9 +55,9 @@ public class SIE_TelegraphAim : SIE, IPoolable
 
         // Targeting
         _cacheTargetTimer += Time.fixedDeltaTime;
-        if (_cacheTargetTimer >= 0.9f * _skillInstance.Skill.TelegraphTime)
+        if (_cacheTargetTimer >= 0f * 0.95f * _skillInstance.Skill.TelegraphTime)
         {
-            _cachedTargetEnemy = _targetEnemy;
+            //_cachedTargetEnemy = _targetEnemy;
         }
 
         if(_targetEnemy == null)

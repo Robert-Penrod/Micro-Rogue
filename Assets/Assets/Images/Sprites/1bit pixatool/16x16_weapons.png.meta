@@ -1108,7 +1108,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -1122,7 +1122,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -1146,7 +1146,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -1201,9 +1201,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 343
-        width: 7
-        height: 7
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1222,10 +1222,10 @@ TextureImporter:
       name: 16x16_weapons_1
       rect:
         serializedVersion: 2
-        x: 4
-        y: 337
-        width: 11
-        height: 11
+        x: 24
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1244,7 +1244,7 @@ TextureImporter:
       name: 16x16_weapons_2
       rect:
         serializedVersion: 2
-        x: 24
+        x: 46
         y: 332
         width: 18
         height: 18
@@ -1266,7 +1266,7 @@ TextureImporter:
       name: 16x16_weapons_3
       rect:
         serializedVersion: 2
-        x: 46
+        x: 68
         y: 332
         width: 18
         height: 18
@@ -1288,7 +1288,7 @@ TextureImporter:
       name: 16x16_weapons_4
       rect:
         serializedVersion: 2
-        x: 68
+        x: 90
         y: 332
         width: 18
         height: 18
@@ -1310,10 +1310,10 @@ TextureImporter:
       name: 16x16_weapons_5
       rect:
         serializedVersion: 2
-        x: 90
-        y: 338
-        width: 12
-        height: 12
+        x: 112
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1332,10 +1332,10 @@ TextureImporter:
       name: 16x16_weapons_6
       rect:
         serializedVersion: 2
-        x: 97
+        x: 134
         y: 332
-        width: 11
-        height: 11
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1354,10 +1354,10 @@ TextureImporter:
       name: 16x16_weapons_7
       rect:
         serializedVersion: 2
-        x: 112
-        y: 334
-        width: 16
-        height: 16
+        x: 156
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1376,10 +1376,10 @@ TextureImporter:
       name: 16x16_weapons_8
       rect:
         serializedVersion: 2
-        x: 135
-        y: 333
-        width: 16
-        height: 16
+        x: 178
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1398,10 +1398,10 @@ TextureImporter:
       name: 16x16_weapons_9
       rect:
         serializedVersion: 2
-        x: 156
-        y: 335
-        width: 15
-        height: 15
+        x: 200
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1420,7 +1420,7 @@ TextureImporter:
       name: 16x16_weapons_10
       rect:
         serializedVersion: 2
-        x: 178
+        x: 222
         y: 332
         width: 18
         height: 18
@@ -1442,10 +1442,10 @@ TextureImporter:
       name: 16x16_weapons_11
       rect:
         serializedVersion: 2
-        x: 200
-        y: 337
-        width: 13
-        height: 13
+        x: 244
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1464,10 +1464,10 @@ TextureImporter:
       name: 16x16_weapons_12
       rect:
         serializedVersion: 2
-        x: 206
+        x: 266
         y: 332
-        width: 12
-        height: 12
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1486,10 +1486,10 @@ TextureImporter:
       name: 16x16_weapons_13
       rect:
         serializedVersion: 2
-        x: 222
-        y: 337
-        width: 13
-        height: 13
+        x: 288
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1508,10 +1508,10 @@ TextureImporter:
       name: 16x16_weapons_14
       rect:
         serializedVersion: 2
-        x: 225
+        x: 310
         y: 332
-        width: 15
-        height: 15
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1530,10 +1530,10 @@ TextureImporter:
       name: 16x16_weapons_15
       rect:
         serializedVersion: 2
-        x: 244
-        y: 335
-        width: 15
-        height: 15
+        x: 332
+        y: 332
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1552,10 +1552,10 @@ TextureImporter:
       name: 16x16_weapons_16
       rect:
         serializedVersion: 2
-        x: 250
-        y: 332
-        width: 12
-        height: 12
+        x: 2
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1574,10 +1574,10 @@ TextureImporter:
       name: 16x16_weapons_17
       rect:
         serializedVersion: 2
-        x: 266
-        y: 337
-        width: 13
-        height: 13
+        x: 24
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1596,10 +1596,10 @@ TextureImporter:
       name: 16x16_weapons_18
       rect:
         serializedVersion: 2
-        x: 288
-        y: 337
-        width: 13
-        height: 13
+        x: 46
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1618,10 +1618,10 @@ TextureImporter:
       name: 16x16_weapons_19
       rect:
         serializedVersion: 2
-        x: 299
-        y: 338
-        width: 6
-        height: 6
+        x: 68
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1640,10 +1640,10 @@ TextureImporter:
       name: 16x16_weapons_20
       rect:
         serializedVersion: 2
-        x: 310
-        y: 338
-        width: 12
-        height: 12
+        x: 90
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1662,10 +1662,10 @@ TextureImporter:
       name: 16x16_weapons_21
       rect:
         serializedVersion: 2
-        x: 317
-        y: 333
-        width: 11
-        height: 10
+        x: 112
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1684,10 +1684,10 @@ TextureImporter:
       name: 16x16_weapons_22
       rect:
         serializedVersion: 2
-        x: 332
-        y: 334
-        width: 16
-        height: 16
+        x: 134
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1706,10 +1706,10 @@ TextureImporter:
       name: 16x16_weapons_23
       rect:
         serializedVersion: 2
-        x: 10
-        y: 332
-        width: 10
-        height: 10
+        x: 156
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1728,10 +1728,10 @@ TextureImporter:
       name: 16x16_weapons_24
       rect:
         serializedVersion: 2
-        x: 124
-        y: 332
-        width: 6
-        height: 6
+        x: 178
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1750,10 +1750,10 @@ TextureImporter:
       name: 16x16_weapons_25
       rect:
         serializedVersion: 2
-        x: 168
-        y: 332
-        width: 6
-        height: 6
+        x: 200
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1772,10 +1772,10 @@ TextureImporter:
       name: 16x16_weapons_26
       rect:
         serializedVersion: 2
-        x: 274
-        y: 332
-        width: 10
-        height: 10
+        x: 222
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1794,10 +1794,10 @@ TextureImporter:
       name: 16x16_weapons_27
       rect:
         serializedVersion: 2
-        x: 294
-        y: 333
-        width: 6
-        height: 6
+        x: 244
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1816,10 +1816,10 @@ TextureImporter:
       name: 16x16_weapons_28
       rect:
         serializedVersion: 2
-        x: 299
-        y: 332
-        width: 7
-        height: 7
+        x: 266
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1838,10 +1838,10 @@ TextureImporter:
       name: 16x16_weapons_29
       rect:
         serializedVersion: 2
-        x: 344
-        y: 332
-        width: 6
-        height: 6
+        x: 288
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1860,10 +1860,10 @@ TextureImporter:
       name: 16x16_weapons_30
       rect:
         serializedVersion: 2
-        x: 2
-        y: 312
-        width: 16
-        height: 16
+        x: 310
+        y: 310
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1882,10 +1882,10 @@ TextureImporter:
       name: 16x16_weapons_31
       rect:
         serializedVersion: 2
-        x: 14
+        x: 332
         y: 310
-        width: 6
-        height: 6
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1904,8 +1904,8 @@ TextureImporter:
       name: 16x16_weapons_32
       rect:
         serializedVersion: 2
-        x: 24
-        y: 310
+        x: 2
+        y: 288
         width: 18
         height: 18
       alignment: 0
@@ -1926,10 +1926,10 @@ TextureImporter:
       name: 16x16_weapons_33
       rect:
         serializedVersion: 2
-        x: 46
-        y: 316
-        width: 12
-        height: 12
+        x: 24
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1948,10 +1948,10 @@ TextureImporter:
       name: 16x16_weapons_34
       rect:
         serializedVersion: 2
-        x: 53
-        y: 310
-        width: 11
-        height: 11
+        x: 46
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1970,10 +1970,10 @@ TextureImporter:
       name: 16x16_weapons_35
       rect:
         serializedVersion: 2
-        x: 69
-        y: 316
-        width: 11
-        height: 11
+        x: 68
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1992,10 +1992,10 @@ TextureImporter:
       name: 16x16_weapons_36
       rect:
         serializedVersion: 2
-        x: 76
-        y: 311
-        width: 9
-        height: 9
+        x: 90
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2014,9 +2014,9 @@ TextureImporter:
       name: 16x16_weapons_37
       rect:
         serializedVersion: 2
-        x: 93
-        y: 310
-        width: 14
+        x: 112
+        y: 288
+        width: 18
         height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -2036,10 +2036,10 @@ TextureImporter:
       name: 16x16_weapons_38
       rect:
         serializedVersion: 2
-        x: 113
-        y: 311
-        width: 16
-        height: 16
+        x: 134
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2058,10 +2058,10 @@ TextureImporter:
       name: 16x16_weapons_39
       rect:
         serializedVersion: 2
-        x: 134
-        y: 316
-        width: 12
-        height: 12
+        x: 156
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2080,10 +2080,10 @@ TextureImporter:
       name: 16x16_weapons_40
       rect:
         serializedVersion: 2
-        x: 139
-        y: 312
-        width: 11
-        height: 11
+        x: 178
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2102,10 +2102,10 @@ TextureImporter:
       name: 16x16_weapons_41
       rect:
         serializedVersion: 2
-        x: 145
-        y: 310
-        width: 7
-        height: 7
+        x: 200
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2124,8 +2124,8 @@ TextureImporter:
       name: 16x16_weapons_42
       rect:
         serializedVersion: 2
-        x: 156
-        y: 310
+        x: 222
+        y: 288
         width: 18
         height: 18
       alignment: 0
@@ -2146,10 +2146,10 @@ TextureImporter:
       name: 16x16_weapons_43
       rect:
         serializedVersion: 2
-        x: 179
-        y: 311
-        width: 16
-        height: 16
+        x: 244
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2168,10 +2168,10 @@ TextureImporter:
       name: 16x16_weapons_44
       rect:
         serializedVersion: 2
-        x: 200
-        y: 311
-        width: 17
-        height: 17
+        x: 266
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2190,10 +2190,10 @@ TextureImporter:
       name: 16x16_weapons_45
       rect:
         serializedVersion: 2
-        x: 209
-        y: 310
-        width: 9
-        height: 9
+        x: 288
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2212,10 +2212,10 @@ TextureImporter:
       name: 16x16_weapons_46
       rect:
         serializedVersion: 2
-        x: 222
-        y: 313
-        width: 15
-        height: 15
+        x: 310
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2234,10 +2234,10 @@ TextureImporter:
       name: 16x16_weapons_47
       rect:
         serializedVersion: 2
-        x: 234
-        y: 310
-        width: 6
-        height: 6
+        x: 332
+        y: 288
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2256,10 +2256,10 @@ TextureImporter:
       name: 16x16_weapons_48
       rect:
         serializedVersion: 2
-        x: 245
-        y: 311
-        width: 16
-        height: 16
+        x: 2
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2278,10 +2278,10 @@ TextureImporter:
       name: 16x16_weapons_49
       rect:
         serializedVersion: 2
-        x: 267
-        y: 311
-        width: 16
-        height: 16
+        x: 24
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2300,8 +2300,8 @@ TextureImporter:
       name: 16x16_weapons_50
       rect:
         serializedVersion: 2
-        x: 288
-        y: 310
+        x: 46
+        y: 266
         width: 18
         height: 18
       alignment: 0
@@ -2322,10 +2322,10 @@ TextureImporter:
       name: 16x16_weapons_51
       rect:
         serializedVersion: 2
-        x: 310
-        y: 312
-        width: 16
-        height: 16
+        x: 68
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2344,10 +2344,10 @@ TextureImporter:
       name: 16x16_weapons_52
       rect:
         serializedVersion: 2
-        x: 322
-        y: 310
-        width: 6
-        height: 6
+        x: 90
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2366,10 +2366,10 @@ TextureImporter:
       name: 16x16_weapons_53
       rect:
         serializedVersion: 2
-        x: 332
-        y: 316
-        width: 12
-        height: 12
+        x: 112
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2388,10 +2388,10 @@ TextureImporter:
       name: 16x16_weapons_54
       rect:
         serializedVersion: 2
-        x: 339
-        y: 310
-        width: 11
-        height: 11
+        x: 134
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2410,10 +2410,10 @@ TextureImporter:
       name: 16x16_weapons_55
       rect:
         serializedVersion: 2
-        x: 2
-        y: 291
-        width: 15
-        height: 15
+        x: 156
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2432,10 +2432,10 @@ TextureImporter:
       name: 16x16_weapons_56
       rect:
         serializedVersion: 2
-        x: 13
-        y: 288
-        width: 7
-        height: 7
+        x: 178
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2454,8 +2454,8 @@ TextureImporter:
       name: 16x16_weapons_57
       rect:
         serializedVersion: 2
-        x: 24
-        y: 288
+        x: 200
+        y: 266
         width: 18
         height: 18
       alignment: 0
@@ -2476,10 +2476,10 @@ TextureImporter:
       name: 16x16_weapons_58
       rect:
         serializedVersion: 2
-        x: 48
-        y: 290
-        width: 14
-        height: 14
+        x: 222
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2498,10 +2498,10 @@ TextureImporter:
       name: 16x16_weapons_59
       rect:
         serializedVersion: 2
-        x: 68
-        y: 291
-        width: 15
-        height: 15
+        x: 244
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2520,10 +2520,10 @@ TextureImporter:
       name: 16x16_weapons_60
       rect:
         serializedVersion: 2
-        x: 90
-        y: 294
-        width: 12
-        height: 12
+        x: 266
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2542,10 +2542,10 @@ TextureImporter:
       name: 16x16_weapons_61
       rect:
         serializedVersion: 2
-        x: 95
-        y: 288
-        width: 13
-        height: 13
+        x: 288
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2564,10 +2564,10 @@ TextureImporter:
       name: 16x16_weapons_62
       rect:
         serializedVersion: 2
-        x: 112
-        y: 294
-        width: 12
-        height: 12
+        x: 310
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2586,10 +2586,10 @@ TextureImporter:
       name: 16x16_weapons_63
       rect:
         serializedVersion: 2
-        x: 119
-        y: 289
-        width: 10
-        height: 10
+        x: 332
+        y: 266
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2608,9 +2608,9 @@ TextureImporter:
       name: 16x16_weapons_64
       rect:
         serializedVersion: 2
-        x: 135
-        y: 288
-        width: 15
+        x: 2
+        y: 244
+        width: 18
         height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -2630,9 +2630,9 @@ TextureImporter:
       name: 16x16_weapons_65
       rect:
         serializedVersion: 2
-        x: 156
-        y: 288
-        width: 17
+        x: 24
+        y: 244
+        width: 18
         height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -2652,10 +2652,10 @@ TextureImporter:
       name: 16x16_weapons_66
       rect:
         serializedVersion: 2
-        x: 179
-        y: 291
-        width: 14
-        height: 15
+        x: 46
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2674,10 +2674,10 @@ TextureImporter:
       name: 16x16_weapons_67
       rect:
         serializedVersion: 2
-        x: 189
-        y: 288
-        width: 7
-        height: 7
+        x: 68
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2696,10 +2696,10 @@ TextureImporter:
       name: 16x16_weapons_68
       rect:
         serializedVersion: 2
-        x: 200
-        y: 295
-        width: 11
-        height: 11
+        x: 90
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2718,10 +2718,10 @@ TextureImporter:
       name: 16x16_weapons_69
       rect:
         serializedVersion: 2
-        x: 208
-        y: 288
-        width: 10
-        height: 10
+        x: 112
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2740,8 +2740,8 @@ TextureImporter:
       name: 16x16_weapons_70
       rect:
         serializedVersion: 2
-        x: 222
-        y: 288
+        x: 134
+        y: 244
         width: 18
         height: 18
       alignment: 0
@@ -2762,8 +2762,8 @@ TextureImporter:
       name: 16x16_weapons_71
       rect:
         serializedVersion: 2
-        x: 244
-        y: 288
+        x: 156
+        y: 244
         width: 18
         height: 18
       alignment: 0
@@ -2784,10 +2784,10 @@ TextureImporter:
       name: 16x16_weapons_72
       rect:
         serializedVersion: 2
-        x: 266
-        y: 294
-        width: 12
-        height: 12
+        x: 178
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2806,10 +2806,10 @@ TextureImporter:
       name: 16x16_weapons_73
       rect:
         serializedVersion: 2
-        x: 272
-        y: 290
-        width: 10
-        height: 10
+        x: 200
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2828,10 +2828,10 @@ TextureImporter:
       name: 16x16_weapons_74
       rect:
         serializedVersion: 2
-        x: 288
-        y: 290
-        width: 16
-        height: 16
+        x: 222
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2850,8 +2850,8 @@ TextureImporter:
       name: 16x16_weapons_75
       rect:
         serializedVersion: 2
-        x: 310
-        y: 288
+        x: 244
+        y: 244
         width: 18
         height: 18
       alignment: 0
@@ -2872,10 +2872,10 @@ TextureImporter:
       name: 16x16_weapons_76
       rect:
         serializedVersion: 2
-        x: 333
-        y: 291
-        width: 14
-        height: 14
+        x: 266
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2894,10 +2894,10 @@ TextureImporter:
       name: 16x16_weapons_77
       rect:
         serializedVersion: 2
-        x: 343
-        y: 289
-        width: 6
-        height: 6
+        x: 288
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2916,10 +2916,10 @@ TextureImporter:
       name: 16x16_weapons_78
       rect:
         serializedVersion: 2
-        x: 80
-        y: 288
-        width: 6
-        height: 6
+        x: 310
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2938,10 +2938,10 @@ TextureImporter:
       name: 16x16_weapons_79
       rect:
         serializedVersion: 2
-        x: 124
-        y: 288
-        width: 6
-        height: 6
+        x: 332
+        y: 244
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2960,10 +2960,10 @@ TextureImporter:
       name: 16x16_weapons_80
       rect:
         serializedVersion: 2
-        x: 278
-        y: 288
-        width: 6
-        height: 6
+        x: 2
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -2982,10 +2982,10 @@ TextureImporter:
       name: 16x16_weapons_81
       rect:
         serializedVersion: 2
-        x: 300
-        y: 288
-        width: 6
-        height: 6
+        x: 24
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3004,10 +3004,10 @@ TextureImporter:
       name: 16x16_weapons_82
       rect:
         serializedVersion: 2
-        x: 3
-        y: 267
-        width: 16
-        height: 16
+        x: 46
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3026,10 +3026,10 @@ TextureImporter:
       name: 16x16_weapons_83
       rect:
         serializedVersion: 2
-        x: 25
-        y: 267
-        width: 16
-        height: 16
+        x: 68
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3048,10 +3048,10 @@ TextureImporter:
       name: 16x16_weapons_84
       rect:
         serializedVersion: 2
-        x: 47
-        y: 267
-        width: 16
-        height: 16
+        x: 90
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3070,10 +3070,10 @@ TextureImporter:
       name: 16x16_weapons_85
       rect:
         serializedVersion: 2
-        x: 70
-        y: 272
-        width: 10
-        height: 10
+        x: 112
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3092,10 +3092,10 @@ TextureImporter:
       name: 16x16_weapons_86
       rect:
         serializedVersion: 2
-        x: 77
-        y: 268
-        width: 7
-        height: 7
+        x: 134
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3114,10 +3114,10 @@ TextureImporter:
       name: 16x16_weapons_87
       rect:
         serializedVersion: 2
-        x: 91
-        y: 268
-        width: 15
-        height: 14
+        x: 156
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3136,10 +3136,10 @@ TextureImporter:
       name: 16x16_weapons_88
       rect:
         serializedVersion: 2
-        x: 113
-        y: 267
-        width: 15
-        height: 16
+        x: 178
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3158,10 +3158,10 @@ TextureImporter:
       name: 16x16_weapons_89
       rect:
         serializedVersion: 2
-        x: 135
-        y: 267
-        width: 15
-        height: 16
+        x: 200
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3180,10 +3180,10 @@ TextureImporter:
       name: 16x16_weapons_90
       rect:
         serializedVersion: 2
-        x: 158
-        y: 267
-        width: 15
-        height: 14
+        x: 222
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3202,10 +3202,10 @@ TextureImporter:
       name: 16x16_weapons_91
       rect:
         serializedVersion: 2
-        x: 179
-        y: 267
-        width: 16
-        height: 16
+        x: 244
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3224,10 +3224,10 @@ TextureImporter:
       name: 16x16_weapons_92
       rect:
         serializedVersion: 2
-        x: 201
-        y: 267
-        width: 16
-        height: 16
+        x: 266
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3246,10 +3246,10 @@ TextureImporter:
       name: 16x16_weapons_93
       rect:
         serializedVersion: 2
-        x: 223
-        y: 270
-        width: 13
-        height: 13
+        x: 288
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3268,10 +3268,10 @@ TextureImporter:
       name: 16x16_weapons_94
       rect:
         serializedVersion: 2
-        x: 233
-        y: 267
-        width: 6
-        height: 6
+        x: 310
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3290,10 +3290,10 @@ TextureImporter:
       name: 16x16_weapons_95
       rect:
         serializedVersion: 2
-        x: 247
-        y: 268
-        width: 12
-        height: 14
+        x: 332
+        y: 222
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3312,10 +3312,10 @@ TextureImporter:
       name: 16x16_weapons_96
       rect:
         serializedVersion: 2
-        x: 270
-        y: 268
-        width: 10
-        height: 13
+        x: 2
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3334,10 +3334,10 @@ TextureImporter:
       name: 16x16_weapons_97
       rect:
         serializedVersion: 2
-        x: 292
-        y: 269
-        width: 11
-        height: 12
+        x: 24
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3356,10 +3356,10 @@ TextureImporter:
       name: 16x16_weapons_98
       rect:
         serializedVersion: 2
-        x: 312
-        y: 270
-        width: 13
-        height: 9
+        x: 46
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3378,10 +3378,10 @@ TextureImporter:
       name: 16x16_weapons_99
       rect:
         serializedVersion: 2
-        x: 336
-        y: 270
-        width: 11
-        height: 10
+        x: 68
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3400,10 +3400,10 @@ TextureImporter:
       name: 16x16_weapons_100
       rect:
         serializedVersion: 2
-        x: 2
-        y: 247
-        width: 10
-        height: 15
+        x: 90
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3422,10 +3422,10 @@ TextureImporter:
       name: 16x16_weapons_101
       rect:
         serializedVersion: 2
-        x: 24
-        y: 254
-        width: 8
-        height: 8
+        x: 112
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3444,10 +3444,10 @@ TextureImporter:
       name: 16x16_weapons_102
       rect:
         serializedVersion: 2
-        x: 26
-        y: 244
-        width: 16
-        height: 16
+        x: 134
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3466,8 +3466,8 @@ TextureImporter:
       name: 16x16_weapons_103
       rect:
         serializedVersion: 2
-        x: 46
-        y: 244
+        x: 156
+        y: 200
         width: 18
         height: 18
       alignment: 0
@@ -3488,8 +3488,8 @@ TextureImporter:
       name: 16x16_weapons_104
       rect:
         serializedVersion: 2
-        x: 68
-        y: 244
+        x: 178
+        y: 200
         width: 18
         height: 18
       alignment: 0
@@ -3510,8 +3510,8 @@ TextureImporter:
       name: 16x16_weapons_105
       rect:
         serializedVersion: 2
-        x: 90
-        y: 244
+        x: 200
+        y: 200
         width: 18
         height: 18
       alignment: 0
@@ -3532,8 +3532,8 @@ TextureImporter:
       name: 16x16_weapons_106
       rect:
         serializedVersion: 2
-        x: 112
-        y: 244
+        x: 222
+        y: 200
         width: 18
         height: 18
       alignment: 0
@@ -3554,10 +3554,10 @@ TextureImporter:
       name: 16x16_weapons_107
       rect:
         serializedVersion: 2
-        x: 134
-        y: 255
-        width: 7
-        height: 7
+        x: 244
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3576,10 +3576,10 @@ TextureImporter:
       name: 16x16_weapons_108
       rect:
         serializedVersion: 2
-        x: 136
-        y: 244
-        width: 16
-        height: 16
+        x: 266
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3598,10 +3598,10 @@ TextureImporter:
       name: 16x16_weapons_109
       rect:
         serializedVersion: 2
-        x: 156
-        y: 255
-        width: 7
-        height: 7
+        x: 288
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3620,10 +3620,10 @@ TextureImporter:
       name: 16x16_weapons_110
       rect:
         serializedVersion: 2
-        x: 158
-        y: 244
-        width: 16
-        height: 16
+        x: 310
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3642,10 +3642,10 @@ TextureImporter:
       name: 16x16_weapons_111
       rect:
         serializedVersion: 2
-        x: 178
-        y: 251
-        width: 11
-        height: 11
+        x: 332
+        y: 200
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3664,10 +3664,10 @@ TextureImporter:
       name: 16x16_weapons_112
       rect:
         serializedVersion: 2
-        x: 185
-        y: 244
-        width: 11
-        height: 11
+        x: 2
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3686,10 +3686,10 @@ TextureImporter:
       name: 16x16_weapons_113
       rect:
         serializedVersion: 2
-        x: 200
-        y: 253
-        width: 9
-        height: 9
+        x: 24
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3708,10 +3708,10 @@ TextureImporter:
       name: 16x16_weapons_114
       rect:
         serializedVersion: 2
-        x: 205
-        y: 244
-        width: 13
-        height: 13
+        x: 46
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3730,8 +3730,8 @@ TextureImporter:
       name: 16x16_weapons_115
       rect:
         serializedVersion: 2
-        x: 222
-        y: 244
+        x: 68
+        y: 178
         width: 18
         height: 18
       alignment: 0
@@ -3752,8 +3752,8 @@ TextureImporter:
       name: 16x16_weapons_116
       rect:
         serializedVersion: 2
-        x: 244
-        y: 244
+        x: 90
+        y: 178
         width: 18
         height: 18
       alignment: 0
@@ -3774,10 +3774,10 @@ TextureImporter:
       name: 16x16_weapons_117
       rect:
         serializedVersion: 2
-        x: 266
-        y: 252
-        width: 10
-        height: 10
+        x: 112
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3796,10 +3796,10 @@ TextureImporter:
       name: 16x16_weapons_118
       rect:
         serializedVersion: 2
-        x: 269
-        y: 244
-        width: 15
-        height: 15
+        x: 134
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3818,10 +3818,10 @@ TextureImporter:
       name: 16x16_weapons_119
       rect:
         serializedVersion: 2
-        x: 289
-        y: 245
-        width: 16
-        height: 16
+        x: 156
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3840,10 +3840,10 @@ TextureImporter:
       name: 16x16_weapons_120
       rect:
         serializedVersion: 2
-        x: 311
-        y: 255
-        width: 6
-        height: 6
+        x: 178
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3862,10 +3862,10 @@ TextureImporter:
       name: 16x16_weapons_121
       rect:
         serializedVersion: 2
-        x: 313
-        y: 245
-        width: 14
-        height: 14
+        x: 200
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3884,10 +3884,10 @@ TextureImporter:
       name: 16x16_weapons_122
       rect:
         serializedVersion: 2
-        x: 333
-        y: 245
-        width: 16
-        height: 16
+        x: 222
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3906,10 +3906,10 @@ TextureImporter:
       name: 16x16_weapons_123
       rect:
         serializedVersion: 2
-        x: 10
-        y: 244
-        width: 9
-        height: 9
+        x: 244
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3928,8 +3928,8 @@ TextureImporter:
       name: 16x16_weapons_124
       rect:
         serializedVersion: 2
-        x: 2
-        y: 222
+        x: 266
+        y: 178
         width: 18
         height: 18
       alignment: 0
@@ -3950,10 +3950,10 @@ TextureImporter:
       name: 16x16_weapons_125
       rect:
         serializedVersion: 2
-        x: 24
-        y: 233
-        width: 7
-        height: 7
+        x: 288
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3972,10 +3972,10 @@ TextureImporter:
       name: 16x16_weapons_126
       rect:
         serializedVersion: 2
-        x: 25
-        y: 222
-        width: 17
-        height: 17
+        x: 310
+        y: 178
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -3994,10 +3994,10 @@ TextureImporter:
       name: 16x16_weapons_127
       rect:
         serializedVersion: 2
-        x: 46
-        y: 223
+        x: 332
+        y: 178
         width: 18
-        height: 16
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4016,8 +4016,8 @@ TextureImporter:
       name: 16x16_weapons_128
       rect:
         serializedVersion: 2
-        x: 68
-        y: 222
+        x: 2
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4038,8 +4038,8 @@ TextureImporter:
       name: 16x16_weapons_129
       rect:
         serializedVersion: 2
-        x: 90
-        y: 222
+        x: 24
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4060,10 +4060,10 @@ TextureImporter:
       name: 16x16_weapons_130
       rect:
         serializedVersion: 2
-        x: 112
-        y: 222
+        x: 46
+        y: 156
         width: 18
-        height: 17
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4082,8 +4082,8 @@ TextureImporter:
       name: 16x16_weapons_131
       rect:
         serializedVersion: 2
-        x: 134
-        y: 222
+        x: 68
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4104,8 +4104,8 @@ TextureImporter:
       name: 16x16_weapons_132
       rect:
         serializedVersion: 2
-        x: 156
-        y: 222
+        x: 90
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4126,8 +4126,8 @@ TextureImporter:
       name: 16x16_weapons_133
       rect:
         serializedVersion: 2
-        x: 178
-        y: 222
+        x: 112
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4148,10 +4148,10 @@ TextureImporter:
       name: 16x16_weapons_134
       rect:
         serializedVersion: 2
-        x: 201
-        y: 223
-        width: 16
-        height: 16
+        x: 134
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4170,10 +4170,10 @@ TextureImporter:
       name: 16x16_weapons_135
       rect:
         serializedVersion: 2
-        x: 223
-        y: 223
-        width: 16
-        height: 16
+        x: 156
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4192,8 +4192,8 @@ TextureImporter:
       name: 16x16_weapons_136
       rect:
         serializedVersion: 2
-        x: 244
-        y: 222
+        x: 178
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4214,10 +4214,10 @@ TextureImporter:
       name: 16x16_weapons_137
       rect:
         serializedVersion: 2
-        x: 266
-        y: 222
+        x: 200
+        y: 156
         width: 18
-        height: 17
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4236,10 +4236,10 @@ TextureImporter:
       name: 16x16_weapons_138
       rect:
         serializedVersion: 2
-        x: 289
-        y: 223
-        width: 16
-        height: 16
+        x: 222
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4258,10 +4258,10 @@ TextureImporter:
       name: 16x16_weapons_139
       rect:
         serializedVersion: 2
-        x: 311
-        y: 223
-        width: 16
-        height: 16
+        x: 244
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4280,10 +4280,10 @@ TextureImporter:
       name: 16x16_weapons_140
       rect:
         serializedVersion: 2
-        x: 332
-        y: 228
-        width: 12
-        height: 12
+        x: 266
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4302,10 +4302,10 @@ TextureImporter:
       name: 16x16_weapons_141
       rect:
         serializedVersion: 2
-        x: 341
-        y: 222
-        width: 9
-        height: 9
+        x: 288
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4324,8 +4324,8 @@ TextureImporter:
       name: 16x16_weapons_142
       rect:
         serializedVersion: 2
-        x: 2
-        y: 200
+        x: 310
+        y: 156
         width: 18
         height: 18
       alignment: 0
@@ -4346,10 +4346,10 @@ TextureImporter:
       name: 16x16_weapons_143
       rect:
         serializedVersion: 2
-        x: 24
-        y: 208
-        width: 10
-        height: 10
+        x: 332
+        y: 156
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4368,10 +4368,10 @@ TextureImporter:
       name: 16x16_weapons_144
       rect:
         serializedVersion: 2
-        x: 32
-        y: 200
-        width: 10
-        height: 10
+        x: 2
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4390,8 +4390,8 @@ TextureImporter:
       name: 16x16_weapons_145
       rect:
         serializedVersion: 2
-        x: 46
-        y: 200
+        x: 24
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4412,10 +4412,10 @@ TextureImporter:
       name: 16x16_weapons_146
       rect:
         serializedVersion: 2
-        x: 68
-        y: 210
-        width: 12
-        height: 8
+        x: 46
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4434,10 +4434,10 @@ TextureImporter:
       name: 16x16_weapons_147
       rect:
         serializedVersion: 2
-        x: 73
-        y: 205
-        width: 6
-        height: 7
+        x: 68
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4457,9 +4457,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 90
-        y: 208
-        width: 10
-        height: 10
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4478,10 +4478,10 @@ TextureImporter:
       name: 16x16_weapons_149
       rect:
         serializedVersion: 2
-        x: 97
-        y: 200
-        width: 11
-        height: 11
+        x: 112
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4500,10 +4500,10 @@ TextureImporter:
       name: 16x16_weapons_150
       rect:
         serializedVersion: 2
-        x: 112
-        y: 209
-        width: 9
-        height: 9
+        x: 134
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4522,10 +4522,10 @@ TextureImporter:
       name: 16x16_weapons_151
       rect:
         serializedVersion: 2
-        x: 117
-        y: 200
-        width: 13
-        height: 13
+        x: 156
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4544,8 +4544,8 @@ TextureImporter:
       name: 16x16_weapons_152
       rect:
         serializedVersion: 2
-        x: 134
-        y: 200
+        x: 178
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4566,8 +4566,8 @@ TextureImporter:
       name: 16x16_weapons_153
       rect:
         serializedVersion: 2
-        x: 156
-        y: 200
+        x: 200
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4588,8 +4588,8 @@ TextureImporter:
       name: 16x16_weapons_154
       rect:
         serializedVersion: 2
-        x: 178
-        y: 200
+        x: 222
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4610,8 +4610,8 @@ TextureImporter:
       name: 16x16_weapons_155
       rect:
         serializedVersion: 2
-        x: 200
-        y: 200
+        x: 244
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4632,8 +4632,8 @@ TextureImporter:
       name: 16x16_weapons_156
       rect:
         serializedVersion: 2
-        x: 222
-        y: 200
+        x: 266
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4654,10 +4654,10 @@ TextureImporter:
       name: 16x16_weapons_157
       rect:
         serializedVersion: 2
-        x: 244
-        y: 208
-        width: 13
-        height: 10
+        x: 288
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4676,10 +4676,10 @@ TextureImporter:
       name: 16x16_weapons_158
       rect:
         serializedVersion: 2
-        x: 252
-        y: 200
-        width: 10
-        height: 11
+        x: 310
+        y: 134
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4698,8 +4698,8 @@ TextureImporter:
       name: 16x16_weapons_159
       rect:
         serializedVersion: 2
-        x: 266
-        y: 200
+        x: 332
+        y: 134
         width: 18
         height: 18
       alignment: 0
@@ -4720,10 +4720,10 @@ TextureImporter:
       name: 16x16_weapons_160
       rect:
         serializedVersion: 2
-        x: 288
-        y: 207
-        width: 11
-        height: 11
+        x: 2
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4742,10 +4742,10 @@ TextureImporter:
       name: 16x16_weapons_161
       rect:
         serializedVersion: 2
-        x: 295
-        y: 200
-        width: 11
-        height: 11
+        x: 24
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4764,10 +4764,10 @@ TextureImporter:
       name: 16x16_weapons_162
       rect:
         serializedVersion: 2
-        x: 311
-        y: 208
-        width: 9
-        height: 9
+        x: 46
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4786,10 +4786,10 @@ TextureImporter:
       name: 16x16_weapons_163
       rect:
         serializedVersion: 2
-        x: 317
-        y: 201
-        width: 10
-        height: 10
+        x: 68
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4808,10 +4808,10 @@ TextureImporter:
       name: 16x16_weapons_164
       rect:
         serializedVersion: 2
-        x: 332
-        y: 209
-        width: 9
-        height: 9
+        x: 90
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4830,10 +4830,10 @@ TextureImporter:
       name: 16x16_weapons_165
       rect:
         serializedVersion: 2
-        x: 339
-        y: 200
-        width: 11
-        height: 11
+        x: 112
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4852,8 +4852,8 @@ TextureImporter:
       name: 16x16_weapons_166
       rect:
         serializedVersion: 2
-        x: 2
-        y: 178
+        x: 134
+        y: 112
         width: 18
         height: 18
       alignment: 0
@@ -4874,8 +4874,8 @@ TextureImporter:
       name: 16x16_weapons_167
       rect:
         serializedVersion: 2
-        x: 24
-        y: 178
+        x: 156
+        y: 112
         width: 18
         height: 18
       alignment: 0
@@ -4896,10 +4896,10 @@ TextureImporter:
       name: 16x16_weapons_168
       rect:
         serializedVersion: 2
-        x: 46
-        y: 178
+        x: 178
+        y: 112
         width: 18
-        height: 17
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4918,10 +4918,10 @@ TextureImporter:
       name: 16x16_weapons_169
       rect:
         serializedVersion: 2
-        x: 68
-        y: 178
+        x: 200
+        y: 112
         width: 18
-        height: 31
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4940,10 +4940,10 @@ TextureImporter:
       name: 16x16_weapons_170
       rect:
         serializedVersion: 2
-        x: 90
-        y: 182
-        width: 14
-        height: 14
+        x: 222
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4962,10 +4962,10 @@ TextureImporter:
       name: 16x16_weapons_171
       rect:
         serializedVersion: 2
-        x: 100
-        y: 178
-        width: 8
-        height: 8
+        x: 244
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4984,8 +4984,8 @@ TextureImporter:
       name: 16x16_weapons_172
       rect:
         serializedVersion: 2
-        x: 112
-        y: 178
+        x: 266
+        y: 112
         width: 18
         height: 18
       alignment: 0
@@ -5006,10 +5006,10 @@ TextureImporter:
       name: 16x16_weapons_173
       rect:
         serializedVersion: 2
-        x: 134
-        y: 182
-        width: 14
-        height: 14
+        x: 288
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5028,10 +5028,10 @@ TextureImporter:
       name: 16x16_weapons_174
       rect:
         serializedVersion: 2
-        x: 142
-        y: 178
-        width: 10
-        height: 10
+        x: 310
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5050,10 +5050,10 @@ TextureImporter:
       name: 16x16_weapons_175
       rect:
         serializedVersion: 2
-        x: 156
-        y: 182
-        width: 9
-        height: 10
+        x: 332
+        y: 112
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5072,10 +5072,10 @@ TextureImporter:
       name: 16x16_weapons_176
       rect:
         serializedVersion: 2
-        x: 163
-        y: 189
-        width: 7
-        height: 7
+        x: 2
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5094,10 +5094,10 @@ TextureImporter:
       name: 16x16_weapons_177
       rect:
         serializedVersion: 2
-        x: 163
-        y: 178
-        width: 11
-        height: 11
+        x: 24
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5116,10 +5116,10 @@ TextureImporter:
       name: 16x16_weapons_178
       rect:
         serializedVersion: 2
-        x: 178
-        y: 181
-        width: 15
-        height: 15
+        x: 46
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5138,10 +5138,10 @@ TextureImporter:
       name: 16x16_weapons_179
       rect:
         serializedVersion: 2
-        x: 189
-        y: 178
-        width: 7
-        height: 7
+        x: 68
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5160,10 +5160,10 @@ TextureImporter:
       name: 16x16_weapons_180
       rect:
         serializedVersion: 2
-        x: 200
-        y: 182
-        width: 14
-        height: 13
+        x: 90
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5182,10 +5182,10 @@ TextureImporter:
       name: 16x16_weapons_181
       rect:
         serializedVersion: 2
-        x: 209
-        y: 179
-        width: 9
-        height: 9
+        x: 112
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5204,8 +5204,8 @@ TextureImporter:
       name: 16x16_weapons_182
       rect:
         serializedVersion: 2
-        x: 222
-        y: 178
+        x: 134
+        y: 90
         width: 18
         height: 18
       alignment: 0
@@ -5226,10 +5226,10 @@ TextureImporter:
       name: 16x16_weapons_183
       rect:
         serializedVersion: 2
-        x: 244
-        y: 181
-        width: 11
-        height: 13
+        x: 156
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5248,10 +5248,10 @@ TextureImporter:
       name: 16x16_weapons_184
       rect:
         serializedVersion: 2
-        x: 246
-        y: 185
-        width: 13
-        height: 11
+        x: 178
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5270,10 +5270,10 @@ TextureImporter:
       name: 16x16_weapons_185
       rect:
         serializedVersion: 2
-        x: 251
-        y: 178
-        width: 11
-        height: 11
+        x: 200
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5292,8 +5292,8 @@ TextureImporter:
       name: 16x16_weapons_186
       rect:
         serializedVersion: 2
-        x: 266
-        y: 178
+        x: 222
+        y: 90
         width: 18
         height: 18
       alignment: 0
@@ -5314,10 +5314,10 @@ TextureImporter:
       name: 16x16_weapons_187
       rect:
         serializedVersion: 2
-        x: 288
-        y: 184
-        width: 7
-        height: 7
+        x: 244
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5336,10 +5336,10 @@ TextureImporter:
       name: 16x16_weapons_188
       rect:
         serializedVersion: 2
-        x: 293
-        y: 185
-        width: 7
-        height: 10
+        x: 266
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5358,10 +5358,10 @@ TextureImporter:
       name: 16x16_weapons_189
       rect:
         serializedVersion: 2
-        x: 298
-        y: 178
-        width: 8
-        height: 9
+        x: 288
+        y: 90
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5381,9 +5381,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 310
-        y: 180
+        y: 90
         width: 18
-        height: 14
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5403,9 +5403,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 332
-        y: 181
+        y: 90
         width: 18
-        height: 14
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5424,10 +5424,10 @@ TextureImporter:
       name: 16x16_weapons_192
       rect:
         serializedVersion: 2
-        x: 3
-        y: 157
-        width: 16
-        height: 16
+        x: 2
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5446,10 +5446,10 @@ TextureImporter:
       name: 16x16_weapons_193
       rect:
         serializedVersion: 2
-        x: 25
-        y: 158
-        width: 15
-        height: 15
+        x: 24
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5468,10 +5468,10 @@ TextureImporter:
       name: 16x16_weapons_194
       rect:
         serializedVersion: 2
-        x: 47
-        y: 157
-        width: 16
-        height: 16
+        x: 46
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5490,10 +5490,10 @@ TextureImporter:
       name: 16x16_weapons_195
       rect:
         serializedVersion: 2
-        x: 69
-        y: 157
-        width: 16
-        height: 16
+        x: 68
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5512,10 +5512,10 @@ TextureImporter:
       name: 16x16_weapons_196
       rect:
         serializedVersion: 2
-        x: 92
-        y: 158
-        width: 14
-        height: 14
+        x: 90
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5534,10 +5534,10 @@ TextureImporter:
       name: 16x16_weapons_197
       rect:
         serializedVersion: 2
-        x: 114
-        y: 158
-        width: 14
-        height: 14
+        x: 112
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5556,10 +5556,10 @@ TextureImporter:
       name: 16x16_weapons_198
       rect:
         serializedVersion: 2
-        x: 135
-        y: 157
-        width: 16
-        height: 16
+        x: 134
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5578,10 +5578,10 @@ TextureImporter:
       name: 16x16_weapons_199
       rect:
         serializedVersion: 2
-        x: 157
-        y: 157
-        width: 16
-        height: 16
+        x: 156
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5600,10 +5600,10 @@ TextureImporter:
       name: 16x16_weapons_200
       rect:
         serializedVersion: 2
-        x: 180
-        y: 158
-        width: 14
-        height: 14
+        x: 178
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5622,10 +5622,10 @@ TextureImporter:
       name: 16x16_weapons_201
       rect:
         serializedVersion: 2
-        x: 203
-        y: 159
-        width: 12
-        height: 12
+        x: 200
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5644,10 +5644,10 @@ TextureImporter:
       name: 16x16_weapons_202
       rect:
         serializedVersion: 2
-        x: 223
-        y: 157
-        width: 16
-        height: 16
+        x: 222
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5666,10 +5666,10 @@ TextureImporter:
       name: 16x16_weapons_203
       rect:
         serializedVersion: 2
-        x: 247
-        y: 157
-        width: 12
-        height: 15
+        x: 244
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5688,10 +5688,10 @@ TextureImporter:
       name: 16x16_weapons_204
       rect:
         serializedVersion: 2
-        x: 270
-        y: 158
-        width: 11
-        height: 13
+        x: 266
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5710,10 +5710,10 @@ TextureImporter:
       name: 16x16_weapons_205
       rect:
         serializedVersion: 2
-        x: 292
-        y: 158
-        width: 11
-        height: 13
+        x: 288
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5733,7 +5733,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 310
-        y: 156
+        y: 68
         width: 18
         height: 18
       alignment: 0
@@ -5754,10 +5754,10 @@ TextureImporter:
       name: 16x16_weapons_207
       rect:
         serializedVersion: 2
-        x: 333
-        y: 157
-        width: 16
-        height: 16
+        x: 332
+        y: 68
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5777,7 +5777,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 134
+        y: 46
         width: 18
         height: 18
       alignment: 0
@@ -5798,10 +5798,10 @@ TextureImporter:
       name: 16x16_weapons_209
       rect:
         serializedVersion: 2
-        x: 26
-        y: 135
-        width: 15
-        height: 15
+        x: 24
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5820,10 +5820,10 @@ TextureImporter:
       name: 16x16_weapons_210
       rect:
         serializedVersion: 2
-        x: 48
-        y: 135
-        width: 15
-        height: 15
+        x: 46
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5842,10 +5842,10 @@ TextureImporter:
       name: 16x16_weapons_211
       rect:
         serializedVersion: 2
-        x: 69
-        y: 135
-        width: 16
-        height: 16
+        x: 68
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5865,7 +5865,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 90
-        y: 134
+        y: 46
         width: 18
         height: 18
       alignment: 0
@@ -5886,10 +5886,10 @@ TextureImporter:
       name: 16x16_weapons_213
       rect:
         serializedVersion: 2
-        x: 113
-        y: 135
-        width: 16
-        height: 16
+        x: 112
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5908,10 +5908,10 @@ TextureImporter:
       name: 16x16_weapons_214
       rect:
         serializedVersion: 2
-        x: 114
-        y: 144
-        width: 6
-        height: 6
+        x: 134
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5930,10 +5930,10 @@ TextureImporter:
       name: 16x16_weapons_215
       rect:
         serializedVersion: 2
-        x: 135
-        y: 135
-        width: 16
-        height: 16
+        x: 156
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5952,10 +5952,10 @@ TextureImporter:
       name: 16x16_weapons_216
       rect:
         serializedVersion: 2
-        x: 157
-        y: 135
-        width: 16
-        height: 16
+        x: 178
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5974,10 +5974,10 @@ TextureImporter:
       name: 16x16_weapons_217
       rect:
         serializedVersion: 2
-        x: 158
-        y: 143
-        width: 7
-        height: 7
+        x: 200
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -5996,10 +5996,10 @@ TextureImporter:
       name: 16x16_weapons_218
       rect:
         serializedVersion: 2
-        x: 179
-        y: 135
-        width: 16
-        height: 16
+        x: 222
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6018,8 +6018,8 @@ TextureImporter:
       name: 16x16_weapons_219
       rect:
         serializedVersion: 2
-        x: 200
-        y: 134
+        x: 244
+        y: 46
         width: 18
         height: 18
       alignment: 0
@@ -6040,10 +6040,10 @@ TextureImporter:
       name: 16x16_weapons_220
       rect:
         serializedVersion: 2
-        x: 223
-        y: 135
-        width: 16
-        height: 16
+        x: 266
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6062,10 +6062,10 @@ TextureImporter:
       name: 16x16_weapons_221
       rect:
         serializedVersion: 2
-        x: 245
-        y: 135
-        width: 16
-        height: 16
+        x: 288
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6084,10 +6084,10 @@ TextureImporter:
       name: 16x16_weapons_222
       rect:
         serializedVersion: 2
-        x: 267
-        y: 135
-        width: 16
-        height: 16
+        x: 310
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6106,10 +6106,10 @@ TextureImporter:
       name: 16x16_weapons_223
       rect:
         serializedVersion: 2
-        x: 289
-        y: 135
-        width: 15
-        height: 15
+        x: 332
+        y: 46
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6128,10 +6128,10 @@ TextureImporter:
       name: 16x16_weapons_224
       rect:
         serializedVersion: 2
-        x: 312
-        y: 135
-        width: 15
-        height: 15
+        x: 2
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6150,10 +6150,10 @@ TextureImporter:
       name: 16x16_weapons_225
       rect:
         serializedVersion: 2
-        x: 334
-        y: 136
-        width: 14
-        height: 14
+        x: 24
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6172,10 +6172,10 @@ TextureImporter:
       name: 16x16_weapons_226
       rect:
         serializedVersion: 2
-        x: 3
-        y: 113
-        width: 16
-        height: 16
+        x: 46
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6194,10 +6194,10 @@ TextureImporter:
       name: 16x16_weapons_227
       rect:
         serializedVersion: 2
-        x: 25
-        y: 114
-        width: 15
-        height: 15
+        x: 68
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6216,10 +6216,10 @@ TextureImporter:
       name: 16x16_weapons_228
       rect:
         serializedVersion: 2
-        x: 26
-        y: 113
-        width: 15
-        height: 15
+        x: 90
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6238,10 +6238,10 @@ TextureImporter:
       name: 16x16_weapons_229
       rect:
         serializedVersion: 2
-        x: 48
-        y: 114
-        width: 14
-        height: 14
+        x: 112
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6260,10 +6260,10 @@ TextureImporter:
       name: 16x16_weapons_230
       rect:
         serializedVersion: 2
-        x: 55
-        y: 123
-        width: 7
-        height: 6
+        x: 134
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6282,10 +6282,10 @@ TextureImporter:
       name: 16x16_weapons_231
       rect:
         serializedVersion: 2
-        x: 69
-        y: 113
-        width: 16
-        height: 16
+        x: 156
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6304,8 +6304,8 @@ TextureImporter:
       name: 16x16_weapons_232
       rect:
         serializedVersion: 2
-        x: 90
-        y: 112
+        x: 178
+        y: 24
         width: 18
         height: 18
       alignment: 0
@@ -6326,10 +6326,10 @@ TextureImporter:
       name: 16x16_weapons_233
       rect:
         serializedVersion: 2
-        x: 113
-        y: 115
-        width: 7
-        height: 9
+        x: 200
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6348,10 +6348,10 @@ TextureImporter:
       name: 16x16_weapons_234
       rect:
         serializedVersion: 2
-        x: 114
-        y: 113
-        width: 15
-        height: 15
+        x: 222
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6370,10 +6370,10 @@ TextureImporter:
       name: 16x16_weapons_235
       rect:
         serializedVersion: 2
-        x: 118
-        y: 122
-        width: 9
-        height: 7
+        x: 244
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6392,10 +6392,10 @@ TextureImporter:
       name: 16x16_weapons_236
       rect:
         serializedVersion: 2
-        x: 136
-        y: 114
-        width: 14
-        height: 14
+        x: 266
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6414,10 +6414,10 @@ TextureImporter:
       name: 16x16_weapons_237
       rect:
         serializedVersion: 2
-        x: 159
-        y: 115
-        width: 12
-        height: 12
+        x: 288
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6436,10 +6436,10 @@ TextureImporter:
       name: 16x16_weapons_238
       rect:
         serializedVersion: 2
-        x: 162
-        y: 114
-        width: 10
-        height: 10
+        x: 310
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6458,10 +6458,10 @@ TextureImporter:
       name: 16x16_weapons_239
       rect:
         serializedVersion: 2
-        x: 179
-        y: 113
-        width: 16
-        height: 16
+        x: 332
+        y: 24
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6480,10 +6480,10 @@ TextureImporter:
       name: 16x16_weapons_240
       rect:
         serializedVersion: 2
-        x: 203
-        y: 114
-        width: 13
-        height: 13
+        x: 2
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6502,10 +6502,10 @@ TextureImporter:
       name: 16x16_weapons_241
       rect:
         serializedVersion: 2
-        x: 222
-        y: 112
+        x: 24
+        y: 2
         width: 18
-        height: 17
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6524,10 +6524,10 @@ TextureImporter:
       name: 16x16_weapons_242
       rect:
         serializedVersion: 2
-        x: 232
-        y: 121
-        width: 7
-        height: 7
+        x: 46
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6546,10 +6546,10 @@ TextureImporter:
       name: 16x16_weapons_243
       rect:
         serializedVersion: 2
-        x: 247
-        y: 114
-        width: 13
-        height: 13
+        x: 68
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6568,10 +6568,10 @@ TextureImporter:
       name: 16x16_weapons_244
       rect:
         serializedVersion: 2
-        x: 272
-        y: 113
-        width: 7
-        height: 16
+        x: 90
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6590,8 +6590,8 @@ TextureImporter:
       name: 16x16_weapons_245
       rect:
         serializedVersion: 2
-        x: 288
-        y: 112
+        x: 112
+        y: 2
         width: 18
         height: 18
       alignment: 0
@@ -6612,10 +6612,10 @@ TextureImporter:
       name: 16x16_weapons_246
       rect:
         serializedVersion: 2
-        x: 311
-        y: 113
-        width: 16
-        height: 16
+        x: 134
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6634,10 +6634,10 @@ TextureImporter:
       name: 16x16_weapons_247
       rect:
         serializedVersion: 2
-        x: 334
-        y: 114
-        width: 14
-        height: 14
+        x: 156
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6656,10 +6656,10 @@ TextureImporter:
       name: 16x16_weapons_248
       rect:
         serializedVersion: 2
-        x: 47
-        y: 114
-        width: 6
-        height: 7
+        x: 178
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6678,10 +6678,10 @@ TextureImporter:
       name: 16x16_weapons_249
       rect:
         serializedVersion: 2
-        x: 232
-        y: 113
-        width: 7
-        height: 7
+        x: 200
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6700,10 +6700,10 @@ TextureImporter:
       name: 16x16_weapons_250
       rect:
         serializedVersion: 2
-        x: 7
-        y: 95
-        width: 7
-        height: 7
+        x: 222
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6722,10 +6722,10 @@ TextureImporter:
       name: 16x16_weapons_251
       rect:
         serializedVersion: 2
-        x: 28
-        y: 94
-        width: 9
-        height: 9
+        x: 244
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6744,10 +6744,10 @@ TextureImporter:
       name: 16x16_weapons_252
       rect:
         serializedVersion: 2
-        x: 49
-        y: 93
-        width: 11
-        height: 11
+        x: 266
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6766,10 +6766,10 @@ TextureImporter:
       name: 16x16_weapons_253
       rect:
         serializedVersion: 2
-        x: 70
-        y: 92
-        width: 13
-        height: 13
+        x: 288
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6788,10 +6788,10 @@ TextureImporter:
       name: 16x16_weapons_254
       rect:
         serializedVersion: 2
-        x: 94
-        y: 94
-        width: 10
-        height: 10
+        x: 310
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6810,10 +6810,10 @@ TextureImporter:
       name: 16x16_weapons_255
       rect:
         serializedVersion: 2
-        x: 115
-        y: 93
-        width: 12
-        height: 12
+        x: 332
+        y: 2
+        width: 18
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -6828,2255 +6828,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_256
-      rect:
-        serializedVersion: 2
-        x: 136
-        y: 92
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe9f39b7016094120800000000000000
-      internalID: 2398454944414038511
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_257
-      rect:
-        serializedVersion: 2
-        x: 157
-        y: 91
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6c336bc20415d51f0800000000000000
-      internalID: -1054597401664932922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_258
-      rect:
-        serializedVersion: 2
-        x: 178
-        y: 90
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 50dd89ac7db639330800000000000000
-      internalID: 3716432692071947525
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_259
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 90
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f20d5f44d08fb5c10800000000000000
-      internalID: 2043499591817875503
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_260
-      rect:
-        serializedVersion: 2
-        x: 222
-        y: 90
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 690d97d14532553b0800000000000000
-      internalID: -5524470523721297770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_261
-      rect:
-        serializedVersion: 2
-        x: 245
-        y: 91
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5fcbe17727b7d3b40800000000000000
-      internalID: 5421625257978936565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_262
-      rect:
-        serializedVersion: 2
-        x: 268
-        y: 92
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e406b77691ec124d0800000000000000
-      internalID: -3161018854931734450
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_263
-      rect:
-        serializedVersion: 2
-        x: 290
-        y: 93
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d560eb68652ae950800000000000000
-      internalID: 6479032144342574548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_264
-      rect:
-        serializedVersion: 2
-        x: 310
-        y: 91
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 51ff8646168a73ba0800000000000000
-      internalID: -6109229233254891755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_265
-      rect:
-        serializedVersion: 2
-        x: 332
-        y: 91
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: df482312777177130800000000000000
-      internalID: 3564343430512542973
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_266
-      rect:
-        serializedVersion: 2
-        x: 8
-        y: 72
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bb13c95881b63cb90800000000000000
-      internalID: -7222811624307150405
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_267
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 71
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 78d8e8ca963ec1270800000000000000
-      internalID: 8222697062677777799
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_268
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 70
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f2fd1361f8da02150800000000000000
-      internalID: 5845863146391199535
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_269
-      rect:
-        serializedVersion: 2
-        x: 70
-        y: 70
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e9e3ca8e579aef990800000000000000
-      internalID: -7350251217942200674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_270
-      rect:
-        serializedVersion: 2
-        x: 91
-        y: 69
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a74a1d88ab8efd2f0800000000000000
-      internalID: -945781508867513222
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_271
-      rect:
-        serializedVersion: 2
-        x: 117
-        y: 72
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec8a4c24b9530b760800000000000000
-      internalID: 7471530722764040398
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_272
-      rect:
-        serializedVersion: 2
-        x: 138
-        y: 71
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea763930695235690800000000000000
-      internalID: -7614701218718062674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_273
-      rect:
-        serializedVersion: 2
-        x: 159
-        y: 70
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9aa60ad0e5ab2e690800000000000000
-      internalID: -7574286710165443927
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_274
-      rect:
-        serializedVersion: 2
-        x: 180
-        y: 70
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 28f6b2f71dddd40d0800000000000000
-      internalID: -3436847048762364030
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_275
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 68
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea58087b60c605ab0800000000000000
-      internalID: -5021394808413846098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_276
-      rect:
-        serializedVersion: 2
-        x: 222
-        y: 68
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c987b08a263246270800000000000000
-      internalID: 8242752124627941532
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_277
-      rect:
-        serializedVersion: 2
-        x: 244
-        y: 68
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 53caf64525df07d50800000000000000
-      internalID: 6733159972964641845
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_278
-      rect:
-        serializedVersion: 2
-        x: 266
-        y: 68
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c5e6a7452af1d1f0800000000000000
-      internalID: -1021760602413537854
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_279
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 69
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3184fdbb7f36ffe60800000000000000
-      internalID: 7998221378893334547
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_280
-      rect:
-        serializedVersion: 2
-        x: 310
-        y: 68
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3e63a6fe0685cc410800000000000000
-      internalID: 1498669949364352739
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_281
-      rect:
-        serializedVersion: 2
-        x: 333
-        y: 69
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b488371da413f8ed0800000000000000
-      internalID: -2409653078208575413
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_282
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 51
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9bdd60cebe0599140800000000000000
-      internalID: 4726898258109455801
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_283
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 49
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63ebb9330c193b0b0800000000000000
-      internalID: -5714063247517434314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_284
-      rect:
-        serializedVersion: 2
-        x: 50
-        y: 50
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c54ea9ee49d1347f0800000000000000
-      internalID: -629626997406243748
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_285
-      rect:
-        serializedVersion: 2
-        x: 70
-        y: 48
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bd78f6c53ea7fdfc0800000000000000
-      internalID: -3467918071125014565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_286
-      rect:
-        serializedVersion: 2
-        x: 92
-        y: 47
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dda8bb56e9e9aa260800000000000000
-      internalID: 7109669364906560221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_287
-      rect:
-        serializedVersion: 2
-        x: 113
-        y: 47
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 16879e27ac870dc30800000000000000
-      internalID: 4382135248338122849
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_288
-      rect:
-        serializedVersion: 2
-        x: 136
-        y: 48
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ac1d81a1f8c57b680800000000000000
-      internalID: -8739414782201245238
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_289
-      rect:
-        serializedVersion: 2
-        x: 157
-        y: 47
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6e033c18141b210e0800000000000000
-      internalID: -2300581564724858650
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_290
-      rect:
-        serializedVersion: 2
-        x: 179
-        y: 48
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: abc8a681c1885a2e0800000000000000
-      internalID: -2115134795730481990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_291
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 46
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c673cc072abc3d770800000000000000
-      internalID: 8634468809136945004
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_292
-      rect:
-        serializedVersion: 2
-        x: 223
-        y: 47
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fdd1a1c272ebcfc00800000000000000
-      internalID: 935831898039131615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_293
-      rect:
-        serializedVersion: 2
-        x: 245
-        y: 47
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b49f244bf8a40a50800000000000000
-      internalID: 6486495160454583480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_294
-      rect:
-        serializedVersion: 2
-        x: 267
-        y: 47
-        width: 16
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5c1e2ffa109b978a0800000000000000
-      internalID: -6306806386257632827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_295
-      rect:
-        serializedVersion: 2
-        x: 272
-        y: 56
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d115aa2283b402c10800000000000000
-      internalID: 2026702536788562205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_296
-      rect:
-        serializedVersion: 2
-        x: 289
-        y: 47
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7c437c0f1971b1a40800000000000000
-      internalID: 5339887698755138759
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_297
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 47
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2467871f812e3b4d0800000000000000
-      internalID: -3119901520079325630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_298
-      rect:
-        serializedVersion: 2
-        x: 332
-        y: 47
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e44aa4b7a59f06670800000000000000
-      internalID: 8530091861250581582
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_299
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 27
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ef156e86c802ecc60800000000000000
-      internalID: 7840239788726047230
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_300
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 27
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8f207e081721e6180800000000000000
-      internalID: -9120331916675448072
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_301
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 33
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d21ebaff2904ea820800000000000000
-      internalID: 2931351407563628845
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_302
-      rect:
-        serializedVersion: 2
-        x: 47
-        y: 25
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8ad5f3ba37145efa0800000000000000
-      internalID: -5772135382355321432
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_303
-      rect:
-        serializedVersion: 2
-        x: 54
-        y: 32
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 680a9ccf83993a040800000000000000
-      internalID: 4657734909669515398
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_304
-      rect:
-        serializedVersion: 2
-        x: 68
-        y: 24
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 677e9cb2d20080d10800000000000000
-      internalID: 2091922220921775990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_305
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 32
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0dfa0a22f03058030800000000000000
-      internalID: 3496204049263407056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_306
-      rect:
-        serializedVersion: 2
-        x: 91
-        y: 31
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 43ac3e281e5c8e680800000000000000
-      internalID: -8725506705676056012
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_307
-      rect:
-        serializedVersion: 2
-        x: 97
-        y: 25
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fc37cf1ed4bec32c0800000000000000
-      internalID: -4450423612012465201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_308
-      rect:
-        serializedVersion: 2
-        x: 115
-        y: 27
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 25ccc7bbebcfecde0800000000000000
-      internalID: -1310832545398731694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_309
-      rect:
-        serializedVersion: 2
-        x: 121
-        y: 33
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e2119d9f3d3d88080800000000000000
-      internalID: -9184858532638813906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_310
-      rect:
-        serializedVersion: 2
-        x: 134
-        y: 24
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 761646e89cff37f70800000000000000
-      internalID: 9183965306281025895
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_311
-      rect:
-        serializedVersion: 2
-        x: 140
-        y: 36
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 306b480145c3e0340800000000000000
-      internalID: 4831865781967173123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_312
-      rect:
-        serializedVersion: 2
-        x: 146
-        y: 30
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a84e3d18fceea40d0800000000000000
-      internalID: -3437672790540163958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_313
-      rect:
-        serializedVersion: 2
-        x: 166
-        y: 33
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3c1ba71dda3f27a90800000000000000
-      internalID: -7317518516654263869
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_314
-      rect:
-        serializedVersion: 2
-        x: 179
-        y: 25
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f7952d692be2f08e0800000000000000
-      internalID: -1725108787690186369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_315
-      rect:
-        serializedVersion: 2
-        x: 188
-        y: 34
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 442904d23828de180800000000000000
-      internalID: -9084461373424889276
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_316
-      rect:
-        serializedVersion: 2
-        x: 209
-        y: 33
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c5a005c03110e7800800000000000000
-      internalID: 611927780691544668
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_317
-      rect:
-        serializedVersion: 2
-        x: 223
-        y: 25
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c1156026a4c486aa0800000000000000
-      internalID: -6167595807328022244
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_318
-      rect:
-        serializedVersion: 2
-        x: 232
-        y: 34
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5d82e82cfdfb89ba0800000000000000
-      internalID: -6081900329001146155
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_319
-      rect:
-        serializedVersion: 2
-        x: 244
-        y: 24
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cb55d01ddaf498e60800000000000000
-      internalID: 7964985023936681404
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_320
-      rect:
-        serializedVersion: 2
-        x: 253
-        y: 33
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8f0c2bb763d147080800000000000000
-      internalID: -9190688819715587848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_321
-      rect:
-        serializedVersion: 2
-        x: 266
-        y: 24
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 438635e0c35a58a30800000000000000
-      internalID: 4216958303459305524
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_322
-      rect:
-        serializedVersion: 2
-        x: 276
-        y: 34
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f6c9d83d662225cb0800000000000000
-      internalID: -4876797621457544081
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_323
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 24
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb3cd52970c7b9740800000000000000
-      internalID: 5159854170045268926
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_324
-      rect:
-        serializedVersion: 2
-        x: 296
-        y: 32
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 01f8ad7c971bd53e0800000000000000
-      internalID: -2063297917663670512
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_325
-      rect:
-        serializedVersion: 2
-        x: 317
-        y: 31
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a602498bcd04737f0800000000000000
-      internalID: -632965905888567190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_326
-      rect:
-        serializedVersion: 2
-        x: 339
-        y: 31
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9d55734819651db80800000000000000
-      internalID: -8371815049316575783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_327
-      rect:
-        serializedVersion: 2
-        x: 90
-        y: 24
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 09058429a48920ee0800000000000000
-      internalID: -1296306296680066928
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_328
-      rect:
-        serializedVersion: 2
-        x: 159
-        y: 26
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7640e7ee957b77420800000000000000
-      internalID: 2627770504475182183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_329
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 24
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3504f2783b67ada00800000000000000
-      internalID: 782067998741446739
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_330
-      rect:
-        serializedVersion: 2
-        x: 311
-        y: 25
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 46d4413274bd28600800000000000000
-      internalID: 469178409777646948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_331
-      rect:
-        serializedVersion: 2
-        x: 333
-        y: 25
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ce643c877ae5f5810800000000000000
-      internalID: 1756226453076395756
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_332
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 3
-        width: 13
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 90326ffd3ffdedec0800000000000000
-      internalID: -3540146018539134199
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_333
-      rect:
-        serializedVersion: 2
-        x: 25
-        y: 8
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 12b165378fe189620800000000000000
-      internalID: 2781006822337026849
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_334
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 10
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cffafe54bba1db820800000000000000
-      internalID: 2935531923749974012
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_335
-      rect:
-        serializedVersion: 2
-        x: 29
-        y: 12
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe8ddc9277ad8d8e0800000000000000
-      internalID: -1668343456603449105
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_336
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 3
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 61939d4f88bf07620800000000000000
-      internalID: 2769990336474855702
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_337
-      rect:
-        serializedVersion: 2
-        x: 46
-        y: 3
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d730454b64ce4ec80800000000000000
-      internalID: -8294244825292340355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_338
-      rect:
-        serializedVersion: 2
-        x: 68
-        y: 2
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1a3bfb755b7e23080800000000000000
-      internalID: -9209043521971965023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_339
-      rect:
-        serializedVersion: 2
-        x: 73
-        y: 7
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eda41f95732ad86e0800000000000000
-      internalID: -1833631114654037282
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_340
-      rect:
-        serializedVersion: 2
-        x: 92
-        y: 4
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 67960e1b1e4539d90800000000000000
-      internalID: -7092231659849750154
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_341
-      rect:
-        serializedVersion: 2
-        x: 114
-        y: 6
-        width: 12
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec706fbdf902a50d0800000000000000
-      internalID: -3433395894954358834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_342
-      rect:
-        serializedVersion: 2
-        x: 135
-        y: 8
-        width: 10
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3b367d6c1095707e0800000000000000
-      internalID: -1799371661945379917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_343
-      rect:
-        serializedVersion: 2
-        x: 157
-        y: 2
-        width: 16
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 41a490f8fb21924d0800000000000000
-      internalID: -3158973049675888108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_344
-      rect:
-        serializedVersion: 2
-        x: 179
-        y: 3
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9ff570f02a85e4520800000000000000
-      internalID: 2688183480646852601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_345
-      rect:
-        serializedVersion: 2
-        x: 204
-        y: 6
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1d87823709f175fe0800000000000000
-      internalID: -1200456070403163951
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_346
-      rect:
-        serializedVersion: 2
-        x: 209
-        y: 11
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fec1440bb704b18f0800000000000000
-      internalID: -568790027949826833
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_347
-      rect:
-        serializedVersion: 2
-        x: 226
-        y: 6
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6657264ccb4d88100800000000000000
-      internalID: 110572098084304230
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_348
-      rect:
-        serializedVersion: 2
-        x: 229
-        y: 9
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d34fa71f8e64fb3b0800000000000000
-      internalID: -5494595054070991811
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_349
-      rect:
-        serializedVersion: 2
-        x: 245
-        y: 3
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 082e1f8224a38b620800000000000000
-      internalID: 2790044024985215616
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_350
-      rect:
-        serializedVersion: 2
-        x: 267
-        y: 3
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a4229f8e1c6a71d0800000000000000
-      internalID: -3352248094110374745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_351
-      rect:
-        serializedVersion: 2
-        x: 288
-        y: 2
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f8d6835ef78838420800000000000000
-      internalID: 2631096690202406287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_352
-      rect:
-        serializedVersion: 2
-        x: 310
-        y: 2
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 75f99c53dec583180800000000000000
-      internalID: -9135449670241640617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_353
-      rect:
-        serializedVersion: 2
-        x: 333
-        y: 3
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 52fc7132ee3a72bb0800000000000000
-      internalID: -4960816221339005147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_354
-      rect:
-        serializedVersion: 2
-        x: 123
-        y: 3
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 48039d5fdb796b790800000000000000
-      internalID: -7514652086091829116
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_355
-      rect:
-        serializedVersion: 2
-        x: 142
-        y: 3
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 282dcbb97192ef800800000000000000
-      internalID: 648000577761759874
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_356
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 2
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd2c4e946a00ff5b0800000000000000
-      internalID: -5332542719579077923
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 16x16_weapons_357
-      rect:
-        serializedVersion: 2
-        x: 222
-        y: 2
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b0932036a77533930800000000000000
-      internalID: 4121734267132852491
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e7501cba3490ab14db4ab7b456b0348f
     internalID: 0
     vertices: []
     indices: 
@@ -9261,119 +7017,17 @@ TextureImporter:
       16x16_weapons_253: -6260830722335925993
       16x16_weapons_254: 1800174284645481905
       16x16_weapons_255: -1970294734421730302
-      16x16_weapons_256: 2398454944414038511
-      16x16_weapons_257: -1054597401664932922
-      16x16_weapons_258: 3716432692071947525
-      16x16_weapons_259: 2043499591817875503
       16x16_weapons_26: 9034484143277523732
-      16x16_weapons_260: -5524470523721297770
-      16x16_weapons_261: 5421625257978936565
-      16x16_weapons_262: -3161018854931734450
-      16x16_weapons_263: 6479032144342574548
-      16x16_weapons_264: -6109229233254891755
-      16x16_weapons_265: 3564343430512542973
-      16x16_weapons_266: -7222811624307150405
-      16x16_weapons_267: 8222697062677777799
-      16x16_weapons_268: 5845863146391199535
-      16x16_weapons_269: -7350251217942200674
       16x16_weapons_27: 2471858553218049648
-      16x16_weapons_270: -945781508867513222
-      16x16_weapons_271: 7471530722764040398
-      16x16_weapons_272: -7614701218718062674
-      16x16_weapons_273: -7574286710165443927
-      16x16_weapons_274: -3436847048762364030
-      16x16_weapons_275: -5021394808413846098
-      16x16_weapons_276: 8242752124627941532
-      16x16_weapons_277: 6733159972964641845
-      16x16_weapons_278: -1021760602413537854
-      16x16_weapons_279: 7998221378893334547
       16x16_weapons_28: 4601703663632687695
-      16x16_weapons_280: 1498669949364352739
-      16x16_weapons_281: -2409653078208575413
-      16x16_weapons_282: 4726898258109455801
-      16x16_weapons_283: -5714063247517434314
-      16x16_weapons_284: -629626997406243748
-      16x16_weapons_285: -3467918071125014565
-      16x16_weapons_286: 7109669364906560221
-      16x16_weapons_287: 4382135248338122849
-      16x16_weapons_288: -8739414782201245238
-      16x16_weapons_289: -2300581564724858650
       16x16_weapons_29: -6088967415756711013
-      16x16_weapons_290: -2115134795730481990
-      16x16_weapons_291: 8634468809136945004
-      16x16_weapons_292: 935831898039131615
-      16x16_weapons_293: 6486495160454583480
-      16x16_weapons_294: -6306806386257632827
-      16x16_weapons_295: 2026702536788562205
-      16x16_weapons_296: 5339887698755138759
-      16x16_weapons_297: -3119901520079325630
-      16x16_weapons_298: 8530091861250581582
-      16x16_weapons_299: 7840239788726047230
       16x16_weapons_3: 785303386509548584
       16x16_weapons_30: 7191486729353603412
-      16x16_weapons_300: -9120331916675448072
-      16x16_weapons_301: 2931351407563628845
-      16x16_weapons_302: -5772135382355321432
-      16x16_weapons_303: 4657734909669515398
-      16x16_weapons_304: 2091922220921775990
-      16x16_weapons_305: 3496204049263407056
-      16x16_weapons_306: -8725506705676056012
-      16x16_weapons_307: -4450423612012465201
-      16x16_weapons_308: -1310832545398731694
-      16x16_weapons_309: -9184858532638813906
       16x16_weapons_31: -6773618816208974012
-      16x16_weapons_310: 9183965306281025895
-      16x16_weapons_311: 4831865781967173123
-      16x16_weapons_312: -3437672790540163958
-      16x16_weapons_313: -7317518516654263869
-      16x16_weapons_314: -1725108787690186369
-      16x16_weapons_315: -9084461373424889276
-      16x16_weapons_316: 611927780691544668
-      16x16_weapons_317: -6167595807328022244
-      16x16_weapons_318: -6081900329001146155
-      16x16_weapons_319: 7964985023936681404
       16x16_weapons_32: -6280533408145982254
-      16x16_weapons_320: -9190688819715587848
-      16x16_weapons_321: 4216958303459305524
-      16x16_weapons_322: -4876797621457544081
-      16x16_weapons_323: 5159854170045268926
-      16x16_weapons_324: -2063297917663670512
-      16x16_weapons_325: -632965905888567190
-      16x16_weapons_326: -8371815049316575783
-      16x16_weapons_327: -1296306296680066928
-      16x16_weapons_328: 2627770504475182183
-      16x16_weapons_329: 782067998741446739
       16x16_weapons_33: -2657562121582784671
-      16x16_weapons_330: 469178409777646948
-      16x16_weapons_331: 1756226453076395756
-      16x16_weapons_332: -3540146018539134199
-      16x16_weapons_333: 2781006822337026849
-      16x16_weapons_334: 2935531923749974012
-      16x16_weapons_335: -1668343456603449105
-      16x16_weapons_336: 2769990336474855702
-      16x16_weapons_337: -8294244825292340355
-      16x16_weapons_338: -9209043521971965023
-      16x16_weapons_339: -1833631114654037282
       16x16_weapons_34: -3553300242241236064
-      16x16_weapons_340: -7092231659849750154
-      16x16_weapons_341: -3433395894954358834
-      16x16_weapons_342: -1799371661945379917
-      16x16_weapons_343: -3158973049675888108
-      16x16_weapons_344: 2688183480646852601
-      16x16_weapons_345: -1200456070403163951
-      16x16_weapons_346: -568790027949826833
-      16x16_weapons_347: 110572098084304230
-      16x16_weapons_348: -5494595054070991811
-      16x16_weapons_349: 2790044024985215616
       16x16_weapons_35: 7220349086764655618
-      16x16_weapons_350: -3352248094110374745
-      16x16_weapons_351: 2631096690202406287
-      16x16_weapons_352: -9135449670241640617
-      16x16_weapons_353: -4960816221339005147
-      16x16_weapons_354: -7514652086091829116
-      16x16_weapons_355: 648000577761759874
-      16x16_weapons_356: -5332542719579077923
-      16x16_weapons_357: 4121734267132852491
       16x16_weapons_36: 633807025989584057
       16x16_weapons_37: 6011008758409193143
       16x16_weapons_38: -2951164986920114844
