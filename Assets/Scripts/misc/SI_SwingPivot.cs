@@ -33,7 +33,6 @@ public class SI_SwingPivot : MonoBehaviour
 
         // Angle Bonus
         var skillStats = _skillInstance.Skill.Stats;
-        swingAngle *= skillStats.Duration.Value.Remap(skillStats.Duration.BaseValue, 2f * skillStats.Duration.BaseValue, 1f, 2f);
         swingAngle *= skillStats.Speed.Value.Remap(skillStats.Speed.BaseValue, 2f * skillStats.Speed.BaseValue, 1f, 2f);
         float endAngle = 0f;
 

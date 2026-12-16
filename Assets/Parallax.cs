@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Parallax : MonoBehaviour
 {
-    [SerializeField] float _amount;
+    public float _amount;
 
     Vector2 _initPos;
 

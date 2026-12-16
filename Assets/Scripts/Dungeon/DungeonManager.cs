@@ -168,21 +168,42 @@ public class DungeonManager : Singleton<DungeonManager>
         PlayerPrefs.SetInt($"MaxTier_{biomeType}", maxTier);
         PlayerPrefs.SetInt("SelectedTier", maxTier);
     }
-    public static bool GetHasCollectedRelic(BiomeEnum biomeType, int tier)
+    public static bool GetHasCollectedRelic(BiomeEnum biomeType, int tier, int bossIndex)
     {
-        return PlayerPrefs.GetInt($"Relic_{biomeType}_{tier}", 0) > 0;
+        return PlayerPrefs.GetInt($"Relic_{biomeType}_{tier}_{bossIndex}", 0) > 0;
+    }
+    public int GetLoopsToNextRelic()
+    {
+        if (IsRelicInCurrentLoop())
+        {
+            Debug.Log("There is relic in loop: " + DungeonManager.I.MainDungeonData.RunLoop);
+            return 0;
+        }
+
+        int loops = 0;
+        for(int i = 1; i < 100; i++)
+        {
+            loops++;
+            bool collectedRelic = GetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier, DungeonManager.I.MainDungeonData.RunLoop + i);
+            if (!collectedRelic) break;
+        }
+        return loops;
     }
     public bool GetHasCollectedRelic()
     {
-        return GetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier);
+        return GetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier, DungeonManager.I.FinalBossesDefeated);
     }
-    public void SetHasCollectedRelic()
+    public bool IsRelicInCurrentLoop()
     {
-        SetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier);
+        return !GetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier, DungeonManager.I.MainDungeonData.RunLoop);
     }
-    public static void SetHasCollectedRelic(BiomeEnum biomeType, int tier)
+    public void SetHasCollectedRelic(int bossIndex)
     {
-        PlayerPrefs.SetInt($"Relic_{biomeType}_{tier}", 1);
+        SetHasCollectedRelic(MainDungeonData.Biome, MainDungeonData.RunTier, bossIndex);
+    }
+    public static void SetHasCollectedRelic(BiomeEnum biomeType, int tier, int bossIndex)
+    {
+        PlayerPrefs.SetInt($"Relic_{biomeType}_{tier}_{bossIndex}", 1);
     }
 
     public static BiomeEnum SampleBiome(int seed, Vector2Int coord, int runTier)

@@ -38,7 +38,7 @@ public class ActorPickupSystem : MonoBehaviour
     private void FixedUpdate()
     {
         
-        Debug.Log("MagnetMult: " + _magnetMult);
+        //Debug.Log("MagnetMult: " + _magnetMult);
         float range = _magnetMult * Range;
         Collider2D[] colArray = Physics2D.OverlapCircleAll(transform.position, range, LayerMask.GetMask("Pickup"));
         foreach (Collider2D col in colArray)

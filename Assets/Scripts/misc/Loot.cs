@@ -142,7 +142,7 @@ public class Loot : Pickup, IPoolable
                 Player.PlayerData.Relics += Value;
                 if (DungeonManager.I != null)
                 {
-                    DungeonManager.I.SetHasCollectedRelic();
+                    DungeonManager.I.SetHasCollectedRelic(DungeonManager.I.FinalBossesDefeated-1);
                     DungeonManager.I.OnDungeonDataChanged?.Invoke();
                 }
                 break;

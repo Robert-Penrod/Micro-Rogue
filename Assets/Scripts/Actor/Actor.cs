@@ -45,7 +45,7 @@ public class Actor : MonoBehaviour
 
     // statuses
     public float Frost;
-    public float FrostPercent => Frost / 2f;
+    public float FrostPercent => Frost.Remap(0.1f, 2f, 0f, 1f);
     public float FrostSlowMult => FrostPercent.RemapPercent(1f, 0f);
     public float Pyro;
     float _burnTick;
@@ -53,7 +53,7 @@ public class Actor : MonoBehaviour
     List<Skill> _pyroAttacks = new();
     public float Static;
     public float StaticPercent => Static / 1f;
-    public bool IsParalyzed => StaticPercent >= 1f;
+    public bool IsParalyzed;
     public float Webbed;
     public float WebbedPercent => Webbed / 1f;
 
@@ -319,7 +319,7 @@ public class Actor : MonoBehaviour
         float minElementMult = 0.01f;
 
         // Elemental Effects
-        float elementalClearMult = 0.25f;
+        float elementalClearMult = 0.25f; // 0.25f
         if (Pyro > 0)
         {
             Pyro -= (1f + Frost) * elementalClearMult * Time.fixedDeltaTime * Pyro.ClampMin(minElementMult) * Stats.PyroResist.Value.Remap(-1f, 1f, resistMin, resistMax);
@@ -354,8 +354,13 @@ public class Actor : MonoBehaviour
             _burnTick -= 0.125f * elementalClearMult * Time.fixedDeltaTime;
         }
         if (Frost > 0) Frost -= 2f * (1f + Pyro) * elementalClearMult * Time.fixedDeltaTime * Frost.ClampMin(minElementMult) * Stats.FrostResist.Value.Remap(-1f, 1f, resistMin, resistMax);
-        if (Static > 0) Static -= 2f * elementalClearMult * Time.fixedDeltaTime * (Static > 1? Static.Pow(1.5f).ClampMin(minElementMult) : 1f) * Stats.StaticResist.Value.Remap(-1f, 1f, resistMin, resistMax);
+        if (Static > 0) Static -= (IsParalyzed? 5f : 1f) * 2f * elementalClearMult * Time.fixedDeltaTime * Static.ClampMin(minElementMult) * Stats.StaticResist.Value.Remap(-1f, 1f, resistMin, resistMax);
         if (Webbed > 0) Webbed -= 10f * elementalClearMult * Time.fixedDeltaTime;
+
+        if(Static <= 0.1f)
+        {
+            IsParalyzed = false;
+        }
 
         // Caps
         if (Pyro > 2f) Pyro = 2f;
@@ -500,7 +505,7 @@ public class Actor : MonoBehaviour
 
         float damageStatusMult = damagePercent.Remap(0f, 0.75f, 0.75f, 1.25f);
         if (IsPlayer()) damageStatusMult = damagePercent.Remap(0f, 0.125f, 0.75f, 1.25f);
-        //damageStatusMult = 1f;
+        damageStatusMult = 1f;
 
         // ELemental effects
         if (blockType != "evade" && blockType != "dodge")
@@ -517,7 +522,12 @@ public class Actor : MonoBehaviour
                 }
                 AddToStatus(ref Pyro, pyroCalc);
                 AddToStatus(ref Frost, damageStatusMult * elementalMult * skill.Stats.Frost.Value * Stats.FrostResist.Value.Remap(-1f, 1f, resistMax, resistMin));
-                AddToStatus(ref Static, damageStatusMult * elementalMult * skill.Stats.Static.Value * Stats.StaticResist.Value.Remap(-1f, 1f, resistMax, resistMin));
+                AddToStatus(ref Static, damageStatusMult * (IsParalyzed? 0.5f : 1f) * elementalMult * skill.Stats.Static.Value * Stats.StaticResist.Value.Remap(-1f, 1f, resistMax, resistMin));
+
+                if(Static > 1f)
+                {
+                    IsParalyzed = true;
+                }
             }
         }
         void AddToStatus(ref float status, float value)

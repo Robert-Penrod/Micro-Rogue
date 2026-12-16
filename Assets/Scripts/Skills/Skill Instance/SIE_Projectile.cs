@@ -51,8 +51,12 @@ public class SIE_Projectile : SIE, IPoolable
         Gizmos.DrawSphere(transform.position, 0.25f);
     }
 
+    float _initSize = 1f;
+
     protected override void Awake()
     {
+        _initSize = transform.localScale.x;
+
         base.Awake();
         _rb = GetComponent<Rigidbody2D>();
         if (_skillInstance != null)
@@ -138,7 +142,7 @@ public class SIE_Projectile : SIE, IPoolable
     {
         if(_skillInstance.State == SkillInstance.SkillInstanceState.Activated)
         {
-            float s = transform.localScale.x.Lerp(_size, 3f * Time.deltaTime);
+            float s = transform.localScale.x.Lerp(_initSize * _size, 3f * Time.deltaTime);
             transform.localScale = (s * Vector3.one).SetZ(1f);
         }
     }

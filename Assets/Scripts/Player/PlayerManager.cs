@@ -204,7 +204,10 @@ public class PlayerManager : PersistantSingleton<PlayerManager>
 
         this.DelayedInvoke(-1, () =>
         {
-            player.Actor.transform.position = Vector2.down * 100f;
+            if (SceneManager.GetActiveScene().name == "Game")
+            {
+                player.Actor.transform.position = Vector2.down * 100f;
+            }
         });
     }
 

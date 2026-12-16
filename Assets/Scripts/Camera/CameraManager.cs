@@ -97,8 +97,15 @@ public class CameraManager : Singleton<CameraManager>
         else
         {
             var lerpSpeed = 0.5f;
+            lerpSpeed = 0.5f;
             var selectedObj = EventSystem.current.currentSelectedGameObject;
             if (selectedObj == null) return;
+
+            var parallax = selectedObj.GetComponentInParent<Parallax>();
+            if(parallax != null)
+            {
+                lerpSpeed *= parallax._amount.Remap(-5f, 0.5f, 1f, 3f, false);
+            }
 
             Vector3 targetPos = Vector3.zero.SetZ(_camera.transform.localPosition.z);
             if (selectedObj.CompareTag("NodeButton"))

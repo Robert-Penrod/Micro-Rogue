@@ -362,7 +362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6584905841578466454, guid: a084ef090c3a6d64382099d570c19eac, type: 3}
       propertyPath: _dps
-      value: 4
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6584905841578466454, guid: a084ef090c3a6d64382099d570c19eac, type: 3}
       propertyPath: Stats.Size.BaseValue
@@ -374,11 +374,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6584905841578466454, guid: a084ef090c3a6d64382099d570c19eac, type: 3}
       propertyPath: Stats.Speed.BaseValue
-      value: 12
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 6584905841578466454, guid: a084ef090c3a6d64382099d570c19eac, type: 3}
       propertyPath: Stats.Damage.BaseValue
-      value: 8
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 6584905841578466454, guid: a084ef090c3a6d64382099d570c19eac, type: 3}
       propertyPath: Stats.Duration.BaseValue

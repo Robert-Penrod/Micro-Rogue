@@ -4969,7 +4969,7 @@ PrefabInstance:
     - target: {fileID: 8829199472389445434, guid: 39161d714c1dc0149aba621f45b6de26, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 2295369776362361104, guid: 8f13f9adb30b1d543b9444c4f5ae08ba, type: 3}
+      objectReference: {fileID: 21300000, guid: 3a7bfd1cc51dd4449a6379cf4c72c61a, type: 3}
     - target: {fileID: 8829199472389445434, guid: 39161d714c1dc0149aba621f45b6de26, type: 3}
       propertyPath: m_Color.b
       value: 1

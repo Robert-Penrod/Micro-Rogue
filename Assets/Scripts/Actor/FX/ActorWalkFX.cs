@@ -82,6 +82,7 @@ public class ActorWalkFX : MonoBehaviour
         //
         // Lean Angle
         targetAngle += (_actor.Body.linearVelocity.x / 3f) * Lean;
+        if(_actor.Stats.MoveSpeed.Value == 0) targetAngle = 0f;
         //
         float lerpAngle = Mathf.LerpAngle(currentAngle, targetAngle, 0.5f * LerpSpeed * Time.deltaTime);
         transform.localRotation = Quaternion.Euler(0f, 0f, lerpAngle);

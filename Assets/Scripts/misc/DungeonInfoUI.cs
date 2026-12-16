@@ -46,9 +46,9 @@ public class DungeonInfoUI : MonoBehaviour
 
         // Loop / Relic
         int runLoopCount = DungeonManager.I?.MainDungeonData?.RunLoop ?? 0;
-        bool hasCollectedRelic = DungeonManager.I?.GetHasCollectedRelic() ?? false;
-        _relicObj.SetActive(!hasCollectedRelic);
-        _loopObj.SetActive(hasCollectedRelic);
-        _loopText.text = (1+runLoopCount).ToString();
+        bool isRelicInCurrentLoop = DungeonManager.I?.IsRelicInCurrentLoop() ?? false;
+        _relicObj.SetActive(isRelicInCurrentLoop);
+        _loopObj.SetActive(!isRelicInCurrentLoop);
+        _loopText.text = DungeonManager.I?.GetLoopsToNextRelic().ToString() ?? string.Empty;
     }
 }

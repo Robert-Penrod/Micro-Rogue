@@ -80,14 +80,15 @@ public class SIE_S_Telegraph : SIE, IPoolable
             if (_skillInstance.State != SkillInstance.SkillInstanceState.End)
             {
                 float targetSize = _size;
+                float startPointSize = 0.25f;
                 float midpointSize = 0.5f;
                 if (_skillInstance.State == SkillInstance.SkillInstanceState.Start)
                 {
-                    targetSize = _skillInstance.StartPercent.RemapPercent(0f, midpointSize);
+                    targetSize = _skillInstance.StartPercent.RemapPercent(0f, startPointSize);
                 }
                 else
                 {
-                    targetSize = _skillInstance.ActivePercent.Remap(0f, 0.5f, 1f, midpointSize, 1f, midpointSize);
+                    targetSize = _skillInstance.ActivePercent.Remap(0f, 0.5f, 1f, startPointSize, 1f, midpointSize);
                     if (_skillInstance.ActivePercent >= 1f)
                     {
                         targetSize *= _skillInstance.EndPercent.RemapPercent(1f, 0.25f);

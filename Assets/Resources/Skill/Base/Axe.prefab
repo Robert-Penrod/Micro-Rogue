@@ -535,6 +535,7 @@ MonoBehaviour:
   _passiveTransform: {fileID: 641383385444672305}
   _isHeld: 1
   _passiveLerpTransform: {fileID: 7685737794851771000}
+  ScaleOverLifetime: 0
 --- !u!114 &7496065478356110678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,7 +599,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75f6d683f2f6024fb52617a1b4d493b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _projPivot: {fileID: 0}
   _attached: 1
   _damageMult: 1
   _knockbackMult: 1
@@ -910,7 +910,7 @@ PrefabInstance:
       objectReference: {fileID: 4040967426655191764, guid: 5c02085eb5a964142b2cc49962151119, type: 3}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: _dps
-      value: 3
+      value: 2.6999998
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Stats.Str
@@ -933,12 +933,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
+      propertyPath: Stats.Rate.BaseValue
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Stats.Lunge.BaseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Stats.Speed.BaseValue
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Stats.Damage.BaseValue
@@ -958,7 +962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Stats.Duration.BaseValue
-      value: 1.25
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Tags._entries.Array.size

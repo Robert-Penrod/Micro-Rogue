@@ -33,6 +33,7 @@ public class Skill : MonoBehaviour
     }
 
     [BoxGroup("Stats")]
+    public float AimMult = 1f;
     public SkillStats Stats;
 
     public TagCollection Tags;

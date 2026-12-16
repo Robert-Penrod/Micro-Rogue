@@ -33,7 +33,7 @@ public class ActorStatusFX : MonoBehaviour
         {
             StatusTypeEnum.Pyro => _actor.PyroPercent.Remap(0.1f, 0.75f, 0f, 1f, false).ClampMin(0).Pow(2f),
             StatusTypeEnum.Frost => _actor.FrostPercent.Remap(0.1f, 1f, 0f, 1f),
-            StatusTypeEnum.Static => _actor.StaticPercent.Pow(3f).Remap(0.1f, 1f, 0f, 1f),
+            StatusTypeEnum.Static => _actor.IsParalyzed? 1f : _actor.StaticPercent.Remap(0.1f, 0.9f, 1f, 0f, 0.5f, 1f),
             StatusTypeEnum.Webbed => _actor.WebbedPercent.Remap(0.1f, 1f, 0f, 1f),
             _ => 0f
         };

@@ -55,9 +55,9 @@ public class SIE_TelegraphAim : SIE, IPoolable
 
         // Targeting
         _cacheTargetTimer += Time.fixedDeltaTime;
-        if (_cacheTargetTimer >= 0f * 0.95f * _skillInstance.Skill.TelegraphTime)
+        if (_cacheTargetTimer >= 1f * 0.95f * _skillInstance.Skill.TelegraphTime)
         {
-            //_cachedTargetEnemy = _targetEnemy;
+            _cachedTargetEnemy = _targetEnemy;
         }
 
         if(_targetEnemy == null)
@@ -100,10 +100,10 @@ public class SIE_TelegraphAim : SIE, IPoolable
         Debug.DrawLine(transform.position, targetAimPos, Color.red);
 
         // AIM
-        float torque = 16f; // 8  // 3, 2, 2.5
+        float torque = 36f; // 8  // 3, 2, 2.5
         float responseAngle = 180f;
-        float damp = 4f; // 8  // 5, 10, 7.5, 8
-        torque *= damp;
+        float damp = 12f; // 8  // 5, 10, 7.5, 8
+        //torque *= damp;
 
         float lerpSpeed = 20f;
         _lerpAimPos = _lerpAimPos.Lerp(targetAimPos, lerpSpeed * Time.deltaTime);
@@ -156,7 +156,10 @@ public class SIE_TelegraphAim : SIE, IPoolable
         float targetAngle = Vector2.SignedAngle(Vector2.up, targetAimDir);
         targetAngle += -_offsetAngle * _skillInstance.Skill.GetDirection();
         float currentAngle = transform.rotation.eulerAngles.z;
-        float lerpAngle = Mathf.LerpAngle(currentAngle, targetAngle, AimMult * _aimLerp * Time.deltaTime);
+        float angleDist = Mathf.DeltaAngle(currentAngle, targetAngle);
+        float lerpT = AimMult * _aimLerp * Time.deltaTime;
+        float skillAimMult = _skillInstance.Skill.AimMult;
+        float lerpAngle = Mathf.LerpAngle(currentAngle, targetAngle, lerpT);
 
         // Rotation
         transform.rotation = Quaternion.Euler(0f, 0f, lerpAngle);
