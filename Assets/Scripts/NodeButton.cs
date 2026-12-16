@@ -15,6 +15,9 @@ public class NodeButton : MonoBehaviour
     [SerializeField] int _lineSortingOrder = 2;
     [SerializeField] Color _lineColor = Color.white;
 
+    List<LineRenderer> _lineRends = new();
+    Vector3 _lastScale;
+
     public virtual Color LineColor => _lineColor;
 
     protected virtual void OnValidate()
@@ -31,7 +34,30 @@ public class NodeButton : MonoBehaviour
 
     protected virtual void Start()
     {
+        Random.InitState(transform.position.GetHashCode());
+        transform.localPosition += 15f * (Vector3)Random.insideUnitCircle;
+        transform.Rotate2D(2f * Random.Range(-1f, 1f));
+
         UpdateLines();
+    }
+
+    protected virtual void LateUpdate()
+    {
+        if (_lastScale == transform.localScale) return;
+        UpdateLineScale();
+    }
+
+    void UpdateLineScale()
+    {
+        Vector3 scale = transform.localScale;
+        Vector3 inverseScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+
+        foreach (LineRenderer lineRend in _lineRends)
+        {
+            if (lineRend != null) lineRend.transform.localScale = inverseScale;
+        }
+
+        _lastScale = scale;
     }
 
     protected virtual bool IsLineVisible(NodeButton child) => true;
@@ -40,12 +66,11 @@ public class NodeButton : MonoBehaviour
     {
         Children.RemoveAll(x => x == null || x == this);
 
-        List<LineRenderer> lineRends = new();
+        _lineRends.Clear();
 
         foreach (Transform child in transform)
         {
-            if (child.TryGetComponent(out LineRenderer line))
-                lineRends.Add(line);
+            if (child.TryGetComponent(out LineRenderer line)) _lineRends.Add(line);
         }
 
         for (int i = 0; i < Children.Count; i++)
@@ -55,33 +80,31 @@ public class NodeButton : MonoBehaviour
 
             LineRenderer lineRend;
 
-            if (i < lineRends.Count)
+            if (i < _lineRends.Count)
             {
-                lineRend = lineRends[i];
+                lineRend = _lineRends[i];
             }
             else
             {
-                lineRend = new GameObject($"Line Rend {i}")
-                    .AddComponent<LineRenderer>();
-
+                lineRend = new GameObject($"Line Rend {i}").AddComponent<LineRenderer>();
                 lineRend.gameObject.AddComponent<LineCanvasAlpha>();
                 lineRend.transform.SetParent(transform, false);
-                lineRends.Add(lineRend);
+                _lineRends.Add(lineRend);
             }
 
             lineRend.enabled = true;
             lineRend.sortingOrder = _lineSortingOrder;
             lineRend.transform.localPosition = Vector3.zero;
             lineRend.transform.localRotation = Quaternion.identity;
-            lineRend.transform.localScale = Vector3.one;
             lineRend.widthMultiplier = _lineWidth;
             lineRend.sharedMaterial = Canvas.GetDefaultCanvasMaterial();
             lineRend.positionCount = 2;
             lineRend.useWorldSpace = false;
 
-            Vector3 childLocalP =
-                transform.InverseTransformPoint(childNode.transform.position);
+            Vector3 scale = transform.localScale;
+            lineRend.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
 
+            Vector3 childLocalP = lineRend.transform.InverseTransformPoint(childNode.transform.position);
             childLocalP.z = _lineZOffset;
 
             lineRend.SetPosition(0, Vector3.forward * _lineZOffset);
@@ -90,13 +113,13 @@ public class NodeButton : MonoBehaviour
             lineRend.startColor = LineColor;
             lineRend.endColor = childNode.LineColor;
 
-            lineRend.gameObject.SetActive(
-                !Application.isPlaying || IsLineVisible(childNode));
+            lineRend.gameObject.SetActive(!Application.isPlaying || IsLineVisible(childNode));
         }
 
-        for (int i = lineRends.Count - 1; i >= Children.Count; i--)
+        for (int i = _lineRends.Count - 1; i >= Children.Count; i--)
         {
-            GameObject lineObject = lineRends[i].gameObject;
+            GameObject lineObject = _lineRends[i].gameObject;
+            _lineRends.RemoveAt(i);
 
             if (Application.isPlaying)
             {
@@ -108,5 +131,7 @@ public class NodeButton : MonoBehaviour
                 DestroyImmediate(lineObject);
             }
         }
+
+        _lastScale = transform.localScale;
     }
 }

@@ -31,7 +31,7 @@ public class UnlockNodeButton : MonoBehaviour
 
         public bool CanAfford()
         {
-            if(RelicCost > 0) return Player.PlayerData.Relics >= RelicCost;
+            if (RelicCost > 0) return Player.PlayerData.Relics >= RelicCost;
             return Player.PlayerData.Gems >= GemCost;
         }
     }
@@ -53,6 +53,17 @@ public class UnlockNodeButton : MonoBehaviour
     [SerializeField] Image _gemIcon;
     [SerializeField] Image _relicIcon;
     SimpleButton _simpleButton;
+    Transform _scalingTransform;
+    Transform _iconTransform;
+    Transform _frameTransform;
+    Transform _costTransform;
+    bool _stateLoaded;
+    bool _isUnlocked;
+    bool _isRevealed;
+    string _unlockedKey;
+    string _revealedKey;
+    bool _costInitialized;
+    int _lastCost;
 
     public Color _baseBgColor => Color.HSVToRGB(0f, 0f, 0.14f);
     public Color _mainColor => NodeData.UnlockedStringInfo != null ? NodeData.UnlockedStringInfo.Color : (NodeData.UnlockedSkill != null ? NodeData.UnlockedSkill.GetColor().SetValue(1f) : (NodeData.UnlockedCharacter != null ? NodeData.UnlockedCharacter.Color : Color.white));
@@ -74,7 +85,7 @@ public class UnlockNodeButton : MonoBehaviour
         }
         else if (NodeData.UnlockedStringInfo != null)
         {
-            switch(NodeData.UnlockedStringInfo.UnlockedString)
+            switch (NodeData.UnlockedStringInfo.UnlockedString)
             {
                 case "Main":
                     Player.CampUpgradeData.MainSlotCount++;
@@ -108,17 +119,53 @@ public class UnlockNodeButton : MonoBehaviour
 
         return true;
     }
-    public bool IsRevealed() => LoadBool("Revealed");
-    public bool IsUnlocked() => LoadBool("Unlocked");
-    bool LoadBool(string key)
+    public bool IsRevealed()
     {
-        if (key.Equals("Revealed")) if (IsRoot) return true;
-        return PlayerPrefs.GetInt(GetPlayerPrefsKey(key), 0) > 0 ? true : false;
+        if (IsRoot) return true;
+        if (!Application.isPlaying) return PlayerPrefs.GetInt(GetPlayerPrefsKey("Revealed"), 0) > 0;
+        EnsureStateLoaded();
+        return _isRevealed;
     }
+
+    public bool IsUnlocked()
+    {
+        if (!Application.isPlaying) return PlayerPrefs.GetInt(GetPlayerPrefsKey("Unlocked"), 0) > 0;
+        EnsureStateLoaded();
+        return _isUnlocked;
+    }
+
+    void EnsureStateLoaded()
+    {
+        if (_stateLoaded) return;
+        string prefix = $"Node_{GetNodeId()}_";
+        _unlockedKey = prefix + "Unlocked";
+        _revealedKey = prefix + "Revealed";
+        _isUnlocked = PlayerPrefs.GetInt(_unlockedKey, 0) > 0;
+        _isRevealed = PlayerPrefs.GetInt(_revealedKey, 0) > 0;
+        _stateLoaded = true;
+    }
+
     void SaveBool(string key, bool value)
     {
+        if (Application.isPlaying)
+        {
+            EnsureStateLoaded();
+            if (key == "Unlocked")
+            {
+                _isUnlocked = value;
+                PlayerPrefs.SetInt(_unlockedKey, value ? 1 : 0);
+                return;
+            }
+            if (key == "Revealed")
+            {
+                _isRevealed = value;
+                PlayerPrefs.SetInt(_revealedKey, value ? 1 : 0);
+                return;
+            }
+        }
         PlayerPrefs.SetInt(GetPlayerPrefsKey(key), value ? 1 : 0);
     }
+
     string GetPlayerPrefsKey(string key) => $"Node_{GetNodeId()}_{key}";
     public string GetShortID()
     {
@@ -129,7 +176,7 @@ public class UnlockNodeButton : MonoBehaviour
         //return "";
         string idString = GetShortID();
         UnlockNodeButton current = Parent;
-        for(int i = 0; i < 3 && current != null; i++)
+        for (int i = 0; i < 3 && current != null; i++)
         {
             idString += current.GetShortID();
             current = current.Parent;
@@ -150,6 +197,8 @@ public class UnlockNodeButton : MonoBehaviour
         Children.RemoveAll(x => x == this);
 
         GetReferences();
+        _costInitialized = false;
+        _stateLoaded = false;
         UpdateGFX();
 
         // Lines
@@ -202,9 +251,9 @@ public class UnlockNodeButton : MonoBehaviour
                 while (frontier.Count > 0)
                 {
                     children.Clear();
+                    int depthCost = (int)2f.Pow(depth);
                     foreach (UnlockNodeButton frontierNode in frontier)
                     {
-                        int depthCost = (int)2f.Pow(depth);
                         if (frontierNode.NodeData.GemCost < depthCost) frontierNode.NodeData.GemCost = depthCost;
                         children.AddRange(frontierNode.Children);
                     }
@@ -225,6 +274,10 @@ public class UnlockNodeButton : MonoBehaviour
     void GetReferences()
     {
         _simpleButton = GetComponent<SimpleButton>();
+        _scalingTransform = transform.GetChild(0);
+        _iconTransform = _icon.transform;
+        _frameTransform = _frame.transform;
+        _costTransform = _costText.transform.parent;
     }
     #endregion
 
@@ -235,7 +288,6 @@ public class UnlockNodeButton : MonoBehaviour
             if (_submitTick > 0f) _submitTick = (_submitTick - 8f * Time.deltaTime * _submitTick).ClampMin(0);
 
             // SubmitPulse
-            float targetPulseMag = _submitTick;
             float lerpSpeed = 500f;// targetPulseMag > _submitPulseLerp? 16f : 8f;
             _submitPulseLerp = _submitPulseLerp.Lerp(_submitTick, lerpSpeed * Time.deltaTime);
         }
@@ -244,7 +296,7 @@ public class UnlockNodeButton : MonoBehaviour
         //UpdateLines();
     }
 
-    
+
 
     void UpdateGFX()
     {
@@ -259,49 +311,55 @@ public class UnlockNodeButton : MonoBehaviour
         // Enabled
         bool isRevealed = IsRevealed() || !Application.isPlaying;
         _simpleButton.SetActive(isRevealed);
-        transform.GetChild(0).gameObject.SetActive(isRevealed);
+        SetActiveIfChanged(_scalingTransform.gameObject, isRevealed);
         if (!isRevealed) return;
 
-        // Icon
+        bool canAfford = NodeData.CanAfford();
+        Color mainColor = _mainColor;
+
+        // Icon (preserve the original override priority)
         {
-            _icon.enabled = false;
-            if (NodeData.UnlockedStringInfo != null)
-            {
-                _icon.enabled = true;
-                _icon.sprite = NodeData.UnlockedStringInfo.Sprite;
-            }
-            if (NodeData.UnlockedSkill != null)
-            {
-                _icon.enabled = true;
-                _icon.sprite = NodeData.UnlockedSkill.Icon;
-            }
+            bool hasIcon = false;
+            Sprite sprite = null;
             if (NodeData.UnlockedCharacter != null)
             {
-                _icon.enabled = true;
-                _icon.sprite = NodeData.UnlockedCharacter._spriteRend.sprite;
+                hasIcon = true;
+                sprite = NodeData.UnlockedCharacter._spriteRend.sprite;
             }
-            _icon.gameObject.SetActive(_icon.enabled);
-            Color targetColor = _mainColor;
+            else if (NodeData.UnlockedSkill != null)
+            {
+                hasIcon = true;
+                sprite = NodeData.UnlockedSkill.Icon;
+            }
+            else if (NodeData.UnlockedStringInfo != null)
+            {
+                hasIcon = true;
+                sprite = NodeData.UnlockedStringInfo.Sprite;
+            }
+            if (hasIcon && _icon.sprite != sprite) _icon.sprite = sprite;
+            if (_icon.enabled != hasIcon) _icon.enabled = hasIcon;
+            SetActiveIfChanged(_icon.gameObject, hasIcon);
+            Color targetColor = mainColor;
             float damp = 1f;
             damp *= _simpleButton.IsSelected ? 1f : 0.75f;
             damp *= _simpleButton.IsHovered ? 1f + hoverMult * 0.125f : 1f;
             damp *= _submitPulseLerp.RemapPercent(1f, 1.125f, false);
-            damp *= (NodeData.CanAfford() || IsUnlocked()) ? 1f : 0.675f;
+            damp *= (canAfford || isUnlocked) ? 1f : 0.675f;
             damp.Clamp01();
             targetColor = targetColor.SetSV(targetColor.GetSaturation() * damp, targetColor.GetValue() * damp);
             _icon.color = _icon.color.Lerp(targetColor, lerpSpeed * Time.deltaTime);
             float targetScale = _simpleButton.IsSelected ? 1f : 0.9f;
             targetScale *= _simpleButton.IsHovered ? 1 + (0.1f * hoverMult) : 1f;
             targetScale *= scaleMult.Remap(1f, 2f, 1f, 1.5f);
-            _icon.transform.localScale = _icon.transform.localScale.Lerp(Vector3.one * targetScale, lerpSpeed * Time.deltaTime);
+            _iconTransform.localScale = _iconTransform.localScale.Lerp(Vector3.one * targetScale, lerpSpeed * Time.deltaTime);
 
-            Vector3 targetP = _icon.transform.localPosition;
+            Vector3 targetP = _iconTransform.localPosition;
             targetP.y = 0f;
             float rise = 4f;
             targetP.y += _submitPulseLerp.RemapPercent(0f, 2f * rise, false);
             targetP.y += _simpleButton.IsSelected ? rise : 0f;
             targetP.y += _simpleButton.IsHovered ? hoverMult * rise : 0f;
-            _icon.transform.localPosition = _icon.transform.localPosition.Lerp(targetP, lerpSpeed * Time.deltaTime);
+            _iconTransform.localPosition = _iconTransform.localPosition.Lerp(targetP, lerpSpeed * Time.deltaTime);
         }
 
         // Scale
@@ -310,51 +368,46 @@ public class UnlockNodeButton : MonoBehaviour
             targetScale *= _simpleButton.IsSelected ? 1.25f : 0.9f;
             targetScale *= _simpleButton.IsHovered ? 1 + (0.125f * hoverMult) : 1f;
             targetScale *= scaleMult;
-            var scalingTransform = transform.GetChild(0);
+            var scalingTransform = _scalingTransform;
             scalingTransform.localScale = scalingTransform.localScale.Lerp(Vector3.one * targetScale, lerpSpeed * Time.deltaTime);
         }
 
         // Cost
         {
-            int cost = 0;
-            _relicIcon.gameObject.SetActive(false);
-            _gemIcon.gameObject.SetActive(false);
-            if(NodeData.RelicCost > 0)
+            bool usesRelics = NodeData.RelicCost > 0;
+            int cost = usesRelics ? NodeData.RelicCost : NodeData.GemCost;
+            SetActiveIfChanged(_relicIcon.gameObject, usesRelics);
+            SetActiveIfChanged(_gemIcon.gameObject, !usesRelics);
+            if (!_costInitialized || _lastCost != cost)
             {
-                cost = NodeData.RelicCost;
-                _relicIcon.gameObject.SetActive(true);
-            }
-            else
-            {
-                cost = NodeData.GemCost;
-                _gemIcon.gameObject.SetActive(true);
+                _costText.text = $"-{cost}";
+                _lastCost = cost;
+                _costInitialized = true;
             }
 
             float lerp = 1.5f * lerpSpeed;
-            float targetAlpha = (_simpleButton.IsSelected ? 1f : (_simpleButton.IsHovered? 0.75f : 0f));
+            float targetAlpha = (_simpleButton.IsSelected ? 1f : (_simpleButton.IsHovered ? 0.75f : 0f));
             if (isUnlocked) targetAlpha = 0f;
             _costCGroup.alpha = _costCGroup.alpha.Lerp(targetAlpha, lerp * Time.deltaTime);
-            _costText.text = $"-{cost}";
-
             float targetScale = _simpleButton.IsSelected ? 1f : (_simpleButton.IsHovered ? 0.75f : 0.5f);
             targetScale *= scaleMult;
             if (isUnlocked) targetScale = 1.5f;
-            if (!NodeData.CanAfford()) targetScale *= 0.75f;
-            _costText.transform.parent.localScale = _costText.transform.parent.localScale.Lerp(Vector3.one * targetScale, lerp * Time.deltaTime);
+            if (!canAfford) targetScale *= 0.75f;
+            _costTransform.localScale = _costTransform.localScale.Lerp(Vector3.one * targetScale, lerp * Time.deltaTime);
 
-            Color targetColor = (NodeData.CanAfford() || isUnlocked) ? Color.white : CantAffordColor.Lerp(Color.white, 0.125f);
+            Color targetColor = (canAfford || isUnlocked) ? Color.white : CantAffordColor.Lerp(Color.white, 0.125f);
             _costText.color = _costText.color.Lerp(targetColor, lerpSpeed * Time.deltaTime);
         }
 
         // Frame
         {
-            _frame.color = _frame.color.Lerp(GetFrameColor(), lerpSpeed * Time.deltaTime);
+            _frame.color = _frame.color.Lerp(GetFrameColor(isUnlocked, canAfford, mainColor), lerpSpeed * Time.deltaTime);
 
-            float targetScale = _simpleButton.IsSelected? 1.05f : 1f;
+            float targetScale = _simpleButton.IsSelected ? 1.05f : 1f;
             targetScale *= _simpleButton.IsHovered ? 1 + (0.05f * hoverMult) : 1f;
             //targetScale *= scaleMult;
             targetScale = targetScale.Remap(1f, 2f, 1f, 1.25f);
-            _frame.transform.localScale = _frame.transform.localScale.Lerp(Vector3.one * targetScale, lerpSpeed * Time.deltaTime);
+            _frameTransform.localScale = _frameTransform.localScale.Lerp(Vector3.one * targetScale, lerpSpeed * Time.deltaTime);
         }
 
         // BG
@@ -365,23 +418,20 @@ public class UnlockNodeButton : MonoBehaviour
             if (_simpleButton.IsHovered) lerp += 0.1f * hoverMult;
             lerp += _submitPulseLerp.RemapPercent(0f, 0.05f);
             targetColor = targetColor.Lerp(Color.white, lerp);
-            targetColor = targetColor.Lerp(_mainColor, 0.125f);
+            targetColor = targetColor.Lerp(mainColor, 0.125f);
             _bg.color = _bg.color.Lerp(targetColor, lerpSpeed * Time.deltaTime);
         }
     }
 
-    Color GetFrameColor()
+    Color GetFrameColor(bool isUnlocked, bool canAfford, Color mainColor)
     {
-        Color targetColor = Color.magenta;
-        if (IsUnlocked())
-        {
-            targetColor = UnlockedColor;
-        }
-        else
-        {
-            targetColor = NodeData.CanAfford() ? Color.white.Lerp(_mainColor, 0.25f) : CantAffordColor;
-        }
-        return targetColor;
+        return isUnlocked ? UnlockedColor :
+            (canAfford ? Color.white.Lerp(mainColor, 0.25f) : CantAffordColor);
+    }
+
+    static void SetActiveIfChanged(GameObject obj, bool active)
+    {
+        if (obj.activeSelf != active) obj.SetActive(active);
     }
 
     void UpdateLines()
@@ -389,14 +439,6 @@ public class UnlockNodeButton : MonoBehaviour
         float zOffset = -50f;
 
         List<LineRenderer> lineRends = new(GetComponentsInChildren<LineRenderer>(true));
-
-        // Destroy Line Rends
-        while(lineRends.Count > 0)
-        {
-            if(Application.isPlaying) Destroy(lineRends[0].gameObject);
-            else DestroyImmediate(lineRends[0].gameObject);
-            lineRends.RemoveAt(0);
-        }
 
         var childNodes = Children;
         childNodes.RemoveAll(x => x == null);
@@ -421,7 +463,7 @@ public class UnlockNodeButton : MonoBehaviour
             lineRend.sortingOrder = 2;
             lineRend.transform.localPosition = Vector3.zero;
             lineRend.widthMultiplier = 0.15f;
-            lineRend.material = Canvas.GetDefaultCanvasMaterial();
+            lineRend.sharedMaterial = Canvas.GetDefaultCanvasMaterial();
             lineRend.positionCount = 2;
             //lineRend.SetPosition(0, ((RectTransform)transform).position + Vector3.forward * zOffset);
             //lineRend.SetPosition(1, ((RectTransform)childNode.transform).position + Vector3.forward * zOffset);
@@ -432,15 +474,22 @@ public class UnlockNodeButton : MonoBehaviour
             lineRend.startColor = Color.white.Lerp(_mainColor, 0.25f);// Color.white.Lerp(_mainColor, 0.25f);
             lineRend.endColor = Color.white.Lerp(childNode._mainColor, 0.25f); ;// Color.white.Lerp(childNode._mainColor, 0.25f);
 
-            lineRend.gameObject.SetActive((IsUnlocked() && childNode.IsRevealed()) || !Application.isPlaying);
+            SetActiveIfChanged(lineRend.gameObject, (IsUnlocked() && childNode.IsRevealed()) || !Application.isPlaying);
         }
 
         // Remove excess lines
         while (lineRends.Count > childNodes.Count)
         {
-            Destroy(lineRends[childNodes.Count].gameObject);
-            DestroyImmediate(lineRends[childNodes.Count].gameObject);
-            lineRends.RemoveAt(childNodes.Count);
+            int last = lineRends.Count - 1;
+            GameObject excess = lineRends[last].gameObject;
+            if (Application.isPlaying)
+            {
+                excess.SetActive(false);
+                excess.transform.SetParent(null);
+                Destroy(excess);
+            }
+            else DestroyImmediate(excess);
+            lineRends.RemoveAt(last);
         }
     }
     #endregion
