@@ -216,6 +216,7 @@ public class UnlockNodeButton : MonoBehaviour
 
         Children.ForEach(child =>
         {
+            if (child == null) return;
             child.Parent = this;
         });
     }

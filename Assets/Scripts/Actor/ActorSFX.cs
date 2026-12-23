@@ -67,7 +67,7 @@ public class ActorSFX : MonoBehaviour
 
         if(_actor.IsBoss)
         {
-            CamShaker.I.Shake(0.75f * intensity, 1f * intensity * pitchMult);
+            CamShaker.I.Shake(0.3f * intensity, 1f * intensity * pitchMult);
         }
     }
 

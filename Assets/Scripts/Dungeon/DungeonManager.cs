@@ -516,6 +516,12 @@ public class DungeonManager : Singleton<DungeonManager>
             }
         }
     }
+
+    internal void BeatMap()
+    {
+        PlayerPrefs.SetInt($"{MainDungeonData.Biome}_{MainDungeonData.RunTier}_beaten", 1);
+    }
+
     void TravelPortal()
     {
         //Debug.Log("Traveling Portal");

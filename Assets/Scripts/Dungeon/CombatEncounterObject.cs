@@ -424,6 +424,7 @@ public class CombatEncounterObject : MonoBehaviour
                 var biome = DungeonManager.I.MainDungeonData.Biome;
                 var tier = DungeonManager.I.MainDungeonData.RunTier;
                 DungeonManager.IncreaseMaxTier(biome);
+                DungeonManager.I.BeatMap();
                 //DungeonManager.SetHasCollectedRelic(biome, tier);
                 //Player.PlayerData.Relics += 1;
             }

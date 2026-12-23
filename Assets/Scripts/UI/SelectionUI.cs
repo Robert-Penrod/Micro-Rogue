@@ -7,7 +7,7 @@ public class SelectionUI : MonoBehaviour
     Image _image;
     Button _button;
     bool _isActive;
-    float _lerpSpeed = 25f;
+    float _lerpSpeed = 12f;
 
     private void Awake()
     {

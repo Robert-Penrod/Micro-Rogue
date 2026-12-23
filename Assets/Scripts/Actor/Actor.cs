@@ -7,11 +7,15 @@ using Random = UnityEngine.Random;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Actor : MonoBehaviour
 {
+    #region Identity
     public string GetName() => this.gameObject.name.Split("(")[0].Split("Variant")[0].Trim();
 
     public bool IsActive = true;
     public bool IsBoss = false;
 
+    #endregion
+
+    #region Configuration
     [Header("Info")]
     public int Tier = 0;
     [SerializeField] int _lvl;
@@ -36,6 +40,9 @@ public class Actor : MonoBehaviour
     public float UndergroundAffinity = 0f;
     public float DungeonAffinity = 0f;
 
+    #endregion
+
+    #region State
     // Data
     [Header("State")]
     public bool IsAlive { get; private set; }
@@ -57,6 +64,9 @@ public class Actor : MonoBehaviour
     public float Webbed;
     public float WebbedPercent => Webbed / 1f;
 
+    #endregion
+
+    #region References
     // References
     public GameObject DeathDrop;
     public GameObject BossDeathParticles;
@@ -67,6 +77,9 @@ public class Actor : MonoBehaviour
     public ActorSkillSystem SkillSystem { get; private set; }
     public ActorSFX SFX { get; private set; }
 
+    #endregion
+
+    #region Events
     // Events
     public Action<float> OnTakeDamage;
     public Action<SkillInstance> OnWasHit;
@@ -79,11 +92,14 @@ public class Actor : MonoBehaviour
     public Action<float, Actor, Skill> OnHit;
 
 
+    #endregion
+
+    #region Visuals and Audio
     [SerializeField] public SpriteRenderer _spriteRend;
     public Sprite Sprite => _spriteRend?.sprite ?? null;
     public Color Color => _spriteRend?.color ?? Color.magenta;
 
-    [SerializeField] Sprite  _armorSprite;
+    [SerializeField] Sprite _armorSprite;
     [SerializeField] AudioClip _armorSound;
     [SerializeField] Sprite _evadeSprite;
     [SerializeField] AudioClip _evadeSound;
@@ -93,6 +109,9 @@ public class Actor : MonoBehaviour
     [SerializeField] GameObject _critObject;
     [SerializeField] AudioClip _critSound;
 
+    #endregion
+
+    #region Level
     public int GetLevel()
     {
         if (SkillSystem == null) return 0;
@@ -105,7 +124,9 @@ public class Actor : MonoBehaviour
         });
         return level;
     }
+    #endregion
 
+    #region Initialization
     private void Awake()
     {
         DeathDrop.gameObject.SetActive(false);
@@ -135,7 +156,7 @@ public class Actor : MonoBehaviour
         // Health Change
         Stats.OnHealthChanged += (float newHp, float deltaHp) =>
         {
-            
+
             if (Stats.Health <= 0 && IsAlive)
             {
                 OnPreDeath?.Invoke();
@@ -154,13 +175,16 @@ public class Actor : MonoBehaviour
             {
                 //Debug.Log($"{Stats.Health} / {Stats.HealthMax.Value}");
                 //Debug.Log("UpgradeHealthPercent " + percent);
-                Stats.HealthMax.AddModifier(new Kryz.Stats.StatModifier((_lvl-1) * Constants.ActorStats.HealthGain, Kryz.Stats.StatModType.Flat, new string[] { "Level" }));
+                Stats.HealthMax.AddModifier(new Kryz.Stats.StatModifier((_lvl - 1) * Constants.ActorStats.HealthGain, Kryz.Stats.StatModType.Flat, new string[] { "Level" }));
                 Stats.SetHealthPercent(percent);
             }
         };
         _skillSystem = SkillSystem;
     }
 
+    #endregion
+
+    #region Meta Upgrades
     public void InitUpgradeStrings()
     {
         if (IsPlayer())
@@ -218,6 +242,9 @@ public class Actor : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region Death
     void Die()
     {
         if (Stats.Health > 0) return;
@@ -235,7 +262,7 @@ public class Actor : MonoBehaviour
                 DeathDrop.transform.SetParent(null);
                 DeathDrop.gameObject.SetActive(true);
 
-                if(IsBoss)
+                if (IsBoss)
                 {
                     BossDeathParticles.transform.SetParent(null);
                     BossDeathParticles.gameObject.SetActive(true);
@@ -245,9 +272,9 @@ public class Actor : MonoBehaviour
                 var deathDropParticles = DeathDrop.GetComponent<ParticleSystem>();
                 pSystemList.Add(deathDropParticles);
 
-                
 
-                foreach(ParticleSystem pSystem in pSystemList)
+
+                foreach (ParticleSystem pSystem in pSystemList)
                 {
                     if (pSystem != null)
                     {
@@ -256,7 +283,7 @@ public class Actor : MonoBehaviour
                         pSystem.Play();
                     }
                 }
-                
+
                 AudioSpawner.PlayAudioWithRandPitch(DeathClip, 0.2f, 1f, 1f, transform.position);
 
                 // Destroy
@@ -273,6 +300,9 @@ public class Actor : MonoBehaviour
         //Debug.Log($"{this.gameObject.name} died");
     }
 
+    #endregion
+
+    #region UI and Update
     public bool IsInUI { get; private set; }
     Vector3 _preUIPos;
     private void Update()
@@ -297,18 +327,17 @@ public class Actor : MonoBehaviour
             transform.localScale = _initScale * Vector3.one;
         }
 
-        if(IsPlayer())
+        if (IsPlayer())
         {
             MoveController.enabled = !IsInUI;
         }
     }
+    #endregion
 
-    float resistMin = 0.75f;
-    float resistMax = 1.25f;
-
+    #region Physics Update
     private void FixedUpdate()
     {
-        if(HitStop > 0f)
+        if (HitStop > 0f)
         {
             HitStop -= Time.fixedDeltaTime;
             if (HitStop < 0f) HitStop = 0f;
@@ -316,6 +345,18 @@ public class Actor : MonoBehaviour
 
         //HandleMoveFixedUpdate();
 
+        UpdateElementalEffects();
+    }
+
+    #endregion
+
+    #region Elemental Effects
+
+    float resistMin = 0.75f;
+    float resistMax = 1.25f;
+
+    void UpdateElementalEffects()
+    {
         float minElementMult = 0.01f;
 
         // Elemental Effects
@@ -323,21 +364,21 @@ public class Actor : MonoBehaviour
         if (Pyro > 0)
         {
             Pyro -= (1f + Frost) * elementalClearMult * Time.fixedDeltaTime * Pyro.ClampMin(minElementMult) * Stats.PyroResist.Value.Remap(-1f, 1f, resistMin, resistMax);
-            if(Pyro <= 0.1f)
+            if (Pyro <= 0.1f)
             {
                 _pyroAttacks.Clear();
             }
         }
-        if(Pyro >= 0.75f)
+        if (Pyro >= 0.75f)
         {
             _burnTick += 1f * Pyro.ClampMax(1) * Time.fixedDeltaTime;
             int burnDamage = ((int)Pyro).ClampMin(1);
-            if(_burnTick >= 1f)
+            if (_burnTick >= 1f)
             {
                 // Do Burn
                 TakeDamage(1, null, null, true);
                 Debug.Log("Burning");
-                if(Stats.Health <= 0f)
+                if (Stats.Health <= 0f)
                 {
                     Debug.Log("Died to burn");
                     if (_pyroAttacks.Count > 0)
@@ -349,19 +390,24 @@ public class Actor : MonoBehaviour
                 _burnTick -= 1f;
             }
         }
-        else if(_burnTick > 0f)
+        else if (_burnTick > 0f)
         {
             _burnTick -= 0.125f * elementalClearMult * Time.fixedDeltaTime;
         }
         if (Frost > 0) Frost -= 2f * (1f + Pyro) * elementalClearMult * Time.fixedDeltaTime * Frost.ClampMin(minElementMult) * Stats.FrostResist.Value.Remap(-1f, 1f, resistMin, resistMax);
-        if (Static > 0) Static -= (IsParalyzed? 5f : 1f) * 2f * elementalClearMult * Time.fixedDeltaTime * Static.ClampMin(minElementMult) * Stats.StaticResist.Value.Remap(-1f, 1f, resistMin, resistMax);
+        if (Static > 0) Static -= (IsParalyzed ? 5f : 1f) * 2f * elementalClearMult * Time.fixedDeltaTime * Static.ClampMin(minElementMult) * Stats.StaticResist.Value.Remap(-1f, 1f, resistMin, resistMax);
         if (Webbed > 0) Webbed -= 10f * elementalClearMult * Time.fixedDeltaTime;
 
-        if(Static <= 0.1f)
+        if (Static <= 0.1f)
         {
             IsParalyzed = false;
         }
 
+        CapElementalEffects();
+    }
+
+    void CapElementalEffects()
+    {
         // Caps
         if (Pyro > 2f) Pyro = 2f;
         if (Frost > 2f) Frost = 2f;
@@ -369,6 +415,49 @@ public class Actor : MonoBehaviour
         if (Webbed > 1f) Webbed = 1f;
     }
 
+    void ApplyElementalEffects(float damagePercent, SkillInstance sourceSkillInstance, string blockType)
+    {
+        float damageStatusMult = damagePercent.Remap(0f, 0.75f, 0.75f, 1.25f);
+        if (IsPlayer()) damageStatusMult = damagePercent.Remap(0f, 0.125f, 0.75f, 1.25f);
+        damageStatusMult = 1f;
+
+        // ELemental effects
+        if (blockType != "evade" && blockType != "dodge")
+        {
+            if (sourceSkillInstance != null)
+            {
+                var skill = sourceSkillInstance.Skill;
+                float elementalMult = skill.Stats.Elemental.Value;
+                elementalMult *= skill.Stats.Duration.Value.Remap(skill.Stats.Duration.BaseValue, 2f * skill.Stats.Duration.BaseValue, 1f, 2f);
+                float pyroCalc = damageStatusMult * elementalMult * skill.Stats.Pyro.Value * Stats.PyroResist.Value.Remap(-1f, 1f, resistMax, resistMin);
+                if (pyroCalc > 0)
+                {
+                    _pyroAttacks.Insert(0, sourceSkillInstance.Skill);
+                }
+                AddToStatus(ref Pyro, pyroCalc);
+                AddToStatus(ref Frost, damageStatusMult * elementalMult * skill.Stats.Frost.Value * Stats.FrostResist.Value.Remap(-1f, 1f, resistMax, resistMin));
+                AddToStatus(ref Static, damageStatusMult * (IsParalyzed ? 0.5f : 1f) * elementalMult * skill.Stats.Static.Value * Stats.StaticResist.Value.Remap(-1f, 1f, resistMax, resistMin));
+
+                if (Static > 1f)
+                {
+                    IsParalyzed = true;
+                }
+            }
+        }
+    }
+
+    void AddToStatus(ref float status, float value)
+    {
+        if (value > 1.5f)
+        {
+            value = 1.5f + 0.5f * (value - 1.5f);
+        }
+        status += value / status.ClampMin(1f);
+    }
+
+    #endregion
+
+    #region Health and Damage
     public int Heal(int heal, SkillInstance sourceSkillInstance, Actor sourceActor)
     {
         //Debug.Log("HEALING");
@@ -392,7 +481,7 @@ public class Actor : MonoBehaviour
 
         string blockType = string.Empty;
         // Whiff
-        if(damage <= 0)
+        if (damage <= 0)
         {
             return 0;
         }
@@ -492,61 +581,27 @@ public class Actor : MonoBehaviour
 
         Sprite blockSprite = null;
         Color blockColor = Color.clear;
-        if(blockType == "armor")
+        if (blockType == "armor")
         {
             blockSprite = _armorSprite;
             blockColor = _spriteRend.color;
         }
-        else if(blockType == "evade")
+        else if (blockType == "evade")
         {
             blockSprite = _evadeSprite;
             blockColor = _spriteRend.color;
         }
 
-        float damageStatusMult = damagePercent.Remap(0f, 0.75f, 0.75f, 1.25f);
-        if (IsPlayer()) damageStatusMult = damagePercent.Remap(0f, 0.125f, 0.75f, 1.25f);
-        damageStatusMult = 1f;
-
-        // ELemental effects
-        if (blockType != "evade" && blockType != "dodge")
-        {
-            if (sourceSkillInstance != null)
-            {
-                var skill = sourceSkillInstance.Skill;
-                float elementalMult = skill.Stats.Elemental.Value;
-                elementalMult *= skill.Stats.Duration.Value.Remap(skill.Stats.Duration.BaseValue, 2f * skill.Stats.Duration.BaseValue, 1f, 2f);
-                float pyroCalc = damageStatusMult * elementalMult * skill.Stats.Pyro.Value * Stats.PyroResist.Value.Remap(-1f, 1f, resistMax, resistMin);
-                if(pyroCalc > 0)
-                {
-                    _pyroAttacks.Insert(0, sourceSkillInstance.Skill);
-                }
-                AddToStatus(ref Pyro, pyroCalc);
-                AddToStatus(ref Frost, damageStatusMult * elementalMult * skill.Stats.Frost.Value * Stats.FrostResist.Value.Remap(-1f, 1f, resistMax, resistMin));
-                AddToStatus(ref Static, damageStatusMult * (IsParalyzed? 0.5f : 1f) * elementalMult * skill.Stats.Static.Value * Stats.StaticResist.Value.Remap(-1f, 1f, resistMax, resistMin));
-
-                if(Static > 1f)
-                {
-                    IsParalyzed = true;
-                }
-            }
-        }
-        void AddToStatus(ref float status, float value)
-        {
-            if(value > 1.5f)
-            {
-                value = 1.5f + 0.5f * (value - 1.5f);
-            }
-            status += value / status.ClampMin(1f);
-        }
+        ApplyElementalEffects(damagePercent, sourceSkillInstance, blockType);
 
         // Popup
         if (sourceSkillInstance != null)
         {
             var sourceSkillInstanceBody = sourceSkillInstance.GetComponent<Rigidbody2D>();
             var normalColor = GamePaletteManager.I.Palette.GetActorSkillColor(sourceSkillInstance.Skill);
-            Color c = blockColor != Color.clear? blockColor.Lerp(normalColor, 0.1f) : normalColor;
+            Color c = blockColor != Color.clear ? blockColor.Lerp(normalColor, 0.1f) : normalColor;
             Vector2 vel = sourceSkillInstanceBody?.linearVelocity ?? Vector2.zero;
-            SpawnPopup(damage <= 0? null : -damage, blockSprite, c, 0.25f * vel, sourceSkillInstance.transform.position);
+            SpawnPopup(damage <= 0 ? null : -damage, blockSprite, c, 0.25f * vel, sourceSkillInstance.transform.position);
         }
         else if (actor != null)
         {
@@ -568,7 +623,7 @@ public class Actor : MonoBehaviour
             SpawnPopup(damage <= 0 ? null : -damage, blockSprite, c, vel, transform.position);
         }
 
-        if(damage > 0 && isCrit)
+        if (damage > 0 && isCrit)
         {
             Vector3 pos = ((Vector2)sourceSkillInstance.transform.position).Lerp(transform.position, 0.8f);
             AudioSpawner.PlayAudioWithRandPitch(_critSound, 0.2f, 1f, 1f, pos);
@@ -592,7 +647,9 @@ public class Actor : MonoBehaviour
 
         Stats.Health = 0;
     }
+    #endregion
 
+    #region Combat Feedback
     void PlayAudio(AudioClip clip)
     {
         AudioSpawner.PlayAudioWithRandPitch(clip, 0.2f, 1f, 0.5f, transform.position);
@@ -616,9 +673,12 @@ public class Actor : MonoBehaviour
         // popup
         Vector3 popupPos = Vector2.Lerp(pos, transform.position, IsAlive ? 0.5f : 1f);
         popupPos += 0.25f * (Vector3)Random.insideUnitCircle;
-        SymbolPopup2DManager.I.CreatePopup(popupPos, popupString, sprite, c,  0.5f * vel, IsAlive ? transform : null);
+        SymbolPopup2DManager.I.CreatePopup(popupPos, popupString, sprite, c, 0.5f * vel, IsAlive ? transform : null);
     }
 
+    #endregion
+
+    #region Rest
     public void Rest()
     {
         // Rest Factor ~ avg damage hits recovered
@@ -634,6 +694,9 @@ public class Actor : MonoBehaviour
         Stats.Health = (int)(Stats.HealthMax.Value * 2f);
     }
 
+    #endregion
+
+    #region Faction
     public bool IsPlayer()
     {
         return gameObject?.CompareTag("Player") ?? false;
@@ -648,6 +711,9 @@ public class Actor : MonoBehaviour
         return true;
     }
 
+    #endregion
+
+    #region Line of Sight
     public bool HasLineOfSightOf(Actor otherActor) => HasLineOfSightOf(otherActor.transform.position);
     public bool HasLineOfSightOf(Vector2 position)
     {
@@ -675,16 +741,19 @@ public class Actor : MonoBehaviour
             }
         }
         */
-        
+
         return true;
     }
 
+    #endregion
+
+    #region Collision
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // Tackle
         var hitActor = collision.gameObject.GetComponent<Actor>();
         if (hitActor == null) return;
-        if(MoveController.IsDodging)
+        if (MoveController.IsDodging)
         {
             var vel = -collision.relativeVelocity.normalized;
             //hitActor.Body.AddDecayForce(vel, vel.magnitude);
@@ -693,6 +762,8 @@ public class Actor : MonoBehaviour
             MoveController.MoveDir *= 0.5f;
         }
     }
+
+    #endregion
 
     #region Container
     bool _inPortal;

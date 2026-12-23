@@ -60,7 +60,10 @@ public class NodeButton : MonoBehaviour
         _lastScale = scale;
     }
 
-    protected virtual bool IsLineVisible(NodeButton child) => true;
+    protected virtual bool IsLineVisible(NodeButton child)
+    {
+        return child.gameObject.activeInHierarchy;
+    }
 
     public void UpdateLines()
     {

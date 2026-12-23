@@ -619,7 +619,7 @@ MonoBehaviour:
   _knockbackMult: 1
   _launchMult: 0
   _angularVelMult: 1
-  _hitsWalls: 1
+  _hitsWalls: 0
   _wallSlowLerp: 0.5
   _hitParticles: {fileID: 7850725256528138724, guid: bf8e70d1b41a7f64c9e5820cc01c1d4f, type: 3}
   _spawnOnHit: {fileID: 0}
@@ -1094,12 +1094,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
+      propertyPath: AttackChase
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: Description
       value: Medium ranged circling heavy attack.
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: PassiveDistMult
-      value: 0.75
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1113343795300314851, guid: 03c459e1030bba2409301de055040d66, type: 3}
       propertyPath: ChasedownWhileActive

@@ -66,6 +66,13 @@ public class ActorMoveController : MonoBehaviour
         // Dodge not cooled down || no move input
         if (DodgeCooldownPercent < 1f || MoveDir.sqrMagnitude < 0.01f) return false;
 
+        // no dodge
+        if (_actor.Stats.DodgeRate.Value <= 0)
+        {
+            DodgeCooldownPercent = 1f;
+            return false;
+        }
+
         // Dodge data
         _dodgeTimer = dodgeTimeMult * 0.325f;// * 0.325f;// * Constants.SkillStats.Duration.Melee;// * 0.325f;
         _extraIFrameTimer = 1f * _dodgeTimer;

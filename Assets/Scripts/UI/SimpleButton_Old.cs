@@ -19,7 +19,7 @@ public class SimpleButton_Old : MonoBehaviour, ISelectHandler, IDeselectHandler,
     public UnityEvent OnSubmitEvent;
 
     const float LERP_SPEED = 12f;
-    const float SUBMIT_TIME = 0.01f;
+    const float SUBMIT_TIME = 0.2f;
     const float SUBMIT_CHARGE_LERP_SPEED = 12f;
     const float SUBMIT_DECAY_SPEED = 4f;
 
@@ -164,9 +164,8 @@ public class SimpleButton_Old : MonoBehaviour, ISelectHandler, IDeselectHandler,
                 _submitTick += Time.deltaTime;
                 if (_submitTick >= SUBMIT_TIME)
                 {
-                    //_submitTick = 0f;
+                    // Keep the held state until release so this press cannot submit again.
                     _isSubmitValid = false;
-                    isSubmitting = false; // force a clean reset this frame so it doesn't immediately recharge while still held
                     _chargeSource.Stop();
                     DoSubmit();
                 }

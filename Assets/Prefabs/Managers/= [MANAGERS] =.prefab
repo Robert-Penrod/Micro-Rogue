@@ -66,18 +66,18 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_PointAction: {fileID: -1357486536117317068, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_MoveAction: {fileID: -3940259050970911397, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_SubmitAction: {fileID: -2035325962580429738, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_CancelAction: {fileID: -5017072478584301400, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_LeftClickAction: {fileID: -1936461525496276711, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_MiddleClickAction: {fileID: 2875177009315846611, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_RightClickAction: {fileID: 8790740397281516581, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_ScrollWheelAction: {fileID: 2228000621023783740, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 4322843427046402943, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 8791736104098529792, guid: 6148090316466324996c8f2d58b89698, type: 3}
-  m_DeselectOnBackgroundClick: 1
+  m_ActionsAsset: {fileID: 0}
+  m_PointAction: {fileID: 0}
+  m_MoveAction: {fileID: 0}
+  m_SubmitAction: {fileID: 0}
+  m_CancelAction: {fileID: 0}
+  m_LeftClickAction: {fileID: 0}
+  m_MiddleClickAction: {fileID: 0}
+  m_RightClickAction: {fileID: 0}
+  m_ScrollWheelAction: {fileID: 0}
+  m_TrackedDevicePositionAction: {fileID: 0}
+  m_TrackedDeviceOrientationAction: {fileID: 0}
+  m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
@@ -162,6 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bdc3a7edf4c9ae4799f6076d93dd575, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isOn: 0
 --- !u!1 &1666345923715226317
 GameObject:
   m_ObjectHideFlags: 0
