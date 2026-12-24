@@ -944,6 +944,7 @@ GameObject:
   - component: {fileID: 4195441080643737797}
   - component: {fileID: 4161233385724503188}
   - component: {fileID: 5699165812362453069}
+  - component: {fileID: 7633225000000000000}
   m_Layer: 5
   m_Name: N_
   m_TagString: NodeButton
@@ -1029,6 +1030,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CanSubmit: 1
   _pressTime: 0
+  _holdTime: 0
+  _chargeSound: {fileID: 0}
+  _content: {fileID: 0}
   OnSubmitEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -1037,6 +1041,7 @@ MonoBehaviour:
   SubmitSound: {fileID: 0}
   _button: {fileID: 0}
   IsSubmitedOnPointerSelect: 0
+  BG: {fileID: 7496085868049637468}
 --- !u!114 &4161233385724503188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1080,6 +1085,26 @@ MonoBehaviour:
   _costCGroup: {fileID: 7905742763976603734}
   _gemIcon: {fileID: 9100534273170256414}
   _relicIcon: {fileID: 892444775521396080}
+--- !u!114 &7633225000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8450255842286108353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _lerpSpeed: 12
+  _baseSizeMult: 1.1
+  _selectSizeMult: 1
+  _pressSizeMult: 1
+  _hoverSizeMult: 1
+  _submitPulseStrength: 0.5
+  _submitPulseDecay: 8
+  _submitSizeMult: 1.5
 --- !u!1 &8789835294555593101
 GameObject:
   m_ObjectHideFlags: 0

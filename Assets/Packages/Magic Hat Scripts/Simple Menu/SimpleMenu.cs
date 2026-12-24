@@ -12,7 +12,7 @@ public class SimpleMenu : MonoBehaviour
     [SerializeField] bool StartOpen;
     [SerializeField] bool _doPreviousSelectionCache;
     [SerializeField] Button _selectOnOpen;
-    [SerializeField] SimpleMenu _prevMenu;
+    [SerializeField] protected SimpleMenu _prevMenu;
     float _lerpSpeed = 12f;
     public bool IsOpen { get; private set; }
     bool _wentBackThisFrame = false;
@@ -51,7 +51,7 @@ public class SimpleMenu : MonoBehaviour
         _canvasGroup = gameObject.GetOrAddComponent<CanvasGroup>();
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         if (StartOpen) SetOpen(true);
         else SetOpen(false);

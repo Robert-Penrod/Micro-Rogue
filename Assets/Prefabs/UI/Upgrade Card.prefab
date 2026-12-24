@@ -975,6 +975,7 @@ GameObject:
   - component: {fileID: 5105661758516318500}
   - component: {fileID: -5197477033239657942}
   - component: {fileID: 8752031783740903159}
+  - component: {fileID: 7633225000000000006}
   m_Layer: 0
   m_Name: Upgrade Card
   m_TagString: Untagged
@@ -1059,15 +1060,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 6989211292460682863}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c7035e96a764b4d82b5cf8c1dc1c22, type: 3}
+  m_Script: {fileID: 11500000, guid: 24d195beb88e31f4686343a9a60cb5d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  IsInteractable: 1
+  m_EditorClassIdentifier:
+  CanSubmit: 1
+  _pressTime: 0
+  _holdTime: 0.2
   _chargeSound: {fileID: 8300000, guid: c474719c79ee375449aa00a61b66c84a, type: 3}
-  _selectSound: {fileID: 8300000, guid: 95539d3b331ca0c4ea070f86453571e3, type: 3}
-  _submitSound: {fileID: 8300000, guid: 1ffd0acb3e80c344b8a88d2116d24098, type: 3}
+  SelectSound: {fileID: 8300000, guid: 95539d3b331ca0c4ea070f86453571e3, type: 3}
+  SubmitSound: {fileID: 8300000, guid: 1ffd0acb3e80c344b8a88d2116d24098, type: 3}
   _content: {fileID: 6302412088133842768}
-  _submitChargeImages: []
+  _button: {fileID: 5105661758516318500}
+  IsSubmitedOnPointerSelect: 1
   OnSubmitEvent:
     m_PersistentCalls:
       m_Calls:
@@ -1083,6 +1087,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  BG: {fileID: 1569750654128338904}
+--- !u!114 &7633225000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6989211292460682863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _lerpSpeed: 12
+  _baseSizeMult: 1.1
+  _selectSizeMult: 1
+  _pressSizeMult: 1
+  _hoverSizeMult: 1
+  _submitPulseStrength: 0.5
+  _submitPulseDecay: 8
+  _submitSizeMult: 1.5
 --- !u!114 &8752031783740903159
 MonoBehaviour:
   m_ObjectHideFlags: 0

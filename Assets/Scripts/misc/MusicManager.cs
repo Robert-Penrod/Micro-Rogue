@@ -60,8 +60,6 @@ public class MusicManager : MonoBehaviour
             x.AudioSource.outputAudioMixerGroup = _musicMixer;
             x.DoesPause = false;
         });
-
-        _isMuted = PlayerPrefs.GetInt("MusicMuted", 0) > 0;
     }
 
     private void Start()
@@ -72,13 +70,6 @@ public class MusicManager : MonoBehaviour
             Random.InitState(System.DateTime.Now.Ticks.GetHashCode());
             audioLerper.AudioSource.time = Random.Range(0f, 1f) * audioLerper.AudioSource.clip.length;
         });
-    }
-
-    bool _isMuted = false;
-    public void ToggleMute()
-    {
-        _isMuted = !_isMuted;
-        PlayerPrefs.SetInt("MusicMuted", _isMuted ? 1 : 0);
     }
 
     private void Update()
@@ -157,15 +148,6 @@ public class MusicManager : MonoBehaviour
             {
                 PlayAudio(_combatMusic);
             }
-        }
-
-        if (Input.GetKeyDown(KeyCode.M)) ToggleMute();
-        if (_isMuted)
-        {
-            _audioLerpers.ForEach(audioLerper =>
-            {
-                audioLerper.Volume.Target = 0f;
-            });
         }
     }
 

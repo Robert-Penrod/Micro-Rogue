@@ -40,9 +40,9 @@ public class SimpleButton_Old : MonoBehaviour, ISelectHandler, IDeselectHandler,
 
     private void Awake()
     {
-        _audioSource = gameObject.AddComponent<AudioSource>();
+        _audioSource = AudioSpawner.AddSfxSource(gameObject);
 
-        _chargeSource = gameObject.AddComponent<AudioSource>();
+        _chargeSource = AudioSpawner.AddSfxSource(gameObject);
         _chargeSource.clip = _chargeSound;
         _chargeSource.spatialBlend = 0f;
         _chargeSource.loop = true;

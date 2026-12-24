@@ -48,6 +48,15 @@ using UnityEngine;
 
 public static class AudioSpawner
 {
+    public static UnityEngine.Audio.AudioMixerGroup SfxGroup { get; set; }
+
+    public static AudioSource AddSfxSource(GameObject owner)
+    {
+        var source = owner.AddComponent<AudioSource>();
+        source.outputAudioMixerGroup = SfxGroup;
+        return source;
+    }
+
     private const bool HIDE_AUDIO_IN_HEIRARCHY = true;
     private const float DEFAULT_MIN_DIST = 10f;
     private const float DEFAULT_MAX_DIST = 50f;
@@ -78,7 +87,7 @@ public static class AudioSpawner
     static AudioSource CreateNewPooledAudioSource()
     {
         GameObject audioObject = new GameObject();
-        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+        AudioSource audioSource = AddSfxSource(audioObject);
         if (HIDE_AUDIO_IN_HEIRARCHY) audioSource.gameObject.hideFlags = HideFlags.HideInHierarchy;
 
         audioSource.priority = 200;
@@ -103,7 +112,7 @@ public static class AudioSpawner
     static AudioSource GetAudioSource()
     {
         GameObject audioObject = new GameObject();
-        AudioSource audioSource = audioObject.AddComponent<AudioSource>();
+        AudioSource audioSource = AddSfxSource(audioObject);
         if (HIDE_AUDIO_IN_HEIRARCHY) audioSource.gameObject.hideFlags = HideFlags.HideInHierarchy;
         audioObject.AddComponent<AudioSourceAutoDestroy>();
         return audioSource;

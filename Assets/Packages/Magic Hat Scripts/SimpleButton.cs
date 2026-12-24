@@ -4,6 +4,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+[DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
 public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler, ISubmitHandler, IPointerDownHandler, IPointerUpHandler, IPointerMoveHandler
 {
@@ -12,8 +13,16 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     [field: SerializeField]
     public bool CanSubmit = true;
     [SerializeField] float _pressTime;
-    [field: SerializeField]
-    public float PressPercent => _pressTick.Remap(0f, _pressTime, 0f, 1f, false);
+    public float PressPercent => _holdTime > 0 ? _held / _holdTime : _pressTick.Remap(0f, _pressTime, 0f, 1f, false);
+
+    [Header("Hold to confirm (zero for instant submit)")]
+    [SerializeField, Min(0)] float _holdTime;
+    [SerializeField] AudioClip _chargeSound;
+    [SerializeField] Transform _content;
+    AudioSource _chargeSource;
+    bool _pointerHeld;
+    bool _holding;
+    float _held;
     float _pressTick;
     public bool IsSelected { get; private set; }
     public bool IsHovered { get; private set; }
@@ -33,6 +42,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     float _selectionTime;
     public bool IsSubmitedOnPointerSelect = true;
     bool _wasSelectedThisFrame => _selectionTime == Time.unscaledTime;
+    public Image BG;
     #endregion
 
 
@@ -40,11 +50,61 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     private void Awake()
     {
         _button = GetComponent<Button>();
+        if (_holdTime > 0 && _chargeSound)
+        {
+            _chargeSource = AudioSpawner.AddSfxSource(gameObject);
+            _chargeSource.clip = _chargeSound;
+            _chargeSource.loop = true;
+        }
     }
 
     private void Update()
     {
-        if (_pressTick > 0f) _pressTick = (_pressTick - (_pressTick * Time.deltaTime)).ClampMin(0f);
+        if (_pressTick > 0f) _pressTick = Mathf.Max(0, _pressTick * (1 - Time.unscaledDeltaTime));
+        if (_holdTime <= 0) return;
+
+        var submit = IsSelected ? PlayerManager.I.CurrentUIOwner?.Submit : null;
+        if (!CanSubmit || !_button.IsInteractable() || (!_pointerHeld && !(submit?.IsPressed() ?? false)))
+        {
+            CancelHold();
+            return;
+        }
+
+        // Require a fresh press so opening a menu with Submit held cannot confirm a purchase.
+        if (submit?.WasPressedThisFrame() == true) BeginHold();
+        if (!_holding) return;
+        _held = Mathf.Min(_holdTime, _held + Time.deltaTime);
+        if (_chargeSource) _chargeSource.pitch = Mathf.Lerp(0.72f, 0.88f, PressPercent);
+        if (_content) _content.localScale = Vector3.one * (1 + 0.05f * PressPercent);
+        if (_held < _holdTime) return;
+
+        _holding = false;
+        if (_chargeSource) _chargeSource.Stop();
+        HandleSubmit();
+    }
+
+    void BeginHold()
+    {
+        if (_holding || _held > 0 || !CanSubmit || !_button.IsInteractable()) return;
+        _holding = true;
+        if (_chargeSource) _chargeSource.Play();
+    }
+
+    void CancelHold()
+    {
+        _pointerHeld = false;
+        if (!_holding && _held == 0) return;
+        _holding = false;
+        _held = 0;
+        if (_chargeSource) _chargeSource.Stop();
+        if (_content) _content.localScale = Vector3.one;
+    }
+
+    void OnDisable()
+    {
+        CancelHold();
+        IsHovered = IsSelected = false;
+        _pressTick = 0;
     }
 
     public void SetActive(bool state)
@@ -59,18 +119,20 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
         IsSelected = true;
         PlayAudio(SelectSound, 0.75f);
         _selectionTime = Time.unscaledTime;
-        transform.SetSiblingIndex(transform.parent.childCount-1);
+        if (_holdTime <= 0) transform.SetAsLastSibling();
     }
     public void OnDeselect(BaseEventData eventData)
     {
         IsSelected = false;
+        CancelHold();
     }
     #endregion
 
     #region Hover
     public void OnPointerEnter(PointerEventData eventData)
     {
-
+        if (_holdTime > 0 && CanSubmit && _button.IsInteractable())
+            EventSystem.current.SetSelectedGameObject(gameObject);
     }
     public void OnPointerMove(PointerEventData eventData)
     {
@@ -84,6 +146,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     public void OnPointerExit(PointerEventData eventData)
     {
         IsHovered = false;
+        if (_pointerHeld) CancelHold();
     }
     #endregion
 
@@ -94,10 +157,16 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     }
     void ISubmitHandler.OnSubmit(BaseEventData eventData)
     {
-        HandleSubmit();
+        if (_holdTime <= 0) HandleSubmit();
     }
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (_holdTime > 0)
+        {
+            _pointerHeld = true;
+            BeginHold();
+            return;
+        }
         if(IsSubmitedOnPointerSelect || !_wasSelectedThisFrame)
         {
             HandleSubmit();
@@ -105,7 +174,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     }
     public void OnPointerUp(PointerEventData eventData)
     {
-
+        if (_pointerHeld) CancelHold();
     }
     void HandleSubmit()
     {

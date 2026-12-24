@@ -104,7 +104,7 @@ public class SimpleButton_OldUI : MonoBehaviour, ISelectHandler, IDeselectHandle
     private void Awake()
     {
         _button = GetComponent<Button>();
-        _audioSource = gameObject.AddComponent<AudioSource>();
+        _audioSource = AudioSpawner.AddSfxSource(gameObject);
         _audioSource.spatialBlend = 0f;
         _initScale = transform.localScale;
         _initContentSize = _content.localScale.x;

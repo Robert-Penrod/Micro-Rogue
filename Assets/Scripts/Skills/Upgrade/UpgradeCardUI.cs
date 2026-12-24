@@ -17,6 +17,7 @@ public class UpgradeCardUI : MonoBehaviour
     [SerializeField] TextMeshProUGUI _slotText;
     [SerializeField] Transform _tagHolder;
     Upgrade _upgrade;
+    float? _backgroundValue;
 
     public void LoadUpgradeData(Upgrade upgrade)
     {
@@ -30,7 +31,9 @@ public class UpgradeCardUI : MonoBehaviour
 
         // Card
         _frame.color = upgradeColor;
-        _bg.color = upgradeColor.SetValue(_bg.color.GetValue());
+        // Keep the original per-card brightness across rerolls, even during selection.
+        _backgroundValue ??= _bg.color.GetValue();
+        _bg.color = upgradeColor.SetValue(_backgroundValue.Value);
         if(_loadBg != null) _loadBg.color = _frame.color.Alpha(0.5f);
         if(_loadFrame != null) _loadFrame.color = _frame.color.Lerp(Color.white, 0.5f).Alpha(0.5f);
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(SimpleButton))]
 public class SB_BasicAnimator : MonoBehaviour
@@ -16,6 +17,9 @@ public class SB_BasicAnimator : MonoBehaviour
     [SerializeField] float _submitPulseDecay = 8f;
     [SerializeField] float _submitSizeMult = 1.5f;
 
+    Color _baseColor;
+    Color _lastAppliedColor;
+
     float _submitTick;
     float _submitPulseLerp;
 
@@ -25,6 +29,7 @@ public class SB_BasicAnimator : MonoBehaviour
     {
         _simpleButton = GetComponent<SimpleButton>();
         _simpleButton.OnSubmit += OnSubmit;
+        if (_simpleButton.BG) _baseColor = _lastAppliedColor = _simpleButton.BG.color;
     }
 
     private void OnDestroy()
@@ -58,5 +63,27 @@ public class SB_BasicAnimator : MonoBehaviour
             lerp *= targetScale > transform.localScale.x ? 2f : 1f;
             transform.localScale = transform.localScale.Lerp(Vector3.one * targetScale, lerp * dt);
         }
+
+        var bg = _simpleButton.BG;
+        if (!bg) return;
+
+        // A card can receive a new skill color while hovered or selected.
+        // Only external writes should change the resting color.
+        if (bg.color != _lastAppliedColor) _baseColor = bg.color;
+
+        float colorMult = 1f;
+        if (_simpleButton.IsHovered) colorMult *= 1.125f;
+        if (_simpleButton.IsSelected) colorMult *= 1.25f;
+        colorMult *= 1f + 0.25f * _submitTick;
+
+        Color targetColor = _baseColor;
+        if (colorMult > 1f)
+        {
+            Color.RGBToHSV(_baseColor, out float h, out float s, out float v);
+            targetColor = Color.HSVToRGB(h, Mathf.Clamp01(colorMult * s), Mathf.Clamp01(colorMult * v));
+            targetColor.a = _baseColor.a;
+        }
+        _lastAppliedColor = Color.Lerp(bg.color, targetColor, _lerpSpeed * dt);
+        bg.color = _lastAppliedColor;
     }
 }

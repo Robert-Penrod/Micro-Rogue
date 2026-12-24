@@ -613,6 +613,7 @@ GameObject:
   - component: {fileID: 2846684044293818242}
   - component: {fileID: 5206585765037361083}
   - component: {fileID: 4982528768549550965}
+  - component: {fileID: 7633225000000000002}
   m_Layer: 0
   m_Name: Banish Button
   m_TagString: Untagged
@@ -700,15 +701,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 948316404292288853}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c7035e96a764b4d82b5cf8c1dc1c22, type: 3}
+  m_Script: {fileID: 11500000, guid: 24d195beb88e31f4686343a9a60cb5d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  IsInteractable: 1
+  m_EditorClassIdentifier:
+  CanSubmit: 1
+  _pressTime: 0
+  _holdTime: 0.2
   _chargeSound: {fileID: 8300000, guid: 09eba0da0b47ffb4cb999b836d1ece18, type: 3}
-  _selectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
-  _submitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
+  SelectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
+  SubmitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
   _content: {fileID: 0}
-  _submitChargeImages: []
+  _button: {fileID: 2846684044293818242}
+  IsSubmitedOnPointerSelect: 1
   OnSubmitEvent:
     m_PersistentCalls:
       m_Calls:
@@ -724,6 +728,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  BG: {fileID: 8544215299313482674}
+--- !u!114 &7633225000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948316404292288853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _lerpSpeed: 12
+  _baseSizeMult: 1.1
+  _selectSizeMult: 1
+  _pressSizeMult: 1
+  _hoverSizeMult: 1
+  _submitPulseStrength: 0.5
+  _submitPulseDecay: 8
+  _submitSizeMult: 1.5
 --- !u!114 &4982528768549550965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12267,6 +12292,7 @@ GameObject:
   - component: {fileID: 5359054013802249058}
   - component: {fileID: 1571559223125017265}
   - component: {fileID: 1819242765442192362}
+  - component: {fileID: 7633225000000000003}
   m_Layer: 0
   m_Name: Reroll Button
   m_TagString: Untagged
@@ -12353,15 +12379,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 3572108796062596525}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c7035e96a764b4d82b5cf8c1dc1c22, type: 3}
+  m_Script: {fileID: 11500000, guid: 24d195beb88e31f4686343a9a60cb5d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  IsInteractable: 1
+  m_EditorClassIdentifier:
+  CanSubmit: 1
+  _pressTime: 0
+  _holdTime: 0.2
   _chargeSound: {fileID: 8300000, guid: 09eba0da0b47ffb4cb999b836d1ece18, type: 3}
-  _selectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
-  _submitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
+  SelectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
+  SubmitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
   _content: {fileID: 0}
-  _submitChargeImages: []
+  _button: {fileID: 5359054013802249058}
+  IsSubmitedOnPointerSelect: 1
   OnSubmitEvent:
     m_PersistentCalls:
       m_Calls:
@@ -12377,6 +12406,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  BG: {fileID: 3392966921495337671}
+--- !u!114 &7633225000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3572108796062596525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _lerpSpeed: 12
+  _baseSizeMult: 1.1
+  _selectSizeMult: 1
+  _pressSizeMult: 1
+  _hoverSizeMult: 1
+  _submitPulseStrength: 0.5
+  _submitPulseDecay: 8
+  _submitSizeMult: 1.5
 --- !u!114 &1819242765442192362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12987,6 +13037,7 @@ GameObject:
   - component: {fileID: 4034884741527286376}
   - component: {fileID: 5907050603538268620}
   - component: {fileID: 877603687382149746}
+  - component: {fileID: 7633225000000000004}
   m_Layer: 0
   m_Name: Stairs Button
   m_TagString: Untagged
@@ -13074,15 +13125,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 5269368477770219387}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c7035e96a764b4d82b5cf8c1dc1c22, type: 3}
+  m_Script: {fileID: 11500000, guid: 24d195beb88e31f4686343a9a60cb5d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  IsInteractable: 1
+  m_EditorClassIdentifier:
+  CanSubmit: 1
+  _pressTime: 0
+  _holdTime: 0.2
   _chargeSound: {fileID: 8300000, guid: 09eba0da0b47ffb4cb999b836d1ece18, type: 3}
-  _selectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
-  _submitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
+  SelectSound: {fileID: 8300000, guid: d3d6ec2c28ffa34499fe1f7a7cd0d310, type: 3}
+  SubmitSound: {fileID: 8300000, guid: 9dd802fadea530a41a4da8fac87d3d20, type: 3}
   _content: {fileID: 0}
-  _submitChargeImages: []
+  _button: {fileID: 4034884741527286376}
+  IsSubmitedOnPointerSelect: 1
   OnSubmitEvent:
     m_PersistentCalls:
       m_Calls:
@@ -13098,6 +13152,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  BG: {fileID: 3994899925390792060}
+--- !u!114 &7633225000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5269368477770219387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _lerpSpeed: 12
+  _baseSizeMult: 1.1
+  _selectSizeMult: 1
+  _pressSizeMult: 1
+  _hoverSizeMult: 1
+  _submitPulseStrength: 0.5
+  _submitPulseDecay: 8
+  _submitSizeMult: 1.5
 --- !u!114 &877603687382149746
 MonoBehaviour:
   m_ObjectHideFlags: 0

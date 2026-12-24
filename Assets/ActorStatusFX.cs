@@ -17,7 +17,7 @@ public class ActorStatusFX : MonoBehaviour
         _spriteRend = GetComponentInParent<SpriteRenderer>();
         if (_statusSound != null)
         {
-            _audioSource = gameObject.AddComponent<AudioSource>();
+            _audioSource = AudioSpawner.AddSfxSource(gameObject);
             _audioSource.spatialBlend = 0.5f;
             _audioSource.clip = _statusSound;
             _audioSource.volume = 0f;

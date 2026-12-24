@@ -819,9 +819,6 @@ PrefabInstance:
       addedObject: {fileID: 4871138695848373913}
     - targetCorrespondingSourceObject: {fileID: 5430566431258123635, guid: ec975dc01a4711c4eaf652dc8fbe4cc5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5051225519346436891}
-    - targetCorrespondingSourceObject: {fileID: 5430566431258123635, guid: ec975dc01a4711c4eaf652dc8fbe4cc5, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 7208771537786183419}
   m_SourcePrefab: {fileID: 100100000, guid: ec975dc01a4711c4eaf652dc8fbe4cc5, type: 3}
 --- !u!1 &1127971532399136979 stripped
@@ -864,26 +861,6 @@ MonoBehaviour:
   _lineZOffset: -50
   _lineSortingOrder: 2
   _lineColor: {r: 1, g: 1, b: 1, a: 1}
---- !u!114 &5051225519346436891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6078238967548409344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a32d7ff9ead646f4bb26894ed75bfc35, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _lerpSpeed: 12
-  _baseSizeMult: 1.1
-  _selectSizeMult: 1
-  _pressSizeMult: 1
-  _hoverSizeMult: 1
-  _submitPulseStrength: 0.5
-  _submitPulseDecay: 8
-  _submitSizeMult: 1.5
 --- !u!114 &7208771537786183419
 MonoBehaviour:
   m_ObjectHideFlags: 0
