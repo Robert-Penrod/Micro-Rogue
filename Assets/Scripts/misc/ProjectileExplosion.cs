@@ -109,6 +109,7 @@ public class ProjectileExplosion : SkillPart, IPoolable
             int damageTaken = hitActor.TakeDamage((int)damage, _skillInstance, null, isCrit: didCrit);
 
             if (damageTaken == 0) return;
+            SourceSkill.OnHit?.Invoke(damageTaken, hitActor, SourceSkill);
 
             // Particles
             Vector2 vel = (hitActor.transform.position - transform.position);

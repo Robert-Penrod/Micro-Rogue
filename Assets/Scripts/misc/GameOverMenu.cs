@@ -1,13 +1,15 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class GameOverMenu : SimpleMenu
 {
-    [SerializeField] TextMeshProUGUI _infoLeft;
-    [SerializeField] TextMeshProUGUI _infoRight;
+    [SerializeField] TextMeshProUGUI _score;
+    [SerializeField] TextMeshProUGUI _floor;
+    [SerializeField] TextMeshProUGUI _kills;
+    [SerializeField] TextMeshProUGUI _damage;
+    [SerializeField] TextMeshProUGUI _gold;
+    [SerializeField] TextMeshProUGUI _gems;
+    [SerializeField] TextMeshProUGUI _runTime;
     bool _isGameOver;
 
     protected override void Update()
@@ -40,10 +42,6 @@ public class GameOverMenu : SimpleMenu
 
     void UpdateInfo()
     {
-        // Init
-        string labelStrings = string.Empty;
-        string valueStrings = string.Empty;
-
         // Get Info
         int floor = DungeonManager.I.MainDungeonData.Coordinate.y;
         int gold = PlayerManager.I.PlayerList[0].Data.Gold;
@@ -62,31 +60,25 @@ public class GameOverMenu : SimpleMenu
 
         int score = (floor * gold.ClampMin(1) * gems.ClampMin(1));
 
-        // Strings
-        labelStrings += "Floor:\n";
-        valueStrings += $"{floor}\n";
+        _score.text = score.ToString("N0");
+        _floor.text = floor.ToString();
+        _kills.text = killCount.ToString();
+        _damage.text = ((int)damageDone).ToString("N0");
+        _gold.text = gold.ToString("N0");
+        _gems.text = gems.ToString("N0");
+        _runTime.text = runTime.SecondsToMonoTimeStringMinSec(_runTime.fontSizeMax);
+        FitQuote();
+    }
 
-        labelStrings += "Gold:\n";
-        valueStrings += $"{gold}\n";
-
-        labelStrings += "Gems:\n";
-        valueStrings += $"{gems}\n";
-
-        labelStrings += "Kills:\n";
-        valueStrings += $"{killCount}\n";
-
-        labelStrings += "Damage:\n";
-        valueStrings += $"{(int)damageDone}\n";
-
-        labelStrings += "Run Time:\n";
-        valueStrings += $"{runTime.SecondsToMonoTimeStringMinSec(_infoRight.fontSize)}\n";
-
-        labelStrings += "Score:";
-        valueStrings += $"{score}";
-
-        // Write
-        _infoLeft.text = labelStrings;
-        _infoRight.text = valueStrings;
+    // Keep the corner character and speech bubble clear of the centered summary.
+    void FitQuote()
+    {
+        var quote = transform.Find("End Quote") as RectTransform;
+        if (!quote) return;
+        quote.pivot = new Vector2(1, 0);
+        quote.anchoredPosition = Vector2.zero;
+        float space = ((RectTransform)transform).rect.width * 0.5f - 188f;
+        quote.localScale = Vector3.one * Mathf.Clamp01(space / 300f);
     }
 
     public void Restart()

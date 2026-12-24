@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: InnateSkillList.Array.size
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: 'InnateSkillList.Array.data[0]'
@@ -96,6 +96,10 @@ PrefabInstance:
       propertyPath: 'InnateSkillList.Array.data[9]'
       value: 
       objectReference: {fileID: 2884419041473229297, guid: 6df0ba05250f3354e80f8f54a0ef4c24, type: 3}
+    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+      propertyPath: 'InnateSkillList.Array.data[10]'
+      value: 
+      objectReference: {fileID: 1159842556308663515, guid: 2752ea193a3d4f1d8bf1bb3bb436f5f2, type: 3}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Tags._entries.Array.data[3].tag
       value: 10
@@ -146,7 +150,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 3258475360fb485429bda6abe68e33b6, type: 3}
     - target: {fileID: 7931514224636784519, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: m_Name
-      value: Goblin Variant
+      value: Goblin
       objectReference: {fileID: 0}
     - target: {fileID: 8095862505222504996, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: m_Color.a

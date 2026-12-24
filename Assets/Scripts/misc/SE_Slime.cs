@@ -110,6 +110,7 @@ public class SE_Slime : MonoBehaviour
     void DoHit(Actor actor)
     {
         int damageTaken = actor.TakeDamage((int)_skill.Stats.CalculateDamageValue(), null, _actor);
+        if (damageTaken > 0) _skill.OnHit?.Invoke(damageTaken, actor, _skill);
         if (!_actorHitTime.ContainsKey(actor)) _actorHitTime.Add(actor, Time.time);
         else _actorHitTime[actor] = Time.time;
 
