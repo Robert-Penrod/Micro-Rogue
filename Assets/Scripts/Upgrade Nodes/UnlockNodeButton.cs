@@ -75,6 +75,8 @@ public class UnlockNodeButton : MonoBehaviour
     #endregion
 
     #region Unlock/Load/Save
+    public static event System.Action NodeUnlocked;
+
     public bool UnlockNode()
     {
         if (!NodeData.CanAfford() || IsUnlocked()) return false;
@@ -116,6 +118,7 @@ public class UnlockNodeButton : MonoBehaviour
 
         UpdateGFX();
         UpdateLines();
+        NodeUnlocked?.Invoke();
 
         return true;
     }
