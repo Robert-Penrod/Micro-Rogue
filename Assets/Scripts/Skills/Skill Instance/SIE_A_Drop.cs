@@ -13,5 +13,6 @@ public class SIE_A_Drop : SIE
     {
         Debug.Log("DROPPING!!!");
         transform.SetParent(null);
+        gameObject.SetCollidersEnabled2D(true);
     }
 }

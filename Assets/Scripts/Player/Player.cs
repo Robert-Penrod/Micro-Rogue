@@ -248,11 +248,13 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (DungeonManager.I != null && !DungeonManager.I.IsRunStarted) return;
         if(PlayerInput.actions.FindAction("Dash").IsPressed()) Actor.MoveController.Ctrl_Dodge(Actor.MoveController.MoveDir);
     }
 
     private void FixedUpdate()
     {
+        if (DungeonManager.I != null && !DungeonManager.I.IsRunStarted) return;
         if (Actor == null || Actor.MoveController == null) return;
         Actor.MoveController.Ctrl_Move(PlayerInput.actions.FindAction("Move").ReadValue<Vector2>());
     }

@@ -72,7 +72,7 @@ public class QuestManager : Singleton<QuestManager>
     {
         Player.PlayerData.Gems += 5;
         AudioSpawner.PlayAudio(_questCompleteAudio);
-        SymbolPopup2DManager.I.NotificationPopup(PlayerManager.I.PlayerList[0].Actor.transform.position, "Quest Complete!\n(+5 Gems)");
+        SymbolPopup2DManager.I.NotificationPopup(PlayerManager.I.PlayerList[0].Actor.transform.position, "Quest Complete!");
     }
 
     public List<QuestData> GetKillQuests()

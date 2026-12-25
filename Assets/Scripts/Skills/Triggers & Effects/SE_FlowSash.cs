@@ -13,7 +13,6 @@ public class SE_FlowSash : MonoBehaviour
     Actor _owner;
     StatModifier _bonus;
     int _stacks;
-    float _emissionTarget, _emissionSpeed;
     float _lastHitTime;
     bool Expired => Time.time >= _lastHitTime + _skill.Stats.Duration.Value;
 
@@ -74,21 +73,13 @@ public class SE_FlowSash : MonoBehaviour
             var main = _flowParticles.main;
             main.startColor = GamePaletteManager.I.Palette.GetActorSkillColor(_skill).Alpha(0.75f);
             emission.rateOverTimeMultiplier = ambientEmissionRate;
-            _emissionTarget = ambientEmissionRate;
             _flowParticles.Play(false);
         }
         // Active is the one-stack rate. Each extra stack adds the same amount.
         float perStack = activeEmissionRate - ambientEmissionRate;
         float target = Mathf.Max(0f, ambientEmissionRate + _stacks * perStack);
-        float current = emission.rateOverTimeMultiplier;
-        if (target != _emissionTarget)
-        {
-            _emissionTarget = target;
-            float rampTime = _stacks > 0 ? 0.18f : 0.4f;
-            _emissionSpeed = Mathf.Abs(target - current) / rampTime;
-        }
-        if (current != target)
-            emission.rateOverTimeMultiplier = Mathf.MoveTowards(current, target, _emissionSpeed * Time.deltaTime);
+        float speed = _stacks > 0 ? 16f : 7f;
+        emission.rateOverTimeMultiplier = Mathf.Lerp(emission.rateOverTimeMultiplier, target, speed * Time.deltaTime);
     }
 
     void FixedUpdate()

@@ -31509,6 +31509,7 @@ MonoBehaviour:
   Frost: 0
   Pyro: 0
   Static: 0
+  IsParalyzed: 0
   Webbed: 0
   DeathDrop: {fileID: 6048036962307525171}
   BossDeathParticles: {fileID: 1665687169742946514}

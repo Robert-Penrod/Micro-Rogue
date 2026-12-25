@@ -17,6 +17,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
     List<SpriteRenderer> _upgradeBgSprite = new();
     Dictionary<SpriteRenderer, float> _upgradeBgAlphaInit = new();
     CanvasGroup _canvasGroup;
+    GraphicRaycaster[] _raycasters;
     [SerializeField] List<UpgradeCardUI> _upgradeCardList = new();
 
     public bool IsOpen { get; private set; }
@@ -36,6 +37,8 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
     {
         base.Awake();
         _canvasGroup = GetComponent<CanvasGroup>();
+        _raycasters = GetComponentsInChildren<GraphicRaycaster>(true);
+        SetMenuInput(false);
     }
 
     private void Start()
@@ -160,11 +163,18 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
         return false;
     }
 
+    void SetMenuInput(bool enabledState)
+    {
+        _canvasGroup.interactable = _canvasGroup.blocksRaycasts = enabledState;
+        foreach (var raycaster in _raycasters)
+            raycaster.enabled = enabledState;
+    }
+
     public void SetMenuOpen(bool isOpen)
     {
         DungeonManager.I.UpdateBiomeTextures();
         if(CameraManager.I != null) CameraManager.I.Zoom(isOpen ? 1.1f : 1f, this);
-        _canvasGroup.interactable = _canvasGroup.blocksRaycasts = isOpen;
+        SetMenuInput(isOpen);
         IsOpen = isOpen;
 
         foreach(var particleSystem in GetComponentsInChildren<ParticleSystem>(true))
