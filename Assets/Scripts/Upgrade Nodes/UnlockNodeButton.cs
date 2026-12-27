@@ -297,7 +297,6 @@ public class UnlockNodeButton : MonoBehaviour
         }
 
         UpdateGFX();
-        //UpdateLines();
     }
 
 
@@ -368,7 +367,7 @@ public class UnlockNodeButton : MonoBehaviour
 
         // Scale
         {
-            float targetScale = 1f;
+            float targetScale = isUnlocked ? 0.75f : 1f;
             targetScale *= _simpleButton.IsSelected ? 1.25f : 0.9f;
             targetScale *= _simpleButton.IsHovered ? 1 + (0.125f * hoverMult) : 1f;
             targetScale *= scaleMult;
@@ -438,11 +437,38 @@ public class UnlockNodeButton : MonoBehaviour
         if (obj.activeSelf != active) obj.SetActive(active);
     }
 
+    readonly List<LineRenderer> _lineRends = new();
+
+    private void LateUpdate()
+    {
+        for (int i = 0; i < _lineRends.Count && i < Children.Count; i++)
+        {
+            var lineRend = _lineRends[i];
+            if (!lineRend || !lineRend.enabled || !lineRend.gameObject.activeInHierarchy || !Children[i]) continue;
+            UpdateLinePositions(lineRend, Children[i]);
+        }
+    }
+
+    void UpdateLinePositions(LineRenderer lineRend, UnlockNodeButton childNode)
+    {
+        Vector3 offset = Vector3.back * 50f;
+        Vector3 start = transform.position + offset;
+        Vector3 end = childNode.transform.position.SetZ(transform.position.z) + offset;
+
+        // Keep editor previews attached when moving the tree outside Play Mode.
+        if (!lineRend.useWorldSpace)
+        {
+            start = lineRend.transform.InverseTransformPoint(start);
+            end = lineRend.transform.InverseTransformPoint(end);
+        }
+
+        lineRend.SetPosition(0, start);
+        lineRend.SetPosition(1, end);
+    }
+
     void UpdateLines()
     {
-        float zOffset = -50f;
-
-        List<LineRenderer> lineRends = new(GetComponentsInChildren<LineRenderer>(true));
+        GetComponentsInChildren(true, _lineRends);
 
         var childNodes = Children;
         childNodes.RemoveAll(x => x == null);
@@ -451,16 +477,16 @@ public class UnlockNodeButton : MonoBehaviour
         {
             var childNode = childNodes[childIndex];
             LineRenderer lineRend = null;
-            if (lineRends.Count > childIndex)
+            if (_lineRends.Count > childIndex)
             {
-                lineRend = lineRends[childIndex];
+                lineRend = _lineRends[childIndex];
             }
             else
             {
                 lineRend = new GameObject($"Line Rend {childIndex}").AddComponent<LineRenderer>();
                 lineRend.gameObject.AddComponent<LineCanvasAlpha>();
                 lineRend.transform.SetParent(transform);
-                lineRends.Add(lineRend);
+                _lineRends.Add(lineRend);
             }
 
             lineRend.enabled = true;
@@ -469,12 +495,8 @@ public class UnlockNodeButton : MonoBehaviour
             lineRend.widthMultiplier = 0.15f;
             lineRend.sharedMaterial = Canvas.GetDefaultCanvasMaterial();
             lineRend.positionCount = 2;
-            //lineRend.SetPosition(0, ((RectTransform)transform).position + Vector3.forward * zOffset);
-            //lineRend.SetPosition(1, ((RectTransform)childNode.transform).position + Vector3.forward * zOffset);
-            lineRend.useWorldSpace = false;
-            lineRend.SetPosition(0, Vector3.forward * zOffset);
-            Vector3 childLocalP = ((RectTransform)childNode.transform).position - ((RectTransform)transform).position;
-            lineRend.SetPosition(1, childLocalP.SetZ(zOffset));
+            lineRend.useWorldSpace = Application.isPlaying;
+            UpdateLinePositions(lineRend, childNode);
             lineRend.startColor = Color.white.Lerp(_mainColor, 0.25f);// Color.white.Lerp(_mainColor, 0.25f);
             lineRend.endColor = Color.white.Lerp(childNode._mainColor, 0.25f); ;// Color.white.Lerp(childNode._mainColor, 0.25f);
 
@@ -482,10 +504,10 @@ public class UnlockNodeButton : MonoBehaviour
         }
 
         // Remove excess lines
-        while (lineRends.Count > childNodes.Count)
+        while (_lineRends.Count > childNodes.Count)
         {
-            int last = lineRends.Count - 1;
-            GameObject excess = lineRends[last].gameObject;
+            int last = _lineRends.Count - 1;
+            GameObject excess = _lineRends[last].gameObject;
             if (Application.isPlaying)
             {
                 excess.SetActive(false);
@@ -493,7 +515,7 @@ public class UnlockNodeButton : MonoBehaviour
                 Destroy(excess);
             }
             else DestroyImmediate(excess);
-            lineRends.RemoveAt(last);
+            _lineRends.RemoveAt(last);
         }
     }
     #endregion

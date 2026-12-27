@@ -113,8 +113,8 @@ public class Portal : MonoBehaviour
         */
 
         // Level Text
-        _lvlText.gameObject.SetActive(level != 1 && IsEnterable);
-        _lvlText.text = $"+{level}";
+        _lvlText.gameObject.SetActive(data.UpgradeCount > 1);
+        _lvlText.text = $"+{data.UpgradeCount}";
 
         // Cost Text
         _costText.gameObject.SetActive(GemCost > 0);

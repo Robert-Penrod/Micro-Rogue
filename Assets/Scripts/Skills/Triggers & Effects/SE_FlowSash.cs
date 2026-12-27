@@ -52,7 +52,12 @@ public class SE_FlowSash : MonoBehaviour
         if (_stacks > 0) rate.RemoveModifier(_bonus);
         _stacks = stacks;
         _bonus.Value = amount;
-        if (_stacks > 0) rate.AddModifier(_bonus);
+        if (_stacks > 0)
+        {
+            rate.AddModifier(_bonus);
+            _owner.SkillSystem.SetCombatEffect(this, _skill, (float)_stacks / cap);
+        }
+        else _owner.SkillSystem.ClearCombatEffect(this);
     }
 
     void Update()
@@ -107,6 +112,7 @@ public class SE_FlowSash : MonoBehaviour
     void ClearBonus()
     {
         if (_owner && _stacks > 0) _owner.Stats.SkillRate.RemoveModifier(_bonus);
+        if (_owner && _owner.SkillSystem) _owner.SkillSystem.ClearCombatEffect(this);
         _stacks = 0;
         _bonus.Value = 0f;
     }

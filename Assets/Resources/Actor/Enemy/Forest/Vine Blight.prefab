@@ -90,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: InnateSkillList.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Stats.PyroResist.BaseValue
@@ -107,7 +107,7 @@ PrefabInstance:
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: 'InnateSkillList.Array.data[1]'
       value: 
-      objectReference: {fileID: 8706378113905969453, guid: 2bc3f4f1f3cc6ce42877ae6358ee5b5e, type: 3}
+      objectReference: {fileID: 1159842556308663515, guid: a2ac3bf91d9a44c9895a51cb27b52848, type: 3}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: 'InnateSkillList.Array.data[2]'
       value: 

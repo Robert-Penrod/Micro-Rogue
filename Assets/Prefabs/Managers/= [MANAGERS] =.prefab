@@ -546,6 +546,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _questCompleteAudio: {fileID: 0}
+  _questCompleteFlourish: {fileID: 114001, guid: a9ea9be21a5c4555b1636f9f4b304aaf, type: 3}
   _enemyList:
   - {fileID: 2565334383941841310, guid: 3e2c65e05c48bee47902e9298360e7dd, type: 3}
   - {fileID: 5635966099129030817, guid: 85e8c10b674fa1540833cf333e85d24d, type: 3}

@@ -7,6 +7,11 @@ public class MapButton : MonoBehaviour
     [Header("Data")]
     public DungeonManager.BiomeEnum Biome;
     public int Tier;
+    [TextArea(2, 5)] public string Description;
+
+    public Sprite Icon => _mapIcon.sprite;
+    public Color IconColor => _mapIcon.color;
+    public Color BackgroundColor => _mapBg.color;
 
     [Header("Reference")]
     [SerializeField] GameObject _lockGFX;

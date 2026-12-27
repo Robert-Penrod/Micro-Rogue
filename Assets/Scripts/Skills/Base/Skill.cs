@@ -104,6 +104,9 @@ public class Skill : MonoBehaviour
     public float AttackChase = 1f;
     [BoxGroup("AI")]
     public float PassiveDistMult = 1f;
+    [BoxGroup("AI"), Range(0f, 1f)]
+    [Tooltip("Adds to the fraction of preferred distance range where the NPC holds position. A total of 1 covers the full range.")]
+    public float StillFactor = 0f;
     [BoxGroup("AI")]
     public bool BlockCooldownDurringLifetime = false;
     [BoxGroup("AI")]
@@ -182,7 +185,7 @@ public class Skill : MonoBehaviour
 
         // References
         Actor = GetComponentInParent<Actor>();
-        _npcBrain = GetComponentInParent<SimpleNPCBrain>();
+        _npcBrain = Actor && Actor.IsPlayer() ? null : GetComponentInParent<SimpleNPCBrain>();
 
         // Events
         OnHit = null;

@@ -6,6 +6,60 @@ public class ActorSkillSystem : MonoBehaviour
 {
     [SerializeField] Transform _skillHolder;
 
+    public enum CombatStatus { Pyro, Frost, Static, Webbed, Skill }
+
+    public readonly struct CombatEffect
+    {
+        public readonly CombatStatus Status;
+        public readonly float Intensity;
+        public readonly Skill Source;
+
+        public CombatEffect(CombatStatus status, float intensity, Skill source = null)
+        {
+            Status = status;
+            Intensity = Mathf.Clamp01(intensity);
+            Source = source;
+        }
+    }
+
+    // Each temporary source owns its entry, including overlapping casts.
+    readonly Dictionary<Component, CombatEffect> _combatEffects = new();
+
+    public void SetCombatEffect(Component owner, Skill skill, float intensity)
+    {
+        _combatEffects[owner] = new CombatEffect(CombatStatus.Skill, intensity, skill);
+    }
+
+    public void ClearCombatEffect(Component owner) => _combatEffects.Remove(owner);
+
+    public void GetCombatEffects(List<CombatEffect> results)
+    {
+        results.Clear();
+        if (!_actor || !_actor.isActiveAndEnabled || !_actor.IsAlive) return;
+
+        // Ignore the long decay tail below the gameplay clearing threshold.
+        AddBuildup(results, CombatStatus.Pyro, _actor.Pyro, 2f);
+        AddBuildup(results, CombatStatus.Frost, _actor.Frost, 2f);
+        AddBuildup(results, CombatStatus.Static, _actor.Static, 1.5f);
+        AddBuildup(results, CombatStatus.Webbed, _actor.Webbed, 1f);
+
+        foreach (var entry in _combatEffects)
+        {
+            var effect = entry.Value;
+            if (!entry.Key || !effect.Source) continue;
+            int i = 0;
+            while (i < results.Count && results[i].Source != effect.Source) i++;
+            if (i == results.Count) results.Add(effect);
+            else if (results[i].Intensity < effect.Intensity) results[i] = effect;
+        }
+    }
+
+    static void AddBuildup(List<CombatEffect> results, CombatStatus status, float value, float cap)
+    {
+        const float cutoff = 0.1f;
+        if (value > cutoff) results.Add(new(status, Mathf.InverseLerp(cutoff, cap, value)));
+    }
+
     Actor _actor;
     public List<Skill> SkillList { get; private set; }
 
@@ -250,6 +304,17 @@ public class ActorSkillSystem : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public float GetAI_StillFactor()
+    {
+        float factor = 0f;
+        foreach (Skill skill in SkillList)
+        {
+            if (skill && skill.isActiveAndEnabled)
+                factor += skill.StillFactor;
+        }
+        return factor;
     }
 
     public float GetAI_PassiveDistMult()

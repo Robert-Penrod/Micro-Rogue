@@ -20,8 +20,15 @@ public class ShopMenu : MonoBehaviour
 
     List<SimpleButton_OldUI> _buttonList = new();
 
+    [SerializeField] RectTransform _infoPanelTemplate;
+    MenuInfoBox _infoBox;
+
     private void Start()
     {
+        _infoBox = new MenuInfoBox(_infoPanelTemplate, _descriptionText.rectTransform);
+        // Reserve the right side of the legacy panel for the purchase button.
+        _infoBox.Root.anchoredPosition = new Vector2(-25f, 0f);
+        _descriptionText.enabled = false;
         _upgradeManager = UpgradeManager.I;
         _buttonList.AddRange(_shopButtonHolder.GetComponentsInChildren<SimpleButton_OldUI>());
         _buttonList.ForEach(button =>
@@ -122,15 +129,14 @@ public class ShopMenu : MonoBehaviour
 
         if (button == null || item == null)
         {
-            if(_descriptionText != null) _descriptionText.text = string.Empty;
+            _infoBox.Root.gameObject.SetActive(false);
             if(_costText != null) _costText.transform.parent.gameObject.SetActive(false);
             return;
         }
         _costText.transform.parent.gameObject.SetActive(true);
 
         var newSkillUpgrade = new NewSkillUpgrade(item, null);
-        _descriptionText.text = item.Name;
-        _descriptionText.text += "\n" + newSkillUpgrade.GetDescription();
+        _infoBox.Show(item.Name, newSkillUpgrade.GetDescription(), "Item", item.Icon, item.GetColor().SetValue(1f));
 
         _costText.text = "-" + item.GemCost.ToString();
     }

@@ -45,11 +45,11 @@ public class CombatEncounterObject : MonoBehaviour
 
 
         int loopRoomLength = DungeonManager.I.GetLoopRoomCount();
-        budget *= DungeonManager.I.MainDungeonData.EliteTier > 0 ? 1.1f : 1f;
-        budget *= _isBoss ? 1.2f : 1f;
-        budget *= _isFinalBoss ? 1.3f : 1f;
-        budget *= DungeonManager.I.MainDungeonData.RunLoop.Remap(0f, 1f, 1f, 1.2f, false).ClampMin(1f);
-        budget *= ((DungeonManager.I.MainDungeonData.Coordinate.y - 1) % loopRoomLength).Remap(0f, loopRoomLength-1f, 1f, 1.1f);
+        budget *= DungeonManager.I.MainDungeonData.EliteTier > 0 ? 1.1f : 1f; // Elite
+        budget *= _isBoss ? 1.2f : 1f; // Boss
+        budget *= _isFinalBoss ? 1.3f : 1f; // Final Boss
+        budget *= DungeonManager.I.MainDungeonData.RunLoop.Remap(0f, 1f, 1f, 1.2f, false).ClampMin(1f); // Loop Increase
+        budget *= ((DungeonManager.I.MainDungeonData.Coordinate.y - 1) % loopRoomLength).Remap(0f, loopRoomLength-1f, 1f, 1.1f); // Ramp up over loop
 
         budget *= DungeonManager.I.GetLootMult();
 

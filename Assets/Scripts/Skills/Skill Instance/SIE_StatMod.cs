@@ -7,6 +7,19 @@ public class SIE_StatMod : SIE, IPoolable
     [SerializeField] SpriteRenderer _icon;
     public List<UpgradeMod> EffectMods;
 
+    ActorSkillSystem _effectOwner;
+
+    void OnDisable()
+    {
+        ClearIndicator();
+    }
+
+    void ClearIndicator()
+    {
+        if (_effectOwner) _effectOwner.ClearCombatEffect(this);
+        _effectOwner = null;
+    }
+
     private void OnDestroy()
     {
         UpgradeMod.RemoveModList(EffectMods, _skillInstance);
@@ -14,6 +27,7 @@ public class SIE_StatMod : SIE, IPoolable
 
     public void Initialize()
     {
+        ClearIndicator();
         transform.SetParent(_skillInstance.Skill.Actor.transform);
         transform.localPosition = Vector3.zero;
         _icon.transform.localPosition = Vector3.zero + Vector3.forward * _icon.transform.localPosition.z;
@@ -38,13 +52,18 @@ public class SIE_StatMod : SIE, IPoolable
             {
                 UpgradeMod.ApplyModList(EffectMods, _skillInstance);
                 _skillInstance.State = SkillInstance.SkillInstanceState.Activated;
-            }            
+            }
+            if (isActiveAndEnabled && _skillInstance.State == SkillInstance.SkillInstanceState.Activated)
+            {
+                _effectOwner = _skillInstance.Skill.Actor.SkillSystem;
+                _effectOwner.SetCombatEffect(this, _skillInstance.Skill, 1f - _skillInstance.ActivePercent);
+            }
         }
         else if (_skillInstance.EndPercent < 1f)
         {
             if (_skillInstance.State != SkillInstance.SkillInstanceState.End)
             {
-                Debug.Log("SIE_StatMod END");
+                ClearIndicator();
                 UpgradeMod.RemoveModList(EffectMods, _skillInstance);
                 _skillInstance.State = SkillInstance.SkillInstanceState.End;
             }

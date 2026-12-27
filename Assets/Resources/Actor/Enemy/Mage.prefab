@@ -78,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: InnateSkillList.Array.size
-      value: 10
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: 'BlacklistedTags.Array.data[0]'
@@ -127,7 +127,11 @@ PrefabInstance:
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: 'InnateSkillList.Array.data[10]'
       value: 
-      objectReference: {fileID: 4715467488014552040, guid: b2731b983de84bb498292bfd84625fe8, type: 3}
+      objectReference: {fileID: 1159842556308663515, guid: a2ac3bf91d9a44c9895a51cb27b52848, type: 3}
+    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+      propertyPath: 'InnateSkillList.Array.data[11]'
+      value: 
+      objectReference: {fileID: 8215274306946818650, guid: 55459e4ecd314ecaae68b0da1f62d407, type: 3}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Tags._entries.Array.data[1].tag
       value: 1

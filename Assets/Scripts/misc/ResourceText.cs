@@ -6,6 +6,7 @@ public class ResourceText : TMProSetter
 {
     [SerializeField] float _fadeTime = -1f;
     [SerializeField] SimpleMenu _upgradeMenu;
+    [SerializeField] SimpleMenu _characterSelectMenu;
     List<Image> _imageList = new();
     public enum ResourceType { Gem, Relic}
     public ResourceType Type;
@@ -43,7 +44,8 @@ public class ResourceText : TMProSetter
         float timeSinceChange = Time.time - _lastStringChangeTime;
 
         // Fade
-        float targetAlpha = (_upgradeMenu?.IsOpen ?? false)? 1f : 0f;
+        bool showResources = (_upgradeMenu && _upgradeMenu.IsOpen) || (_characterSelectMenu && _characterSelectMenu.IsOpen);
+        float targetAlpha = showResources ? 1f : 0f;
         if (DungeonManager.I.IsRunStarted) targetAlpha = 1f;
         if (_fadeTime > 0 && DungeonManager.I.IsRunStarted) targetAlpha = timeSinceChange.Remap(0.5f * _fadeTime, _fadeTime, 1f, 0f);
         float lerpAlpha = TextMesh.color.a.Lerp(targetAlpha, _lerpSpeed * Time.deltaTime);

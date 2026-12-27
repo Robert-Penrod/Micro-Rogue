@@ -6,6 +6,7 @@ public class SkillPassiveFX : MonoBehaviour
 {
     [SerializeField] Transform _mainTransform;
     Skill _skill;
+    SE_Lotus _lotus;
     SpriteRenderer _actorSpriteRend;
     ColorController _colorController;
     Actor _parentActor;
@@ -19,6 +20,7 @@ public class SkillPassiveFX : MonoBehaviour
     private void Start()
     {
         _skill = GetComponentInParent<Skill>();
+        _lotus = _skill.GetComponent<SE_Lotus>();
         _parentActor = GetComponentInParent<Actor>();
         if(_parentActor != null) { _actorSpriteRend = _parentActor._spriteRend; }
         _colorController = gameObject.GetOrAddComponent<ColorController>();
@@ -70,6 +72,9 @@ public class SkillPassiveFX : MonoBehaviour
             targetAlpha = 0.5f;
             targetScale = 0.75f;
         }
+
+        if (_lotus && !_parentActor.IsInUI)
+            targetAlpha = _lotus.IsApplied ? 1f : 0f;
 
         _lerpAlpha = _lerpAlpha.Lerp(targetAlpha, 3f * Time.deltaTime);
         _lerpScale = _lerpScale.Lerp(targetScale, 3f * Time.deltaTime);

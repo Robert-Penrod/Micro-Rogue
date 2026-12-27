@@ -5,7 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class ActorStats
 {
-    public enum ActorStatTypes { None = 0, MaxHealth = 10, Damage = 15, SkillRate = 17, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
+    public enum ActorStatTypes { None = 0, MaxHealth = 10, Shield = 11, Damage = 15, SkillRate = 17, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
 
     [SerializeField] int _health;
     public int Health
@@ -33,6 +33,27 @@ public class ActorStats
     public int Int;
 
     public Stat HealthMax = new Stat("Max Health", 0, true, unit: "hp");
+    public Stat ShieldMax = new Stat("Shield", 0, true);
+    public double Shield { get; private set; }
+
+    public int ShieldCapacity => Math.Max(0, (int)ShieldMax.Value);
+
+    public void FillShield() => Shield = ShieldCapacity;
+
+    public void RechargeShield(float deltaTime)
+    {
+        Shield = Math.Min(ShieldCapacity, Shield + deltaTime);
+    }
+
+    public int AbsorbDamage(int damage)
+    {
+        Shield = Math.Min(Shield, ShieldCapacity);
+        // Keep partial recharge until it can absorb a whole hit point.
+        int absorbed = Math.Min((int)Shield, Math.Max(0, damage));
+        Shield -= absorbed;
+        return absorbed;
+    }
+
     public Stat MoveSpeed = new Stat("Move Speed", 0, unit: "m/s");
     public Stat DodgeRate = new Stat("Dodge Rate", 0, positiveDir: -1, unit: "s");
     public Stat Defense = new Stat("Defense", 0);
@@ -81,6 +102,8 @@ public class ActorStats
         {
             case ActorStatTypes.MaxHealth:
                 return HealthMax;
+            case ActorStatTypes.Shield:
+                return ShieldMax;
             case ActorStatTypes.Damage:
                 return Damage;
             case ActorStatTypes.MoveSpeed:

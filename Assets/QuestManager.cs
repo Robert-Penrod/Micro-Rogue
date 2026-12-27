@@ -6,9 +6,12 @@ public class QuestManager : Singleton<QuestManager>
 {
     [Header("References")]
     [SerializeField] AudioClip _questCompleteAudio;
+    [SerializeField] QuestCompleteFlourish _questCompleteFlourish;
     [SerializeField] List<Actor> _enemyList;
     [SerializeField] List<Skill> _skillList;
     float _targetValue = 10f; // 10
+    const int GemsPerQuest = 10;
+    readonly Dictionary<Actor, int> _completedThisFrame = new();
 
     public class QuestData
     {
@@ -29,20 +32,43 @@ public class QuestManager : Singleton<QuestManager>
 
     private void Start()
     {
-        PlayerManager.I.OnPlayerJoin += (Player joiningPlayer) =>
+        PlayerManager.I.OnPlayerJoin += TrackPlayer;
+        PlayerManager.I.OnPlayerLeave += UntrackPlayer;
+        foreach (var player in PlayerManager.I.PlayerList) TrackPlayer(player);
+    }
+
+    void TrackPlayer(Player player)
+    {
+        player.OnActorChanged += TrackActor;
+        // PlayerInput can report a join before Player.Awake has assigned the Actor.
+        this.DelayedInvoke(-1, () =>
         {
-            this.DelayedInvoke(-1, () =>
-            {
-                if(joiningPlayer != null)
-                {
-                    joiningPlayer.Actor.OnKill += HandlePlayerKill;
-                }
-            });
-        };
-        PlayerManager.I.OnPlayerLeave += (Player leavingPlayer) =>
-        {
-            leavingPlayer.Actor.OnKill -= HandlePlayerKill;
-        };
+            if (player && PlayerManager.I.PlayerList.Contains(player))
+                TrackActor(null, player.Actor);
+        });
+    }
+
+    void UntrackPlayer(Player player)
+    {
+        if (!player) return;
+        player.OnActorChanged -= TrackActor;
+        TrackActor(player.Actor, null);
+    }
+
+    void TrackActor(Actor previous, Actor current)
+    {
+        if (previous) previous.OnKill -= HandlePlayerKill;
+        if (!current) return;
+        current.OnKill -= HandlePlayerKill;
+        current.OnKill += HandlePlayerKill;
+    }
+
+    void OnDestroy()
+    {
+        if (!PlayerManager.I) return;
+        PlayerManager.I.OnPlayerJoin -= TrackPlayer;
+        PlayerManager.I.OnPlayerLeave -= UntrackPlayer;
+        foreach (var player in PlayerManager.I.PlayerList) UntrackPlayer(player);
     }
 
     void HandlePlayerKill(Actor killedActor, Skill killingSkill)
@@ -53,7 +79,7 @@ public class QuestManager : Singleton<QuestManager>
         PlayerPrefs.SetFloat(actorKillQuestKey, actorKillQuestValue + 1);
         if(actorKillQuestValue < _targetValue && (actorKillQuestValue + 1) >= _targetValue)
         {
-            HandleQuestComplete();
+            HandleQuestComplete(killingSkill.Actor);
         }
 
         // Skill kill quest
@@ -62,17 +88,31 @@ public class QuestManager : Singleton<QuestManager>
         PlayerPrefs.SetFloat(skillKillQuestKey, skillKillQuestValue + 1);
         if(skillKillQuestValue < _targetValue && (skillKillQuestValue + 1) >= _targetValue)
         {
-            HandleQuestComplete();
+            HandleQuestComplete(killingSkill.Actor);
         }
 
         OnQuestUpdate?.Invoke();
     }
 
-    void HandleQuestComplete()
+    void HandleQuestComplete(Actor actor)
     {
-        Player.PlayerData.Gems += 5;
-        AudioSpawner.PlayAudio(_questCompleteAudio);
-        SymbolPopup2DManager.I.NotificationPopup(PlayerManager.I.PlayerList[0].Actor.transform.position, "Quest Complete!");
+        Player.PlayerData.Gems += GemsPerQuest;
+        if (actor == null) return;
+        _completedThisFrame.TryGetValue(actor, out int count);
+        _completedThisFrame[actor] = count + 1;
+    }
+
+    void LateUpdate()
+    {
+        if (_completedThisFrame.Count == 0) return;
+        if (_questCompleteAudio != null) AudioSpawner.PlayAudio(_questCompleteAudio);
+        foreach (var (actor, count) in _completedThisFrame)
+        {
+            if (actor == null || _questCompleteFlourish == null) continue;
+            var effect = Instantiate(_questCompleteFlourish, actor.transform.position, Quaternion.identity, actor.transform);
+            effect.Play(count, count * GemsPerQuest);
+        }
+        _completedThisFrame.Clear();
     }
 
     public List<QuestData> GetKillQuests()

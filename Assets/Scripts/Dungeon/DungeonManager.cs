@@ -103,7 +103,7 @@ public class DungeonManager : Singleton<DungeonManager>
         int biomeIndex = (int)MainDungeonData.Biome;
         int tier = MainDungeonData.RunTier;
         float lootMult = 1f;
-        lootMult *= biomeIndex.Remap(1f, 2f, 1f, 1.15f, false);
+        lootMult *= biomeIndex.Remap(1f, 2f, 1f, 1.1f, false);
         lootMult *= tier.Remap(1f, 2f, 1f, 1.1f, false);
         return lootMult;
     }

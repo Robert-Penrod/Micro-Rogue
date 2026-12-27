@@ -13,11 +13,16 @@ using Random = UnityEngine.Random;
 public class PlayerManager : PersistantSingleton<PlayerManager>
 {
     [SerializeField] AudioClip _levelUpSound;
-    public void HandleLevelUp()
+    public void HandleLevelUp(Actor actor)
     {
         Player.PlayerData.Gems += 5 * (Player.PlayerData.Level - 1);
         AudioSpawner.PlayAudio(_levelUpSound);
-        SymbolPopup2DManager.I.NotificationPopup(PlayerList[0].Actor.transform.position, "Level Up!", c: Color.green.SetSaturation(0.7f));
+        if (actor == null) return;
+        var position = actor.transform.position;
+        SymbolPopup2DManager.I.NotificationPopup(position, "Level Up!", c: Color.green.SetSaturation(0.7f));
+        var flourish = Resources.Load<GameObject>("Level Up Flourish");
+        if (flourish)
+            Instantiate(flourish, position, Quaternion.identity, actor.transform);
     }
 
     [SerializeField] List<string> _joinSceneNames = new();

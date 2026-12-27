@@ -141,7 +141,13 @@ public class Actor : MonoBehaviour
         // Init
         IsAlive = true;
         Stats.HealthMax.BaseValue = Stats.Health;
+        if (IsPlayer())
+        {
+            Stats.MoveSpeed.BaseValue = Mathf.Max(0f, Stats.MoveSpeed.BaseValue - 0.2f);
+            Stats.HealthMax.BaseValue += 6f;
+        }
         Stats.SetHealthPercent(1f);
+        Stats.FillShield();
 
         // Sprite Rend
         _initColor = _spriteRend.color;
@@ -308,6 +314,7 @@ public class Actor : MonoBehaviour
     private void Update()
     {
         ScaleUpdate();
+        if (IsAlive) Stats.RechargeShield(Time.deltaTime);
     }
 
     public void SetInUI(bool isInUI)
@@ -549,9 +556,13 @@ public class Actor : MonoBehaviour
             }
         }
 
-        // Fractional damage
-        float fractionalDamage = damage - (int)damage;
-        damage += (Random.value < fractionalDamage ? 1 : 0);
+        // Resolve fractional damage once so shield and health use the same hit value.
+        int incomingDamage = (int)damage;
+        if (Random.value < damage - incomingDamage) incomingDamage++;
+
+        if (incomingDamage > 0)
+            incomingDamage -= Stats.AbsorbDamage(incomingDamage);
+        damage = incomingDamage;
 
         // Last Chance (Players: If killing hit would do more than x% health -> leave player at 1hp instead)
         if (IsPlayer())
@@ -575,7 +586,6 @@ public class Actor : MonoBehaviour
         OnWasHit?.Invoke(sourceSkillInstance);
 
         // Do damage
-        damage = (int)damage;
         Stats.Health -= (int)damage;
         OnTakeDamage?.Invoke((int)damage);
 

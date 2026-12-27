@@ -18,7 +18,7 @@ public class ActorLootDropper : MonoBehaviour
     private void Awake()
     {
         _actor = GetComponent<Actor>();
-        _actor.OnDeath += DropLoot;
+        if (!_actor.IsPlayer()) _actor.OnDeath += DropLoot;
     }
 
     void DropLoot()

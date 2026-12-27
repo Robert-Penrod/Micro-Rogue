@@ -137,6 +137,7 @@ public class SimpleNPCBrain : ActorBrain
         var senses = _actor.Senses;
         Vector2 moveDir = Vector2.zero;
         float sprintMult = 1f;
+        bool holdPosition = false;
 
         // UPDATES
         //
@@ -178,14 +179,19 @@ public class SimpleNPCBrain : ActorBrain
 
                 Vector2 desireVector = Vector2.zero;
                 float averageDistance = 0f;
+                float nearestDistance = float.PositiveInfinity;
+                float minDist = _minDistPref;
+                float maxDist = _maxDistPref;
 
                 foreach (Actor enemy in senses.EnemyActors)
                 {
                     Vector2 towardsEnemy = enemy.transform.position - transform.position;
-                    float desire = towardsEnemy.magnitude.Remap(_minDistPref, _maxDistPref, -1f, 1f);
+                    float distance = towardsEnemy.magnitude;
+                    nearestDistance = Mathf.Min(nearestDistance, distance);
+                    float desire = distance.Remap(minDist, maxDist, -1f, 1f);
                     //desire = desire.Sign() * desire.Pow(8f).Abs();
                     desireVector += desire * towardsEnemy.normalized;
-                    averageDistance += towardsEnemy.magnitude;
+                    averageDistance += distance;
                 }
                 desireVector /= senses.EnemyActors.Count;
 
@@ -197,10 +203,16 @@ public class SimpleNPCBrain : ActorBrain
                 desireVector = mag * desireVector.Lerp(_noiseVector, _noiseMag * (_isAttacking ? 0.5f : 1f)).normalized;
 
 
-                moveDir += desireVector;
-
-                // enemy sprint
-                sprintMult += averageDistance.Remap(_maxDistPref, _maxDistPref * 2f, 0f, 0.05f);
+                // Hold near the preferred distance, leaving evasion free to override.
+                float stillFactor = Mathf.Clamp01(_skillSystem?.GetAI_StillFactor() ?? 0f);
+                float margin = (maxDist - minDist) * (1f - stillFactor) * 0.5f;
+                holdPosition = stillFactor > 0f && nearestDistance >= minDist + margin
+                    && nearestDistance <= maxDist - margin;
+                if (!holdPosition)
+                {
+                    moveDir += desireVector;
+                    sprintMult += averageDistance.Remap(maxDist, maxDist * 2f, 0f, 0.05f);
+                }
             }
             //
             // Scent
@@ -274,7 +286,7 @@ public class SimpleNPCBrain : ActorBrain
         // SPATIAL
         //
         // Open Space
-        if (senses.EnemyActors.Count > 0)
+        if (!holdPosition && senses.EnemyActors.Count > 0)
         {
             Vector2 openSpaceVector = _actor.Senses.WallVMap.ToVector() / 5f;
             if (openSpaceVector.magnitude > 1f) openSpaceVector.Normalize();

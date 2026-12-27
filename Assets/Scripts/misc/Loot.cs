@@ -147,7 +147,7 @@ public class Loot : Pickup, IPoolable
                 }
                 break;
             case LootType.XP:
-                Player.PlayerData.XP += Value;
+                Player.PlayerData.AddXP(Value, actor);
                 break;
             case LootType.Health:
                 player.Actor.Heal(5 * Value, null, null);

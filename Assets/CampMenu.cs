@@ -29,8 +29,15 @@ public class CampMenu : MonoBehaviour
         });
     }
 
+    [SerializeField] RectTransform _infoPanelTemplate;
+    MenuInfoBox _infoBox;
+
     private void Start()
     {
+        _infoBox = new MenuInfoBox(_infoPanelTemplate, _description.rectTransform);
+        // Reserve the right side of the legacy panel for the purchase button.
+        _infoBox.Root.anchoredPosition = new Vector2(-25f, 0f);
+        _description.enabled = false;
         _buttonList.ForEach(button =>
         {
             button.OnDownEvent.AddListener(() =>
@@ -144,7 +151,7 @@ public class CampMenu : MonoBehaviour
         {
             return (int)Mathf.Pow(2, 4 + Player.CampUpgradeData.LootLevel);
         }
-        else if(button == _hordeBtn)
+        else if (button && button == _hordeBtn)
         {
             return (int)Mathf.Pow(2, 4 + Player.CampUpgradeData.HordeLevel);
         }
@@ -156,35 +163,36 @@ public class CampMenu : MonoBehaviour
     {
         int buttonLevel = GetLevelOfButton(button);
 
-        if(button == null)
+        string title = string.Empty;
+        string details = string.Empty;
+        if (button && button == _skillSlotBtn)
         {
-            _description.text = string.Empty;
+            title = "SKILL SLOT";
+            if(buttonLevel < 3) details = "+1 main/offhand slot.";
         }
-        else if(button == _skillSlotBtn)
+        else if (button && button == _passiveSlotBtn)
         {
-            _description.text = "SKILL SLOT";
-            if(buttonLevel < 3) _description.text += "\n+1 main/offhand slot.";
+            title = "PASSIVE SLOT";
+            if (buttonLevel < 3) details = "+1 passive slot.";
         }
-        else if(button == _passiveSlotBtn)
+        else if (button && button == _itemSlotBtn)
         {
-            _description.text = "PASSIVE SLOT";
-            if (buttonLevel < 3) _description.text += "\n+1 passive slot.";
+            title = "ITEM SLOT";
+            if (buttonLevel < 3) details = "+1 item slot.";
         }
-        else if(button == _itemSlotBtn)
+        else if (button && button == _lootBtn)
         {
-            _description.text = "ITEM SLOT";
-            if (buttonLevel < 3) _description.text += "\n+1 item slot.";
+            title = "LOOTING";
+            if (buttonLevel < 3) details = "Loot Multiplier:".Color(Constants.Colors.LabelColorHex) + $"\n+{12 * (Player.CampUpgradeData.LootLevel)}%" + (Player.CampUpgradeData.LootLevel >= 3? string.Empty : (" -> " + $"+{ 12 * (Player.CampUpgradeData.LootLevel + 1)}%".Color(Constants.Colors.PositiveStatColor)));
         }
-        else if(button == _lootBtn)
+        else if (button && button == _hordeBtn)
         {
-            _description.text = "LOOTING";
-            if (buttonLevel < 3) _description.text += "\nLoot Multiplier:".Color(Constants.Colors.LabelColorHex) + $"\n+{12 * (Player.CampUpgradeData.LootLevel)}%" + (Player.CampUpgradeData.LootLevel >= 3? string.Empty : (" -> " + $"+{ 12 * (Player.CampUpgradeData.LootLevel + 1)}%".Color(Constants.Colors.PositiveStatColor)));
+            title = "HORDE";
+            if (buttonLevel < 3) details = $"Starting Gold:\n".Color(Constants.Colors.LabelColorHex) + $"{20 * (Player.CampUpgradeData.HordeLevel)}" + (Player.CampUpgradeData.HordeLevel >= 3? string.Empty : (" -> " + $"{20 * (1 + Player.CampUpgradeData.HordeLevel)}".Color(Constants.Colors.PositiveStatColor)));
         }
-        else if(button == _hordeBtn)
-        {
-            _description.text = "HORDE";
-            if (buttonLevel < 3) _description.text += $"\nStarting Gold:\n".Color(Constants.Colors.LabelColorHex) + $"{20 * (Player.CampUpgradeData.HordeLevel)}" + (Player.CampUpgradeData.HordeLevel >= 3? string.Empty : (" -> " + $"{20 * (1 + Player.CampUpgradeData.HordeLevel)}".Color(Constants.Colors.PositiveStatColor)));
-        }
+
+        if (button) _infoBox.Show(title, details, $"Lvl {buttonLevel}", button.Sprite, Color.white);
+        else _infoBox.Root.gameObject.SetActive(false);
 
         int cost = GetCostForButtonUpgrade(button);
         _cost.text = "-" + cost.ToString();

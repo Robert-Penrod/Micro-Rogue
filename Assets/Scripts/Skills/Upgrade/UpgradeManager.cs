@@ -82,6 +82,22 @@ public class UpgradeManager : Singleton<UpgradeManager>
 
         // INIT
         WeightedList<Upgrade> weightedUpgradeList = new();
+        var newSkills = new Dictionary<string, WeightedList<Upgrade>.WeightedEntry>();
+
+        // Match ActorSkillSystem.HasSkill so each skill can only be drawn once.
+        void AddNewSkill(Skill skill, float weight)
+        {
+            string name = skill.Name;
+            if (newSkills.TryGetValue(name, out var entry))
+            {
+                entry.Weight += weight;
+                return;
+            }
+
+            entry = new WeightedList<Upgrade>.WeightedEntry(new NewSkillUpgrade(skill, actorToUpgrade), weight);
+            newSkills.Add(name, entry);
+            weightedUpgradeList.Entries.Add(entry);
+        }
 
         var skillSystem = actorToUpgrade.SkillSystem;
         var actorSkillList = skillSystem.SkillList;
@@ -132,7 +148,7 @@ public class UpgradeManager : Singleton<UpgradeManager>
             //if (actorToUpgrade.IsPlayer() && newSkill.Slot == Skill.SlotEnum.Item) return;
             if (newSkill.Slot == Skill.SlotEnum.Item) return;
 
-            weightedUpgradeList.Add(new NewSkillUpgrade(newSkill, actorToUpgrade), newSkillMult);
+            AddNewSkill(newSkill, newSkillMult);
         });
 
         // NEW SKILL UPGRADES
@@ -203,7 +219,7 @@ public class UpgradeManager : Singleton<UpgradeManager>
             //Debug.Log(newSkill.Name + " : " + weight);
 
             // Add
-            weightedUpgradeList.Add(new NewSkillUpgrade(newSkill, actorToUpgrade), weight);
+            AddNewSkill(newSkill, weight);
             });
         }
 

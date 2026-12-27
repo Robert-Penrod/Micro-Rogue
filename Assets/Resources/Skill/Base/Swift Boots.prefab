@@ -101,6 +101,10 @@ PrefabInstance:
       value: -0.45
       objectReference: {fileID: 0}
     - target: {fileID: 7752954571549693984, guid: 3fcc7629044aea84abd4c1cb355c741a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.125
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752954571549693984, guid: 3fcc7629044aea84abd4c1cb355c741a, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
@@ -314,7 +318,7 @@ MonoBehaviour:
   SkillUpgrade:
   - _name: 
     Rarity: 0
-    SourceSkill: {fileID: 0}
+    SourceSkill: {fileID: 1159842556308663515}
     ModList:
     - TargetType: 20
       ActorStatName: 20

@@ -87,30 +87,26 @@ public class Player : MonoBehaviour
         static int _relic;
         public static Action<int> OnRelicChange;
 
-        public static int XP
+        public static int XP => PlayerPrefs.GetInt("XP", 0);
+
+        public static void AddXP(int amount, Actor actor)
         {
-            get
+            var newValue = XP + amount;
+            if(newValue >= XpPerLevel)
             {
-                return PlayerPrefs.GetInt("XP", 0);
-            }
-            set
-            {
-                var newValue = value;
-                if(newValue >= XpPerLevel)
-                {
-                    // Level Up
-                    newValue -= XpPerLevel;
-                    Level++;
-                    LevelShard++;
+                // Level Up
+                newValue -= XpPerLevel;
+                Level++;
+                LevelShard++;
 
-                    PlayerManager.I.HandleLevelUp();
-                }
-
-                var oldValue = XP;
-                PlayerPrefs.SetInt("XP", newValue);
-                OnXpChange?.Invoke(newValue - oldValue);
+                PlayerManager.I.HandleLevelUp(actor);
             }
+
+            var oldValue = XP;
+            PlayerPrefs.SetInt("XP", newValue);
+            OnXpChange?.Invoke(newValue - oldValue);
         }
+
         public static Action<int> OnXpChange;
         public static float XpPercent => (float)XP / XpPerLevel;
 
@@ -146,6 +142,43 @@ public class Player : MonoBehaviour
         }
         public static int _levelShard;
         public static Action<int> OnLevelShardChange;
+
+        const string RevealedCharacters = "RevealedCharacters";
+        const string UnlockedCharacters = "UnlockedCharacters";
+
+        static List<string> CharacterNames(string key)
+        {
+            string defaults = key == RevealedCharacters ? "Hero, Knight, Mage, Rogue" : "Hero";
+            var names = new List<string>();
+            foreach (string entry in PlayerPrefs.GetString(key, defaults).Split(','))
+            {
+                string name = entry.Trim();
+                if (name.Length > 0) names.Add(name);
+            }
+            return names;
+        }
+
+        public static List<string> GetRevealedCharacterList() => CharacterNames(RevealedCharacters);
+        public static List<string> GetUnlockedCharacterList() => CharacterNames(UnlockedCharacters);
+
+        static void AddCharacter(string key, string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return;
+            name = name.Trim();
+            var names = CharacterNames(key);
+            if (names.Exists(item => string.Equals(item, name, StringComparison.OrdinalIgnoreCase))) return;
+            names.Add(name);
+            PlayerPrefs.SetString(key, string.Join(",", names));
+        }
+
+        // Pass Actor.GetName() so prefab variant suffixes never become part of the save.
+        public static void RevealCharacter(string name) => AddCharacter(RevealedCharacters, name);
+
+        public static void UnlockCharacter(string name)
+        {
+            RevealCharacter(name);
+            AddCharacter(UnlockedCharacters, name);
+        }
 
         public static List<string> GetUnlockedSkillList()
         {
@@ -229,6 +262,68 @@ public class Player : MonoBehaviour
     public Actor Actor { get; private set; }
 
     public Portal SelectedPortal;
+    public event Action<Actor, Actor> OnActorChanged;
+
+    // Replace the body while keeping this player's input, data and UI ownership.
+    public bool SwapActor(Actor actorPrefab)
+    {
+        if (!actorPrefab || !Actor || !actorPrefab.GetComponent<ActorMoveController>() ||
+            !actorPrefab.GetComponent<ActorSenses>() || !actorPrefab.GetComponentInChildren<ScentSystem>(true) ||
+            !actorPrefab.GetComponentInChildren<ActorSkillSystem>(true))
+        {
+            Debug.LogError("Actor swap requires a player body and a prefab with movement, senses, scent and skills.", this);
+            return false;
+        }
+
+        var previous = Actor;
+        if (previous == actorPrefab) return true;
+
+        // Instantiate under an inactive parent so Awake sees the player configuration.
+        var staging = new GameObject("Actor setup");
+        staging.SetActive(false);
+        var next = Instantiate(actorPrefab, staging.transform, false);
+        next.gameObject.SetActive(false);
+        next.gameObject.tag = "Player";
+        next.gameObject.layer = previous.gameObject.layer;
+        next.Faction = Actor.FactionType.Player;
+        next.IsBoss = false;
+        next.IsActive = true;
+        foreach (var brain in next.GetComponents<ActorBrain>()) brain.enabled = false;
+        if (next.TryGetComponent<ActorLootDropper>(out var loot)) loot.enabled = false;
+        foreach (var bubbles in next.GetComponentsInChildren<ActorThoughtBubbles>(true))
+            bubbles.gameObject.SetActive(false);
+
+        var movement = next.GetComponent<ActorMoveController>();
+        movement.enabled = true;
+        if (next.Stats.MoveSpeed.BaseValue <= 0f)
+        {
+            next.Stats.MoveSpeed.BaseValue = Constants.ActorStats.MoveSpeed.Default;
+            movement.MoveType = ActorMoveController.MoveTypeEnum.Walk;
+        }
+
+        if (!next.TryGetComponent<ActorPickupSystem>(out var pickup))
+        {
+            pickup = next.gameObject.AddComponent<ActorPickupSystem>();
+            if (previous.TryGetComponent<ActorPickupSystem>(out var original))
+            {
+                pickup.Range = original.Range;
+                pickup.PickupRange = original.PickupRange;
+                pickup.Force = original.Force;
+            }
+        }
+        pickup.enabled = true;
+        next.transform.SetParent(transform, false);
+        Destroy(staging);
+        next.transform.SetPositionAndRotation(previous.transform.position, previous.transform.rotation);
+        next.transform.SetSiblingIndex(previous.transform.GetSiblingIndex());
+
+        previous.gameObject.SetActive(false);
+        Actor = next;
+        next.gameObject.SetActive(true);
+        Destroy(previous.gameObject);
+        OnActorChanged?.Invoke(previous, next);
+        return true;
+    }
 
     private void Awake()
     {

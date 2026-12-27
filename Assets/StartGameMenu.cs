@@ -31,8 +31,13 @@ public class StartGameMenu : MonoBehaviour
 
     SimpleMenu _simpleMenu;
 
+    [SerializeField] RectTransform _infoPanelTemplate;
+    MenuInfoBox _infoBox;
+
     private void Start()
     {
+        _infoBox = new MenuInfoBox(_infoPanelTemplate, _infoText.rectTransform);
+        _infoText.enabled = false;
         _simpleMenu = GetComponent<SimpleMenu>();
         _simpleMenu.OnOpenChanged += (isOpen) =>
         {
@@ -142,7 +147,9 @@ public class StartGameMenu : MonoBehaviour
         DungeonManager.I.UpdateBiomeTextures();
 
         int lootBonus = (int)((DungeonManager.I.GetLootMult() - 1f) * 100f);
-        _infoText.text = lootBonus > 1? $"Loot: +{lootBonus}%" : string.Empty;
+        var biome = GetSelectedBiome();
+        _infoBox.Show(biome.BiomeType.ToString(), lootBonus > 1 ? $"Loot: +{lootBonus}%" : string.Empty,
+            $"Tier {SelectedTier}", biome.Icon, biome.Color);
 
         _checkImage.enabled = DungeonManager.I.GetHasCollectedRelic();
 

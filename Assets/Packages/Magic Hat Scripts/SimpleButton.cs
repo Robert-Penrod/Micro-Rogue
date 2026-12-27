@@ -40,6 +40,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     [Header("Reference")]
     public Button _button;
     float _selectionTime;
+    public bool KeepSiblingIndex { get; set; }
     public bool IsSubmitedOnPointerSelect = true;
     bool _wasSelectedThisFrame => _selectionTime == Time.unscaledTime;
     public Image BG;
@@ -53,6 +54,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
         if (_holdTime > 0 && _chargeSound)
         {
             _chargeSource = AudioSpawner.AddSfxSource(gameObject);
+            _chargeSource.playOnAwake = false;
             _chargeSource.clip = _chargeSound;
             _chargeSource.loop = true;
         }
@@ -119,7 +121,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
         IsSelected = true;
         PlayAudio(SelectSound, 0.75f);
         _selectionTime = Time.unscaledTime;
-        if (_holdTime <= 0) transform.SetAsLastSibling();
+        if (_holdTime <= 0 && !KeepSiblingIndex) transform.SetAsLastSibling();
     }
     public void OnDeselect(BaseEventData eventData)
     {

@@ -24,6 +24,7 @@ public static class BalancePoint
 
     // Actor
     public static float BP_Actor_MaxHealth = 5f;
+    public const float BP_Actor_Shield = 1.5f;
     public static float BP_Actor_Speed = 0.25f;
     public static float BP_Actor_Evasion = 1f;
     public static float BP_Actor_Defense = 1f;
@@ -40,6 +41,8 @@ public static class BalancePoint
                 value = BP_Actor_MaxHealth;
                 modType = StatModType.Flat;
                 break;
+            case ActorStats.ActorStatTypes.Shield:
+                return new StatModifier(bp * BP_Actor_Shield, StatModType.Flat);
             case ActorStats.ActorStatTypes.Evasion:
                 value = BP_Actor_Evasion;
                 modType = StatModType.Flat;
