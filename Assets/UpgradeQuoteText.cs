@@ -24,6 +24,8 @@ public class UpgradeQuoteText : TMProSetter
 
     public void RandomizeQuote()
     {
+        // A disabled quote panel may not have run Awake when the hub opens.
+        if (!isActiveAndEnabled || !TextMesh) return;
         var progress = UpgradeGridProgress.I;
         float hubCompletionPercentage = progress ? progress.GetPercentageUnlocked() : 0f;
         var eligible = Characters.Where(actor => actor != null && actor.RarityWeight > 0f &&
@@ -45,7 +47,7 @@ public class UpgradeQuoteText : TMProSetter
 
     static Character PickSpeaker(List<Character> eligible)
     {
-        if (eligible.Count == 0) return null;
+        if (eligible.Count == 0 || Random.Range(0, 2) == 0) return null;
 
         float roll = Random.value * eligible.Sum(actor => actor.RarityWeight);
         foreach (var actor in eligible)

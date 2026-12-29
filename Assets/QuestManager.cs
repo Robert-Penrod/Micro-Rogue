@@ -9,29 +9,103 @@ public class QuestManager : Singleton<QuestManager>
     [SerializeField] QuestCompleteFlourish _questCompleteFlourish;
     [SerializeField] List<Actor> _enemyList;
     [SerializeField] List<Skill> _skillList;
-    float _targetValue = 10f; // 10
+    const float KillTarget = 10f;
     const int GemsPerQuest = 10;
+    [SerializeField] int _killsToReveal = 5;
     readonly Dictionary<Actor, int> _completedThisFrame = new();
 
-    public class QuestData
-    {
-        public string Description;
-        public float value;
-        public float targetValue;
-        public float PercentComplete => (value / targetValue).Clamp01();
+    public enum QuestType { EnemyKill, SkillKill }
 
-        public QuestData(string description, float value, float targetValue)
+    public sealed class QuestData
+    {
+        public QuestType Type { get; }
+        public string Key { get; }
+        public string Description { get; }
+        public float value { get; private set; }
+        public float targetValue { get; }
+        public float PercentComplete => Mathf.Clamp01(value / targetValue);
+        public bool IsComplete => value >= targetValue;
+
+        public static string GetKey(QuestType type, string name) => type switch
         {
-            this.Description = description;
-            this.value = value;
-            this.targetValue = targetValue;
+            QuestType.EnemyKill => $"ActorKillQuest_{name}",
+            QuestType.SkillKill => $"SkillKillQuest_{name}",
+            _ => throw new ArgumentOutOfRangeException(nameof(type))
+        };
+
+        public QuestData(QuestType type, string name, string description, float target)
+        {
+            Type = type;
+            Key = GetKey(type, name);
+            Description = description;
+            targetValue = target;
+            Load();
         }
+
+        public void Load() => value = PlayerPrefs.GetFloat(Key, 0f);
+        public void Save() => PlayerPrefs.SetFloat(Key, value);
+
+        internal bool RecordKill()
+        {
+            bool wasComplete = IsComplete;
+            value++;
+            Save();
+            return !wasComplete && IsComplete;
+        }
+    }
+
+    readonly List<QuestData> _quests = new();
+    readonly Dictionary<string, QuestData> _questsByKey = new();
+    IReadOnlyList<QuestData> _questView;
+
+    public IReadOnlyList<QuestData> Quests
+    {
+        get
+        {
+            EnsureQuestsInitialized();
+            return _questView;
+        }
+    }
+
+    public bool TryGetQuest(string key, out QuestData quest)
+    {
+        EnsureQuestsInitialized();
+        return _questsByKey.TryGetValue(key, out quest);
+    }
+
+    // QuestText may request quests before this manager's Start runs.
+    void EnsureQuestsInitialized()
+    {
+        if (_questView != null) return;
+
+        foreach (var skill in _skillList)
+        {
+            if (!skill || skill.Stats.Damage.BaseValue <= 0) continue;
+            AddQuest(new QuestData(QuestType.SkillKill, skill.Name,
+                $"Make {KillTarget} {skill.Name} kills", KillTarget));
+        }
+
+        foreach (var enemy in _enemyList)
+        {
+            if (!enemy) continue;
+            string name = enemy.GetName();
+            AddQuest(new QuestData(QuestType.EnemyKill, name,
+                $"Defeat {KillTarget} {name}", KillTarget));
+        }
+
+        _questView = _quests.AsReadOnly();
+    }
+
+    void AddQuest(QuestData quest)
+    {
+        if (_questsByKey.TryAdd(quest.Key, quest)) _quests.Add(quest);
     }
 
     public Action OnQuestUpdate;
 
     private void Start()
     {
+        EnsureQuestsInitialized();
         PlayerManager.I.OnPlayerJoin += TrackPlayer;
         PlayerManager.I.OnPlayerLeave += UntrackPlayer;
         foreach (var player in PlayerManager.I.PlayerList) TrackPlayer(player);
@@ -71,24 +145,32 @@ public class QuestManager : Singleton<QuestManager>
         foreach (var player in PlayerManager.I.PlayerList) UntrackPlayer(player);
     }
 
+    static string RevealKey(string actorName) => $"revealKills_{actorName}";
+
+    public float GetRevealProgress(string actorName)
+    {
+        float kills = PlayerPrefs.GetFloat(RevealKey(actorName), 0f);
+        return Mathf.Clamp01(kills / Mathf.Max(1, _killsToReveal));
+    }
+
     void HandlePlayerKill(Actor killedActor, Skill killingSkill)
     {
-        // Actor kill quest
-        string actorKillQuestKey = $"ActorKillQuest_{killedActor.GetName()}";
-        float actorKillQuestValue = PlayerPrefs.GetFloat(actorKillQuestKey, 0);
-        PlayerPrefs.SetFloat(actorKillQuestKey, actorKillQuestValue + 1);
-        if(actorKillQuestValue < _targetValue && (actorKillQuestValue + 1) >= _targetValue)
-        {
+        if (TryGetQuest(QuestData.GetKey(QuestType.EnemyKill, killedActor.GetName()), out var enemyQuest)
+            && enemyQuest.RecordKill())
             HandleQuestComplete(killingSkill.Actor);
-        }
 
-        // Skill kill quest
-        string skillKillQuestKey = $"SkillKillQuest_{killingSkill.Name}";
-        float skillKillQuestValue = PlayerPrefs.GetFloat(skillKillQuestKey, 0);
-        PlayerPrefs.SetFloat(skillKillQuestKey, skillKillQuestValue + 1);
-        if(skillKillQuestValue < _targetValue && (skillKillQuestValue + 1) >= _targetValue)
-        {
+        if (TryGetQuest(QuestData.GetKey(QuestType.SkillKill, killingSkill.Name), out var skillQuest)
+            && skillQuest.RecordKill())
             HandleQuestComplete(killingSkill.Actor);
+
+        // RevealKills
+        string revealKillKey = RevealKey(killedActor.GetName());
+        float revealKillCount = PlayerPrefs.GetFloat(revealKillKey, 0);
+        revealKillCount += 1;
+        PlayerPrefs.SetFloat(revealKillKey, revealKillCount);
+        if(revealKillCount >= _killsToReveal)
+        {
+            Player.PlayerData.RevealCharacter(killedActor.GetName());
         }
 
         OnQuestUpdate?.Invoke();
@@ -117,52 +199,20 @@ public class QuestManager : Singleton<QuestManager>
 
     public List<QuestData> GetKillQuests()
     {
-        List<QuestData> questList = new();
-        questList.AddRange(GetSkillKillQuests());
-        questList.AddRange(GetEnemyKillQuests());
-        questList.Sort((x, y) => (int)(y.PercentComplete - x.PercentComplete).Sign());
-        return questList;
+        var quests = new List<QuestData>(Quests);
+        quests.Sort((x, y) => y.PercentComplete.CompareTo(x.PercentComplete));
+        return quests;
     }
 
     public List<QuestData> GetEnemyKillQuests()
     {
-        List<QuestData> questList = new();
-
-        GetEnemiesList().ForEach(enemy =>
-        {
-            string actorKillQuestKey = $"ActorKillQuest_{enemy.GetName()}";
-            float currentValue = PlayerPrefs.GetFloat(actorKillQuestKey, 0);
-            float targetValue = _targetValue;
-            string desc = $"Defeat {targetValue} {enemy.GetName()}";
-            questList.Add(new(desc, currentValue, targetValue));
-        });
-
-        return questList;
+        EnsureQuestsInitialized();
+        return _quests.FindAll(q => q.Type == QuestType.EnemyKill);
     }
+
     public List<QuestData> GetSkillKillQuests()
     {
-        List<QuestData> questList = new();
-
-        GetSkillsList().ForEach(skill =>
-        {
-            if (skill.Stats.Damage.BaseValue <= 0) return;
-            string skillKillQuestKey = $"SkillKillQuest_{skill.Name}";
-            float currentValue = PlayerPrefs.GetFloat(skillKillQuestKey, 0);
-            float targetValue = _targetValue;
-            string desc = $"Make {targetValue} {skill.Name} kills";
-            questList.Add(new(desc, currentValue, targetValue));
-        });
-
-        return questList;
-    }
-
-    List<Actor> GetEnemiesList()
-    {
-        return _enemyList;
-    }
-
-    List<Skill> GetSkillsList()
-    {
-        return _skillList;
+        EnsureQuestsInitialized();
+        return _quests.FindAll(q => q.Type == QuestType.SkillKill);
     }
 }

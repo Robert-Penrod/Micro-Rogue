@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -12,6 +14,8 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     [Header("State")]
     [field: SerializeField]
     public bool CanSubmit = true;
+    [SerializeField] bool _createFirstPlayer;
+    public bool LeftClickOnly { get; set; }
     [SerializeField] float _pressTime;
     public float PressPercent => _holdTime > 0 ? _held / _holdTime : _pressTick.Remap(0f, _pressTime, 0f, 1f, false);
 
@@ -65,7 +69,7 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
         if (_pressTick > 0f) _pressTick = Mathf.Max(0, _pressTick * (1 - Time.unscaledDeltaTime));
         if (_holdTime <= 0) return;
 
-        var submit = IsSelected ? PlayerManager.I.CurrentUIOwner?.Submit : null;
+        var submit = IsSelected && EventSystemSingleton.I ? EventSystemSingleton.I.Submit : null;
         if (!CanSubmit || !_button.IsInteractable() || (!_pointerHeld && !(submit?.IsPressed() ?? false)))
         {
             CancelHold();
@@ -159,10 +163,11 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
     }
     void ISubmitHandler.OnSubmit(BaseEventData eventData)
     {
-        if (_holdTime <= 0) HandleSubmit();
+        if (_holdTime <= 0) HandleSubmit(EventSystemSingleton.I?.SubmitControl);
     }
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (LeftClickOnly && eventData.button != PointerEventData.InputButton.Left) return;
         if (_holdTime > 0)
         {
             _pointerHeld = true;
@@ -171,16 +176,19 @@ public class SimpleButton : MonoBehaviour, ISelectHandler, IDeselectHandler, IPo
         }
         if(IsSubmitedOnPointerSelect || !_wasSelectedThisFrame)
         {
-            HandleSubmit();
+            var pointer = eventData as ExtendedPointerEventData;
+            HandleSubmit(pointer?.device is Mouse mouse ? mouse.leftButton : pointer?.control);
         }
     }
     public void OnPointerUp(PointerEventData eventData)
     {
+        if (LeftClickOnly && eventData.button != PointerEventData.InputButton.Left) return;
         if (_pointerHeld) CancelHold();
     }
-    void HandleSubmit()
+    void HandleSubmit(InputControl source = null)
     {
         if (!CanSubmit) return;
+        if (_createFirstPlayer) PlayerManager.I.CreateFirstPlayer(source);
         _pressTick += _pressTime;
         OnSubmit?.Invoke();
         OnSubmitEvent?.Invoke();

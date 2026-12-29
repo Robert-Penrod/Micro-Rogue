@@ -37,6 +37,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+      propertyPath: StartingSkillCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: UndergroundAffinity
       value: 1
       objectReference: {fileID: 0}
@@ -166,6 +170,80 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5753419547819121076, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 105411071898264082}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+--- !u!4 &8803038927777974923 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5753419547819121076, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+  m_PrefabInstance: {fileID: 3887430953993786175}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4332486453655467615
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8803038927777974923}
+    m_Modifications:
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6824848161176895395, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: Description
+      value: Lifesteal 20%
+      objectReference: {fileID: 0}
+    - target: {fileID: 8597066276527404921, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_Name
+      value: Lifesteal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+--- !u!4 &105411071898264082 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+  m_PrefabInstance: {fileID: 4332486453655467615}
+  m_PrefabAsset: {fileID: 0}

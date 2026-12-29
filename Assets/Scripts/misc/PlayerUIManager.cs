@@ -3,67 +3,43 @@ using UnityEngine;
 
 public class PlayerUIManager : MonoBehaviour
 {
-    List<PlayerUI> _playerUIs = new();
+    [SerializeField] GameObject _joinCardPrefab;
+    readonly List<PlayerUI> _playerUIs = new();
+    GameObject _joinCard;
 
-    private void Awake()
+    void Awake()
     {
-        // Init
-        GetComponentsInChildren(_playerUIs);
-        _playerUIs.ForEach(x =>
+        GetComponentsInChildren(true, _playerUIs);
+        foreach (var ui in _playerUIs) ui.gameObject.SetActive(false);
+
+        // The grid skips inactive cards, so its last child fills the next slot.
+        if (_joinCardPrefab && _playerUIs.Count > 0)
         {
-            x.gameObject.SetActive(false);
-        });
+            _joinCard = Instantiate(_joinCardPrefab, _playerUIs[0].transform.parent);
+            _joinCard.SetActive(false);
+        }
     }
 
-    private void Start()
+    // PlayerManager can initialize after this UI and clears join callbacks on scene load.
+    // Check the four slots after menu updates and only rebind changed players.
+    void LateUpdate()
     {
-        // Player Join
-        PlayerManager.I.OnPlayerJoin += (Player player) =>
+        var manager = PlayerManager.I;
+        var players = manager ? manager.PlayerList : null;
+        int count = players?.Count ?? 0;
+        if (_joinCard)
         {
-            PlayerDataChange();
-        };
-        // Player Leave
-        PlayerManager.I.OnPlayerLeave += (Player player) =>
+            bool show = manager && manager.CanJoin && count < _playerUIs.Count;
+            if (_joinCard.activeSelf != show) _joinCard.SetActive(show);
+        }
+
+        for (int i = 0; i < _playerUIs.Count; i++)
         {
-            PlayerDataChange();
-        };
-
-        this.DelayedInvoke(-1, () =>
-       {
-           UpdatePlayerUIs();
-       });
-    }
-
-    private void OnEnable()
-    {
-        UpdatePlayerUIs();
-    }
-
-    void PlayerDataChange()
-    {
-        this.DelayedInvoke(-1, () =>
-        {
-            UpdatePlayerUIs();
-        });
-    }
-
-    void UpdatePlayerUIs()
-    {
-        var playerList = PlayerManager.I.PlayerList;
-        for(int i = 0; i < _playerUIs.Count; i++)
-        {
-            // Has Player
-            if(i < playerList.Count)
-            {
-                if (playerList[i] == null) continue;
-                _playerUIs[i].SetPlayer(playerList[i]);
-                _playerUIs[i].gameObject.SetActive(true);
-            }
-            // No Player
-            else
-            {
-                _playerUIs[i].gameObject.SetActive(false);
-            }
+            var ui = _playerUIs[i];
+            var player = i < count ? players[i] : null;
+            bool ready = player && player.Actor;
+            if (ready && ui.Player != player) ui.SetPlayer(player);
+            if (ui.gameObject.activeSelf != ready) ui.gameObject.SetActive(ready);
         }
     }
 }

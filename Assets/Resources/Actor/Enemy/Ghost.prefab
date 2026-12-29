@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: StartingSkillCount
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: UndergroundAffinity
@@ -82,23 +82,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Stats.Evasion.BaseValue
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Stats.MoveSpeed.BaseValue
       value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
-      propertyPath: Stats.PyroResist.BaseValue
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
-      propertyPath: Stats.FrostResist.BaseValue
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6620082068588023866, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
-      propertyPath: Stats.StaticResist.BaseValue
-      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7563609088413985646, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       propertyPath: Frequency
@@ -158,12 +146,77 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5753419547819121076, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9208543585099845537}
+    - targetCorrespondingSourceObject: {fileID: 5753419547819121076, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7413265720475518988}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
 --- !u!4 &8442637870669776907 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5753419547819121076, guid: 3482d6e696fb98043bb7df71caaa0216, type: 3}
   m_PrefabInstance: {fileID: 4247465031106843071}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6608854690127338561
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8442637870669776907}
+    m_Modifications:
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8597066276527404921, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+      propertyPath: m_Name
+      value: Lifesteal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+--- !u!4 &7413265720475518988 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4419838514136405069, guid: 40700031d7aece34cac02b42f7e8f2b3, type: 3}
+  m_PrefabInstance: {fileID: 6608854690127338561}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6727029431712034727
 PrefabInstance:

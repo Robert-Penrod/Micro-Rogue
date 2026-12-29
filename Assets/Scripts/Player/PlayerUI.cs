@@ -6,13 +6,14 @@ using UnityEngine.UI;
 public class PlayerUI : MonoBehaviour
 {
     [SerializeField] Image _avatar;
+    [SerializeField] Image _autoIcon;
     [SerializeField] TextMeshProUGUI _goldText;
     [SerializeField] List<SkillSlotUI> _activeSlots;
     [SerializeField] List<SkillSlotUI> _passiveSlots;
     [SerializeField] List<SkillSlotUI> _itemSlots;
 
     [SerializeField] Image _effectTemplate;
-    [SerializeField] Sprite _pyroIcon, _frostIcon, _staticIcon, _webbedIcon;
+    [SerializeField] Sprite _pyroIcon, _frostIcon, _staticIcon, _webbedIcon, _entangledIcon;
 
     public Player Player { get; private set; }
 
@@ -44,6 +45,7 @@ public class PlayerUI : MonoBehaviour
 
     void LateUpdate()
     {
+        if (_autoIcon) _autoIcon.enabled = Player && Player.AutoMode;
         var actor = Player ? Player.Actor : null;
         if (actor && actor.SkillSystem && actor.SkillSystem.isActiveAndEnabled) actor.SkillSystem.GetCombatEffects(_effects);
         else _effects.Clear();
@@ -71,6 +73,7 @@ public class PlayerUI : MonoBehaviour
                     ActorSkillSystem.CombatStatus.Pyro => _pyroIcon,
                     ActorSkillSystem.CombatStatus.Frost => _frostIcon,
                     ActorSkillSystem.CombatStatus.Static => _staticIcon,
+                    ActorSkillSystem.CombatStatus.Entangled => _entangledIcon,
                     _ => _webbedIcon
                 };
                 if (!sprite) sprite = StatusSprite((int)effect.Status);
@@ -155,11 +158,12 @@ public class PlayerUI : MonoBehaviour
         new[] { 16, 24, 88, 124, 254, 238, 198, 108, 56 },
         new[] { 16, 84, 56, 146, 511, 146, 56, 84, 16 },
         new[] { 12, 24, 48, 96, 254, 12, 24, 48, 96 },
-        new[] { 273, 186, 84, 186, 511, 186, 84, 186, 273 }
+        new[] { 273, 186, 84, 186, 511, 186, 84, 186, 273 },
+        new[] { 18, 51, 22, 24, 216, 112, 48, 24, 16 }
     };
     static readonly Color[] StatusColors = {
         new Color(1f, .36f, .13f), new Color(.38f, .9f, 1f),
-        new Color(1f, .86f, .22f), new Color(.9f, .84f, 1f)
+        new Color(1f, .86f, .22f), new Color(.9f, .84f, 1f), new Color(.4f, 1f, .3f)
     };
     static readonly Sprite[] StatusSprites = new Sprite[StatusPixels.Length];
 

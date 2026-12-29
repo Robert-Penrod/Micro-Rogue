@@ -6,7 +6,7 @@ public class ActorSkillSystem : MonoBehaviour
 {
     [SerializeField] Transform _skillHolder;
 
-    public enum CombatStatus { Pyro, Frost, Static, Webbed, Skill }
+    public enum CombatStatus { Pyro, Frost, Static, Webbed, Entangled, Skill }
 
     public readonly struct CombatEffect
     {
@@ -42,6 +42,7 @@ public class ActorSkillSystem : MonoBehaviour
         AddBuildup(results, CombatStatus.Frost, _actor.Frost, 2f);
         AddBuildup(results, CombatStatus.Static, _actor.Static, 1.5f);
         AddBuildup(results, CombatStatus.Webbed, _actor.Webbed, 1f);
+        AddBuildup(results, CombatStatus.Entangled, _actor.Entangled, 1f);
 
         foreach (var entry in _combatEffects)
         {
@@ -112,6 +113,8 @@ public class ActorSkillSystem : MonoBehaviour
     public Skill AddSkill(Skill skillPrefab)
     {
         var newSkill = Instantiate(skillPrefab, _skillHolder).GetComponent<Skill>();
+        // OnEnable is deferred when an upgrade is picked while the player is dead.
+        newSkill.Actor = _actor;
         SkillList.Add(newSkill);
         if (newSkill.Slot == Skill.SlotEnum.Main || newSkill.Slot == Skill.SlotEnum.Offhand) ActiveSkillList.Add(newSkill);
         if (newSkill.Slot == Skill.SlotEnum.Passive) PassiveSkillList.Add(newSkill);
@@ -195,7 +198,7 @@ public class ActorSkillSystem : MonoBehaviour
         ActiveSkillList.Clear();
         PassiveSkillList.Clear();
         ItemList.Clear();
-        SkillList.AddRange(_skillHolder.GetComponentsInChildren<Skill>());
+        SkillList.AddRange(_skillHolder.GetComponentsInChildren<Skill>(includeInactive: !_skillHolder.gameObject.activeInHierarchy));
         ActiveSkillList.AddRange(SkillList.FindAll(x => x.Slot == Skill.SlotEnum.Main || x.Slot == Skill.SlotEnum.Offhand));
         PassiveSkillList.AddRange(SkillList.FindAll(x => x.Slot == Skill.SlotEnum.Passive));
         ItemList.AddRange(SkillList.FindAll(x => x.Slot == Skill.SlotEnum.Item));

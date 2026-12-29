@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [DisallowMultipleComponent]
 public class UpgradeGridProgress : Singleton<UpgradeGridProgress>
@@ -10,10 +11,64 @@ public class UpgradeGridProgress : Singleton<UpgradeGridProgress>
 
     public static event Action Ready;
 
+    const string SelectionKey = "SelectedUpgradeNode";
+    SimpleMenu _menu;
+    bool _selectionChanged;
+
     protected override void Awake()
     {
         base.Awake();
-        if (I == this) Ready?.Invoke();
+        if (I != this) return;
+        _menu = GetComponent<SimpleMenu>();
+        _menu.OnOpenChanged += OnMenuChanged;
+        Ready?.Invoke();
+    }
+
+    void Start()
+    {
+        EventSystemSingleton.I.OnSelectionChange += RememberSelection;
+    }
+
+    void OnDestroy()
+    {
+        if (_menu) _menu.OnOpenChanged -= OnMenuChanged;
+        if (EventSystemSingleton.I)
+            EventSystemSingleton.I.OnSelectionChange -= RememberSelection;
+    }
+
+    void OnMenuChanged(bool open)
+    {
+        if (!open)
+        {
+            // Flush once when leaving the grid instead of writing to disk on every move.
+            if (_selectionChanged) PlayerPrefs.Save();
+            _selectionChanged = false;
+            return;
+        }
+
+        if (!EventSystem.current || !PlayerPrefs.HasKey(SelectionKey)) return;
+        string savedId = PlayerPrefs.GetString(SelectionKey);
+        var target = _root;
+        foreach (var node in GetComponentsInChildren<UnlockNodeButton>())
+        {
+            if (!node.isActiveAndEnabled || !node.IsRevealed() || node.GetNodeId() != savedId) continue;
+            target = node;
+            break;
+        }
+        if (target) EventSystem.current.SetSelectedGameObject(target.gameObject);
+    }
+
+    void RememberSelection()
+    {
+        if (!_menu.IsOpen || !EventSystem.current) return;
+        var selected = EventSystem.current.currentSelectedGameObject;
+        if (!selected || !selected.transform.IsChildOf(transform) ||
+            !selected.TryGetComponent<UnlockNodeButton>(out var node) || !node.IsRevealed()) return;
+
+        string id = node.GetNodeId();
+        if (PlayerPrefs.HasKey(SelectionKey) && PlayerPrefs.GetString(SelectionKey) == id) return;
+        PlayerPrefs.SetString(SelectionKey, id);
+        _selectionChanged = true;
     }
 
     public float GetPercentageUnlocked() => GetPercentageUnlocked(null);

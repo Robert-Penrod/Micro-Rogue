@@ -46,7 +46,7 @@ public class ActorWalkFX : MonoBehaviour
         Vector2 moveDir = _moveInput.normalized;
         bool isWalking = _moveInput.magnitude > 0.1f &&  _rb.linearVelocity.magnitude > 0.001f;
 
-        if (_actor.MoveController.IsDodging) isWalking = false;
+        if (_actor.MoveController.IsDodging || _actor.MoveController.UsesBurrow) isWalking = false;
         if (_actor.HitStop > 0f) isWalking = false;
 
         bool startedWalkingThisFrame = isWalking && !_wasWalking;
@@ -115,7 +115,7 @@ public class ActorWalkFX : MonoBehaviour
 
         HandleSpriteFlip();
 
-        float lerpScaleY = transform.localScale.y.Lerp(_actor.MoveController.IsDodging ? 0.9f : 1f, 12f * Time.deltaTime);
+        float lerpScaleY = transform.localScale.y.Lerp(_actor.MoveController.IsDodging && !_actor.MoveController.UsesBurrow ? 0.9f : 1f, 12f * Time.deltaTime);
         transform.localScale = new Vector3(1f, lerpScaleY, 1f);
 
         // Cache our walking state

@@ -15,6 +15,7 @@ public class PhysicsPatch : MonoBehaviour
     public float Frost;
     public float Static;
     public float Webbed;
+    public float Entangled;
 
     Rigidbody2D _rb;
 
@@ -37,7 +38,8 @@ public class PhysicsPatch : MonoBehaviour
             colActor.Pyro += Pyro * Time.fixedDeltaTime;
             colActor.Frost += Frost * Time.fixedDeltaTime;
             colActor.Static += Static * Time.fixedDeltaTime;
-            colActor.Webbed = Webbed * Time.fixedDeltaTime;
+            if (Webbed > 0f) colActor.Webbed = Webbed * Time.fixedDeltaTime;
+            if (Entangled > 0f) colActor.Entangled = Entangled * Time.fixedDeltaTime;
         }
         
         // Physics

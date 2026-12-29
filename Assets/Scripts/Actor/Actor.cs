@@ -35,6 +35,7 @@ public class Actor : MonoBehaviour
     public bool CanSeeThroughWalls = false;
     public ActorStats Stats;
     public TagCollection Tags;
+
     [Header("Biomes")]
     public float WildsAffinity = 0f;
     public float UndergroundAffinity = 0f;
@@ -63,6 +64,8 @@ public class Actor : MonoBehaviour
     public bool IsParalyzed;
     public float Webbed;
     public float WebbedPercent => Webbed / 1f;
+    public float Entangled;
+    public float EntangledPercent => Entangled / 1f;
 
     #endregion
 
@@ -84,7 +87,7 @@ public class Actor : MonoBehaviour
     public Action<float> OnTakeDamage;
     public Action<SkillInstance> OnWasHit;
     public Action OnUpgrade;
-    public Action OnDeath;
+    public Action<Skill> OnDeath;
     public Action OnPreDeath;
     public Action OnEvade;
     public Action OnArmor;
@@ -160,13 +163,13 @@ public class Actor : MonoBehaviour
         transform.localScale = Vector3.zero;
 
         // Health Change
-        Stats.OnHealthChanged += (float newHp, float deltaHp) =>
+        Stats.OnHealthDepleted += killingSkill =>
         {
 
             if (Stats.Health <= 0 && IsAlive)
             {
                 OnPreDeath?.Invoke();
-                Die();
+                Die(killingSkill);
             }
         };
 
@@ -251,7 +254,7 @@ public class Actor : MonoBehaviour
     #endregion
 
     #region Death
-    void Die()
+    void Die(Skill killingSkill)
     {
         if (Stats.Health > 0) return;
 
@@ -301,7 +304,7 @@ public class Actor : MonoBehaviour
             this.gameObject.SetActive(false);
         }
 
-        OnDeath?.Invoke();
+        OnDeath?.Invoke(killingSkill);
 
         //Debug.Log($"{this.gameObject.name} died");
     }
@@ -314,7 +317,6 @@ public class Actor : MonoBehaviour
     private void Update()
     {
         ScaleUpdate();
-        if (IsAlive) Stats.RechargeShield(Time.deltaTime);
     }
 
     public void SetInUI(bool isInUI)
@@ -352,6 +354,8 @@ public class Actor : MonoBehaviour
 
         //HandleMoveFixedUpdate();
 
+        if (IsAlive) Stats.RechargeShield(0.5f * Time.fixedDeltaTime);
+
         UpdateElementalEffects();
     }
 
@@ -383,7 +387,7 @@ public class Actor : MonoBehaviour
             if (_burnTick >= 1f)
             {
                 // Do Burn
-                TakeDamage(1, null, null, true);
+                TakeDamage(1, null, null, true, sourceSkill: _pyroAttacks.Count > 0 ? _pyroAttacks[0] : null);
                 Debug.Log("Burning");
                 if (Stats.Health <= 0f)
                 {
@@ -404,6 +408,7 @@ public class Actor : MonoBehaviour
         if (Frost > 0) Frost -= 2f * (1f + Pyro) * elementalClearMult * Time.fixedDeltaTime * Frost.ClampMin(minElementMult) * Stats.FrostResist.Value.Remap(-1f, 1f, resistMin, resistMax);
         if (Static > 0) Static -= (IsParalyzed ? 5f : 1f) * 2f * elementalClearMult * Time.fixedDeltaTime * Static.ClampMin(minElementMult) * Stats.StaticResist.Value.Remap(-1f, 1f, resistMin, resistMax);
         if (Webbed > 0) Webbed -= 10f * elementalClearMult * Time.fixedDeltaTime;
+        if (Entangled > 0) Entangled -= 10f * elementalClearMult * Time.fixedDeltaTime;
 
         if (Static <= 0.1f)
         {
@@ -420,6 +425,7 @@ public class Actor : MonoBehaviour
         if (Frost > 2f) Frost = 2f;
         if (Static > 1.5f) Static = 1.5f;
         if (Webbed > 1f) Webbed = 1f;
+        if (Entangled > 1f) Entangled = 1f;
     }
 
     void ApplyElementalEffects(float damagePercent, SkillInstance sourceSkillInstance, string blockType)
@@ -479,7 +485,7 @@ public class Actor : MonoBehaviour
         return heal;
     }
 
-    public int TakeDamage(float damage, SkillInstance sourceSkillInstance, Actor actor, bool isTrueDamage = false, bool isCrit = false)
+    public int TakeDamage(float damage, SkillInstance sourceSkillInstance, Actor actor, bool isTrueDamage = false, bool isCrit = false, Skill sourceSkill = null)
     {
         var sourceActor = sourceSkillInstance?.Skill?.Actor;
         if (sourceActor != null && sourceActor.IsPlayer()) damage *= 1f + sourceSkillInstance.Skill.Actor.Stats.Damage.Value;
@@ -586,7 +592,7 @@ public class Actor : MonoBehaviour
         OnWasHit?.Invoke(sourceSkillInstance);
 
         // Do damage
-        Stats.Health -= (int)damage;
+        Stats.SetHealth(Stats.Health - (int)damage, sourceSkillInstance?.Skill ?? sourceSkill);
         OnTakeDamage?.Invoke((int)damage);
 
         Sprite blockSprite = null;
@@ -696,7 +702,18 @@ public class Actor : MonoBehaviour
         // 0.45 ~ 2.25
         // 0.5 ~ 2.5
         float restFactor = 0.5f; //0.4f // 0.3f; // 0.4f; // 0.375f; // Prototype was 0.25f
-        Heal((int)(Stats.HealthMax.Value * restFactor), null, this);
+        int recovery = (int)(Stats.HealthMax.Value * restFactor);
+        if (IsAlive)
+        {
+            Heal(recovery, null, this);
+            return;
+        }
+
+        if (!IsPlayer()) return;
+        Stats.Health = Mathf.Max(1, recovery);
+        IsAlive = true;
+        gameObject.SetActive(true);
+        gameObject.SetCollidersEnabled2D(true);
     }
 
     public void DeepRest()
@@ -763,7 +780,7 @@ public class Actor : MonoBehaviour
         // Tackle
         var hitActor = collision.gameObject.GetComponent<Actor>();
         if (hitActor == null) return;
-        if (MoveController.IsDodging)
+        if (MoveController.IsDodging && !MoveController.IsBurrowing)
         {
             var vel = -collision.relativeVelocity.normalized;
             //hitActor.Body.AddDecayForce(vel, vel.magnitude);

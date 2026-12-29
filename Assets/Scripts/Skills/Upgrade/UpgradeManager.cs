@@ -20,28 +20,31 @@ public class UpgradeManager : Singleton<UpgradeManager>
 
     public IEnumerator UpgradePlayers_Co(int upgradeLevels = 1)
     {
-        var playerList = PlayerManager.I.PlayerList;
-        if(playerList.Count == 0)
-        {
-            Debug.Log("No players to upgrade");
-            yield break;
-        }
-
+        var manager = PlayerManager.I;
+        if (IsUpgrading || manager.PlayerList.Count == 0) yield break;
 
         IsUpgrading = true;
-        //Debug.Log("Upgrading Players!");
-        for (int k = 0; k < upgradeLevels; k++)
+        // Keep the turn order stable if a player leaves during a round.
+        var roster = manager.PlayerList.ToArray();
+        try
         {
-            for (int i = 0; i < playerList.Count; i++)
+            for (int level = 0; level < upgradeLevels; level++)
             {
-                UpgradeMenu.I.DoUpgradeMenuFor(playerList[i].Actor);
-                while (UpgradeMenu.I.IsOpen) yield return null;
+                foreach (var player in roster)
+                {
+                    if (!player || !player.Actor || !manager.PlayerList.Contains(player)) continue;
+                    var menu = UpgradeMenu.I;
+                    menu.DoUpgradeMenuFor(player.Actor);
+                    while (menu.IsOpen && player && manager.PlayerList.Contains(player)) yield return null;
+                    if (menu.IsOpen) menu.SetMenuOpen(false);
+                }
             }
         }
-        IsUpgrading = false;
-        yield return null;
-
-        PlayerManager.I.SetUIOwner(null);
+        finally
+        {
+            IsUpgrading = false;
+            if (manager) manager.SetUIOwner(null);
+        }
     }
 
     public void FinishUpgrading()
@@ -144,7 +147,7 @@ public class UpgradeManager : Singleton<UpgradeManager>
                 if (actorToUpgrade.SkillSystem.PassiveSkillList.Count >= Player.CampUpgradeData.PassiveSlotCount && newSkill.Slot == Skill.SlotEnum.Passive) return;
             }
             // Blacklist check
-            if (newSkill.Tags.GetTagList().FindAll(tag => actorToUpgrade.BlacklistedTags.Contains(tag)).Count > 0) return;
+            // if (newSkill.Tags.GetTagList().FindAll(tag => actorToUpgrade.BlacklistedTags.Contains(tag)).Count > 0) return;
             //if (actorToUpgrade.IsPlayer() && newSkill.Slot == Skill.SlotEnum.Item) return;
             if (newSkill.Slot == Skill.SlotEnum.Item) return;
 
@@ -189,7 +192,7 @@ public class UpgradeManager : Singleton<UpgradeManager>
                 if (actorToUpgrade.SkillSystem.PassiveSkillList.Count >= Player.CampUpgradeData.PassiveSlotCount && newSkill.Slot == Skill.SlotEnum.Passive) return;
                 }
             // Blacklist check
-            if (newSkill.Tags.GetTagList().FindAll(tag => actorToUpgrade.BlacklistedTags.Contains(tag)).Count > 0) return;
+            // if (newSkill.Tags.GetTagList().FindAll(tag => actorToUpgrade.BlacklistedTags.Contains(tag)).Count > 0) return;
             //if (actorToUpgrade.IsPlayer() && newSkill.Slot == Skill.SlotEnum.Item) return;
             if (newSkill.Slot == Skill.SlotEnum.Item) return;
 

@@ -20,8 +20,8 @@ public class ActorSweatParticles : MonoBehaviour
     private void Update()
     {
         var emission = _pSystem.emission;
-        float rateMult = _moveController.DodgeCooldownPercent.RemapPercent(1f, 0.5f);
-        if (_moveController.DodgeCooldownPercent >= 0.9f) rateMult *= 0f;
-        emission.rateOverTime = rateMult * _initRate;
+        float rateMult = _moveController.DodgeVisualProgress.RemapPercent(1f, 0.5f);
+        if (_moveController.DodgeVisualProgress >= 0.9f) rateMult *= 0f;
+        emission.rateOverTime = _moveController.IsBurrowing ? 0f : rateMult * _initRate;
     }
 }

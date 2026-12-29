@@ -26,6 +26,10 @@ public class MapButton : MonoBehaviour
     bool _isRevealed;
     bool _isBeaten;
 
+    public event System.Action<MapButton> Selected;
+    Outline _selectionOutline;
+
+    public bool CanChoose => isActiveAndEnabled && _isRevealed && !_isLocked;
     public string BaseId => $"{Biome}_{Tier}";
 
     public bool IsBeaten() => _isBeaten;
@@ -44,12 +48,19 @@ public class MapButton : MonoBehaviour
 
         _simpleButton.OnSubmit += () =>
         {
-            if (IsLocked() || !IsRevealed()) return;
-
-            DungeonManager.I.MainDungeonData.Biome = Biome;
-            DungeonManager.I.MainDungeonData.RunTier = Tier;
-            DungeonManager.I.StartGame();
+            if (CanChoose) Selected?.Invoke(this);
         };
+    }
+
+    public void ShowSelection(bool selected)
+    {
+        if (!_selectionOutline && selected)
+        {
+            _selectionOutline = _mapBg.gameObject.AddComponent<Outline>();
+            _selectionOutline.effectColor = new Color(1f, 0.83f, 0.32f, 1f);
+            _selectionOutline.effectDistance = new Vector2(4f, -4f);
+        }
+        if (_selectionOutline) _selectionOutline.enabled = selected;
     }
 
     private void Start()

@@ -21,7 +21,7 @@ public class ActorLootDropper : MonoBehaviour
         if (!_actor.IsPlayer()) _actor.OnDeath += DropLoot;
     }
 
-    void DropLoot()
+    void DropLoot(Skill killingSkill)
     {
         int actorLevel = _actor.GetLevel();
         float dropCount = 1f * actorLevel;
@@ -35,6 +35,7 @@ public class ActorLootDropper : MonoBehaviour
         dropCount *= DungeonManager.I.MainDungeonData.EliteTier.Remap(0, 1, 1, 1.125f);
 
         dropCount *= DungeonManager.I.GetLootMult();
+        dropCount *= killingSkill?.Stats.Looting.Value ?? 1f;
 
         dropCount *= _actor.IsBoss ? 2f : 1f;
 
@@ -53,7 +54,8 @@ public class ActorLootDropper : MonoBehaviour
 
         //Debug.Log($"Spawning {dropCount} loot");
 
-        for (int i = 0; i < dropCount; i++)
+        int guaranteedDrops = Mathf.FloorToInt(dropCount);
+        for (int i = 0; i < guaranteedDrops; i++)
         {
             DoSpawn();
         }
@@ -78,7 +80,7 @@ public class ActorLootDropper : MonoBehaviour
         }
 
         // Fractional drop count
-        if(Random.value < (dropCount - (int)dropCount)) DoSpawn();
+        if(Random.value < (dropCount - guaranteedDrops)) DoSpawn();
     }
 
     void LootDrop(GameObject lootPrefab)

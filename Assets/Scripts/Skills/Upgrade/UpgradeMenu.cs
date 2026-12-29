@@ -10,6 +10,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
 
     [Header("References")]
     [SerializeField] Transform _actorPlatform;
+    [SerializeField] TMPro.TMP_Text _title;
     [SerializeField] GameObject _rarityFlipGFX;
     [SerializeField] Button _rerollButton;
     [SerializeField] Button _stairButton;
@@ -64,7 +65,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
         _canvasGroup.alpha = _canvasGroup.alpha.Lerp(IsOpen ? 1f : 0f, _lerpSpeed * Time.deltaTime);
 
         // Testing
-        if(IsOpen && Input.GetKeyDown(KeyCode.R))
+        if (IsOpen && !PauseMenu.IsPaused && PlayerManager.MenuDevice(UnityEngine.InputSystem.Keyboard.current)?.rKey.wasPressedThisFrame == true)
         {
             RollUpgradeCards();
         }
@@ -72,15 +73,15 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
 
     public void DoUpgradeMenuFor(Actor actor)
     {
-        this._actorToUpgrade = actor;
+        _actorToUpgrade = actor;
+        var manager = PlayerManager.I;
+        var player = manager.PlayerList.Find(p => p && p.Actor == actor);
+        manager.SetUIOwner(player);
+        if (_title)
+            _title.text = player && manager.PlayerList.Count > 1
+                ? $"P{manager.PlayerList.IndexOf(player) + 1} UPGRADE" : "UPGRADE";
         RollUpgradeCards();
         SetMenuOpen(true);
-        
-        if(actor.IsPlayer())
-        {
-            var player = actor.GetComponentInParent<Player>();
-            PlayerManager.I.SetUIOwner(player);
-        }
     }
 
     void UIUpdate()
@@ -202,15 +203,17 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
             EventSystemSingleton.I.ClearSelection();
             PlayerManager.I.PlayerList.ForEach(player =>
             {
-                player.Actor.SetInUI(false);
+                if (player && player.Actor) player.Actor.SetInUI(false);
             });
         }
         else
         {
             EventSystem.current.SetSelectedGameObject(_upgradeCardList[0].gameObject);
 
+            // Position Players
             PlayerManager.I.PlayerList.ForEach(player =>
             {
+                if (!player || !player.Actor) return;
                 player.Actor.SetInUI(true);
                 var actorTransform = player.Actor.transform;
                 if (_actorToUpgrade != null && _actorToUpgrade == player.Actor)
@@ -219,7 +222,7 @@ public class UpgradeMenu : Singleton<UpgradeMenu>
                 }
                 else
                 {
-                    var pos = 20f * Vector3.right + Vector3.forward * actorTransform.position.z;
+                    var pos = 12f * Vector3.right + 6f * Vector3.up + Vector3.forward * actorTransform.position.z;
                     pos += 5f * (Vector3)Random.insideUnitCircle;
                     actorTransform.position = pos;
                 }

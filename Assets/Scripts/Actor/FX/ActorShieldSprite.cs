@@ -18,11 +18,12 @@ public sealed class ActorShieldSprite : MonoBehaviour
         ActorStats stats = _actor.Stats;
         int capacity = stats.ShieldCapacity;
         float maxHealth = stats.HealthMax.Value;
-        float maxAlpha = 5f * (maxHealth > 0f ? Mathf.Clamp01(capacity / maxHealth) : 0f);
         float shieldPercentage = capacity > 0 ? (float)stats.Shield / capacity : 0f;
 
+        float targetAlpha = shieldPercentage * capacity.Remap(0f, maxHealth, 0f, 0.5f, false);
+
         Color color = _sprite.color;
-        color.a = Mathf.Lerp(0f, maxAlpha, shieldPercentage);
+        color.a = color.a.Lerp(targetAlpha, 6f * Time.deltaTime);
         _sprite.color = color;
     }
 }

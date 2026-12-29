@@ -37,7 +37,7 @@ public class ActorWalkParticles : MonoBehaviour
         {
             _actor.MoveController.OnDodge += () =>
             {
-                HandleDodge();
+                if (!_actor.MoveController.IsBurrowing) HandleDodge();
             };
         }
     }

@@ -256,7 +256,9 @@ public class Player : MonoBehaviour
 
 
     public PlayerInput PlayerInput { get; private set; }
-    InputAction _leave;
+    InputAction _leave, _move, _dash, _toggleAuto;
+    SimpleNPCBrain _brain;
+    public bool AutoMode { get; private set; }
     public InputAction Submit { get; private set; }
 
     public Actor Actor { get; private set; }
@@ -319,6 +321,7 @@ public class Player : MonoBehaviour
 
         previous.gameObject.SetActive(false);
         Actor = next;
+        BindBrain();
         next.gameObject.SetActive(true);
         Destroy(previous.gameObject);
         OnActorChanged?.Invoke(previous, next);
@@ -328,30 +331,65 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         PlayerInput = GetComponent<PlayerInput>();
-        _leave = PlayerInput.actions.FindAction("Leave", false);
-        if(_leave != null) _leave.performed += Disconnect;
+        _leave = PlayerInput.actions["Player/Leave"];
+        _leave.performed += Disconnect;
         Submit = PlayerInput.actions["Submit"];
 
+        _move = PlayerInput.actions["Player/Move"];
+        _dash = PlayerInput.actions["Player/Dash"];
+        _toggleAuto = PlayerInput.actions["Player/ToggleAuto"];
         Actor = GetComponentInChildren<Actor>(true);
-        Data.Index = PlayerManager.I?.PlayerList?.Count-1 ?? -1;
-        Data.Color = PlayerManager.I.GetPlayerColor(Data.Index);
+        BindBrain();
 
         // Place Actor in spawn pos
         Vector2 spawnPos =  SpawnSystem.GetRandomEmptyPos(2f);
         Actor.transform.position = (Vector3)spawnPos + Vector3.forward * Actor.transform.position.z;
     }
 
+    void BindBrain()
+    {
+        _brain = Actor.GetComponent<SimpleNPCBrain>();
+        if (!_brain)
+        {
+            AutoMode = false;
+            return;
+        }
+        _brain.CanThink = CanAutoControl;
+        _brain.enabled = AutoMode;
+    }
+
+    bool GameplayActive => Actor && !Actor.IsInUI && !PauseMenu.IsPaused && (DungeonManager.I == null || DungeonManager.I.IsRunActive);
+
+    bool CanAutoControl() => GameplayActive && !_dash.IsPressed() &&
+        !_toggleAuto.WasPressedThisFrame() && _move.ReadValue<Vector2>() == Vector2.zero;
+
     private void Update()
     {
-        if (DungeonManager.I != null && !DungeonManager.I.IsRunStarted) return;
-        if(PlayerInput.actions.FindAction("Dash").IsPressed()) Actor.MoveController.Ctrl_Dodge(Actor.MoveController.MoveDir);
+        if (!GameplayActive || !Actor.MoveController) return;
+        var movement = Actor.MoveController;
+        if (_brain && _toggleAuto.WasPressedThisFrame())
+        {
+            AutoMode = !AutoMode;
+            _brain.enabled = AutoMode;
+            if (!AutoMode) movement.Ctrl_Move(_move.ReadValue<Vector2>());
+        }
+
+        if (_dash.IsPressed())
+        {
+            var direction = _move.ReadValue<Vector2>();
+            if (direction != Vector2.zero) movement.Ctrl_Move(direction);
+            movement.Ctrl_Dodge(movement.MoveDir);
+            if (AutoMode && direction == Vector2.zero) movement.Ctrl_Move(Vector2.zero);
+        }
     }
 
     private void FixedUpdate()
     {
-        if (DungeonManager.I != null && !DungeonManager.I.IsRunStarted) return;
-        if (Actor == null || Actor.MoveController == null) return;
-        Actor.MoveController.Ctrl_Move(PlayerInput.actions.FindAction("Move").ReadValue<Vector2>());
+        if (!GameplayActive || !Actor.MoveController) return;
+        var direction = _move.ReadValue<Vector2>();
+        // Keep the brain's heading available for a dodge without stick input.
+        if (AutoMode && direction == Vector2.zero) return;
+        Actor.MoveController.Ctrl_Move(direction);
     }
 
     void OnDestroy()
@@ -359,10 +397,9 @@ public class Player : MonoBehaviour
         if (_leave != null) _leave.performed -= Disconnect;
     }
 
-    public void Disconnect(InputAction.CallbackContext ctx)
+    void Disconnect(InputAction.CallbackContext ctx)
     {
-        PlayerInput.DeactivateInput();
-        if (PlayerInput.user.valid) PlayerInput.user.UnpairDevicesAndRemoveUser();
-        if(gameObject != null) Destroy(gameObject);
+        // PlayerInput.OnDisable notifies the roster before unpairing the devices.
+        Destroy(gameObject);
     }
 }

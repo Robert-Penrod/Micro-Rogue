@@ -1029,6 +1029,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CanSubmit: 1
+  _createFirstPlayer: 0
   _pressTime: 0
   _holdTime: 0
   _chargeSound: {fileID: 0}

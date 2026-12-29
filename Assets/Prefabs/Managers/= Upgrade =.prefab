@@ -7111,9 +7111,9 @@ MonoBehaviour:
   m_fontSize: 42
   m_fontSizeBase: 42
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 42
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -7124,7 +7124,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -13676,6 +13676,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _lerpSpeed: 12
   _actorPlatform: {fileID: 3359842257970550116}
+  _title: {fileID: 6764130172826724077}
   _rarityFlipGFX: {fileID: 4721308281961179507}
   _rerollButton: {fileID: 5359054013802249058}
   _stairButton: {fileID: 4034884741527286376}

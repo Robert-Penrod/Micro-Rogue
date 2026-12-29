@@ -257,7 +257,12 @@ public class UpgradeMod
         float positiveDir = 1f;
 
         // Invert Rate for Cooldown
-        if (skillUpgradeMod.SkillStatName == SkillStats.SkillStatTypes.Rate)
+        if (skillUpgradeMod.SkillStatName == SkillStats.SkillStatTypes.Potency &&
+            !string.IsNullOrWhiteSpace(sourceSkill.PotencyNameOverride))
+        {
+            statName = sourceSkill.PotencyNameOverride.Trim();
+        }
+        else if (skillUpgradeMod.SkillStatName == SkillStats.SkillStatTypes.Rate)
         {
             statName = "Cooldown";
             unit = "s";

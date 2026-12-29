@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6360362831522271309}
     m_Modifications:
+    - target: {fileID: 1437367027673057458, guid: d0d7d6b6cfb0c1a4091759d4b3ed7b3f, type: 3}
+      propertyPath: m_Color.a
+      value: 0.2509804
+      objectReference: {fileID: 0}
     - target: {fileID: 6013787954222140653, guid: d0d7d6b6cfb0c1a4091759d4b3ed7b3f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -23,6 +23,8 @@ public class SB_BasicAnimator : MonoBehaviour
     float _submitTick;
     float _submitPulseLerp;
 
+    public float RestScale { get; set; } = 1f;
+
     SimpleButton _simpleButton;
 
     private void Awake()
@@ -54,7 +56,7 @@ public class SB_BasicAnimator : MonoBehaviour
 
         // Scale
         {
-            float targetScale = 1f;
+            float targetScale = RestScale;
             if (_simpleButton.IsHovered) targetScale *= _baseSizeMult * _hoverSizeMult;
             if (_simpleButton.IsSelected) targetScale *= _baseSizeMult * _selectSizeMult;
             targetScale *= _simpleButton.PressPercent.RemapPercent(1f, _baseSizeMult * _pressSizeMult, false);

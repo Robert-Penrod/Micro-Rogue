@@ -21,6 +21,8 @@ public class Skill : MonoBehaviour
     public Constants.Rarity Rarity;
     [VerticalGroup("Info/SkillGroup/Right", 0.2f)]
     [TextArea] public string Description;
+    [Tooltip("Optional label for Potency in this skill’s upgrade previews.")]
+    public string PotencyNameOverride;
     public enum SlotEnum { Main = 0, Offhand = 1, Passive = 2, Item = 3 }
     [VerticalGroup("Info/SkillGroup/Left")]
     public SlotEnum Slot;
@@ -209,7 +211,7 @@ public class Skill : MonoBehaviour
     #region Update / Cooldown
     private void FixedUpdate()
     {
-        if (!Actor.IsActive) return;
+        if (!Actor.IsActive || Actor.MoveController.IsBurrowing) return;
 
         float cooldownMult = 1f;
 

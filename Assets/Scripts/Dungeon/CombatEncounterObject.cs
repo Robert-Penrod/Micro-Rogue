@@ -39,7 +39,10 @@ public class CombatEncounterObject : MonoBehaviour
         float budget = PlayerManager.I.PlayerList.Count * (DungeonManager.I.MainDungeonData.Coordinate.y).ClampMin(0);
 
         // nerf
-        budget = (budget * 0.9f).ClampMin(1f);
+        if(PlayerManager.I.PlayerList.Count <= 1) budget = (budget * 0.9f).ClampMin(1f);
+
+        // Multiplayer Difficulty Bonus
+        budget *= PlayerManager.I.PlayerList.Count.Remap(1f, 2f, 1f, 1.1f, false);
 
         //budget += ((float)dungeonData.Biome).Remap(1f, 3f, 1f, 2f, false);
 
@@ -411,12 +414,13 @@ public class CombatEncounterObject : MonoBehaviour
         {
             IsEncounterOver = true;
             DungeonManager.I.SpawnPortals();
-            PlayerManager.I.PlayerList.ForEach(player =>
+            this.DelayedInvoke(0.5f, () =>
             {
-                this.DelayedInvoke(0.5f, () =>
+                if (DungeonManager.I.IsGameOver || PlayerManager.I.AreAllPlayersDead()) return;
+                foreach (var player in PlayerManager.I.PlayerList)
                 {
-                    player.Actor.Rest();
-                });
+                    if (player && player.Actor) player.Actor.Rest();
+                }
             });
 
             if(_isFinalBoss && !DungeonManager.I.GetHasCollectedRelic())

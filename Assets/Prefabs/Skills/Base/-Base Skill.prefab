@@ -363,8 +363,10 @@ MonoBehaviour:
   Level: 0
   Rarity: 0
   Description: 
+  PotencyNameOverride: 
   Slot: 0
   SkillColor: {r: 0, g: 0, b: 0, a: 0}
+  AimMult: 1
   Stats:
     Str: 0
     Dex: 0
@@ -417,6 +419,9 @@ MonoBehaviour:
     Potency:
       BaseValue: 1
       statModifiers: []
+    Looting:
+      BaseValue: 1
+      statModifiers: []
   Tags:
     _entries: []
   Prerequisites:
@@ -433,6 +438,7 @@ MonoBehaviour:
   NeedsTargetForCooldown: 1
   AttackChase: 1
   PassiveDistMult: 1
+  StillFactor: 0
   BlockCooldownDurringLifetime: 0
   BlockCooldownDurringStart: 1
   IsUsableByNPCs: 1

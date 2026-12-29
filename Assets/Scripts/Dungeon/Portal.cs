@@ -160,7 +160,14 @@ public class Portal : MonoBehaviour
         }
 
         // Scale
-        scale *= PlayerManager.I.PlayerList.Count > 0 ? ((float)_grabbedPlayers.Count / PlayerManager.I.PlayerList.Count).RemapPercent(1f, 1.375f) : 1;
+        int living = 0, grabbed = 0;
+        foreach (var player in PlayerManager.I.PlayerList)
+        {
+            if (!player.Actor || !player.Actor.IsAlive) continue;
+            living++;
+            if (player.SelectedPortal == this) grabbed++;
+        }
+        if (living > 0) scale *= ((float)grabbed / living).RemapPercent(1f, 1.375f);
         scale *= IsEnterable ? 1f : 0.75f;
         float lerpScale = transform.localScale.x.Lerp(scale, 3f * Time.deltaTime);
         transform.localScale = Vector3.one * lerpScale;

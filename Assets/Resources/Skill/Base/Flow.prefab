@@ -4963,6 +4963,10 @@ PrefabInstance:
         Hits refresh all stacks.
       objectReference: {fileID: 0}
     - target: {fileID: 8176092954707893517, guid: 3fcc7629044aea84abd4c1cb355c741a, type: 3}
+      propertyPath: PotencyNameOverride
+      value: Global Skill Rate
+      objectReference: {fileID: 0}
+    - target: {fileID: 8176092954707893517, guid: 3fcc7629044aea84abd4c1cb355c741a, type: 3}
       propertyPath: Stats.Rate.BaseValue
       value: 0
       objectReference: {fileID: 0}

@@ -5,7 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class ActorStats
 {
-    public enum ActorStatTypes { None = 0, MaxHealth = 10, Shield = 11, Damage = 15, SkillRate = 17, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
+    public enum ActorStatTypes { None = 0, MaxHealth = 10, Shield = 11, Damage = 15, SkillRate = 17, StrRate = 18, DexRate = 19, IntRate = 21, MoveSpeed = 20, DodgeRate = 30, Defense = 40, Evasion = 50, PyroResist = 60, FrostResist = 61, StaticResist = 62 }
 
     [SerializeField] int _health;
     public int Health
@@ -14,18 +14,18 @@ public class ActorStats
         {
             return _health;
         }
-        set
-        {
-            if (value == _health) return;
-            int oldHealth = _health;
-            _health = value;
+        set => SetHealth(value);
+    }
 
-            // Clamp
-            //_health = (int)Mathf.Clamp(_health, 0, HealthMax.Value);
+    public event Action<Skill> OnHealthDepleted;
 
-            //Debug.Log("Health Changed??");
-            OnHealthChanged?.Invoke(_health, (_health - oldHealth));
-        }
+    internal void SetHealth(int value, Skill sourceSkill = null)
+    {
+        if (value == _health) return;
+        int oldHealth = _health;
+        _health = value;
+        if (_health <= 0) OnHealthDepleted?.Invoke(sourceSkill);
+        OnHealthChanged?.Invoke(_health, _health - oldHealth);
     }
 
     public int Str;
@@ -34,7 +34,7 @@ public class ActorStats
 
     public Stat HealthMax = new Stat("Max Health", 0, true, unit: "hp");
     public Stat ShieldMax = new Stat("Shield", 0, true);
-    public double Shield { get; private set; }
+    public float Shield { get; private set; }
 
     public int ShieldCapacity => Math.Max(0, (int)ShieldMax.Value);
 
@@ -64,6 +64,9 @@ public class ActorStats
 
     public Stat Damage = new Stat("Damage");
     public Stat SkillRate = new Stat("Skill Rate", 1f);
+    public Stat strRate = new Stat("Str Rate", 1f);
+    public Stat dexRate = new Stat("Dex Rate", 1f);
+    public Stat intRate = new Stat("Int Rate", 1f);
 
     public static string GetUnits(ActorStatTypes type)
     {
@@ -73,6 +76,9 @@ public class ActorStats
            ActorStatTypes.MoveSpeed => "m/s",
            ActorStatTypes.DodgeRate => "s",
            ActorStatTypes.SkillRate => "/s",
+           ActorStatTypes.StrRate => "/s",
+           ActorStatTypes.DexRate => "/s",
+           ActorStatTypes.IntRate => "/s",
             _ => "",
         };
     }
@@ -122,6 +128,12 @@ public class ActorStats
                 return StaticResist;
             case ActorStatTypes.SkillRate:
                 return SkillRate;
+            case ActorStatTypes.StrRate:
+                return strRate;
+            case ActorStatTypes.DexRate:
+                return dexRate;
+            case ActorStatTypes.IntRate:
+                return intRate;
             default:
                 return null;
         }

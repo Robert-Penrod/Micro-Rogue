@@ -4,7 +4,7 @@ public class ActorStatusFX : MonoBehaviour
 {
     [SerializeField] AudioClip _statusSound;
     [SerializeField] float _maxAlpha = 1f;
-    public enum StatusTypeEnum { Pyro, Frost, Static, Webbed };
+    public enum StatusTypeEnum { Pyro, Frost, Static, Webbed, Entangled };
     public StatusTypeEnum StatusType;
 
     Actor _actor;
@@ -35,6 +35,7 @@ public class ActorStatusFX : MonoBehaviour
             StatusTypeEnum.Frost => _actor.FrostPercent.Remap(0.1f, 1f, 0f, 1f),
             StatusTypeEnum.Static => _actor.IsParalyzed? 1f : _actor.StaticPercent.Remap(0.1f, 0.9f, 1f, 0f, 0.5f, 1f),
             StatusTypeEnum.Webbed => _actor.WebbedPercent.Remap(0.1f, 1f, 0f, 1f),
+            StatusTypeEnum.Entangled => _actor.EntangledPercent.Remap(0.1f, 1f, 0f, 1f),
             _ => 0f
         };
 

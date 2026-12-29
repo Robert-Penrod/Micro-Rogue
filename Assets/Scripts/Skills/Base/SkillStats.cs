@@ -7,7 +7,7 @@ using Random = UnityEngine.Random;
 [System.Serializable]
 public class SkillStats
 {
-    public enum SkillStatTypes { None = 0, Damage = 10, Elemental = 9, Pyro = 11, Frost = 12, Static = 13, RandomDamage = 15, CritChance = 16, Rate = 20, Count = 30, Duration = 40, Speed = 50, Size = 60, Pierce = 70, Knockback = 80, Lunge = 90, Potency = 100}
+    public enum SkillStatTypes { None = 0, Damage = 10, Elemental = 9, Pyro = 11, Frost = 12, Static = 13, RandomDamage = 15, CritChance = 16, Rate = 20, Count = 30, Duration = 40, Speed = 50, Size = 60, Pierce = 70, Knockback = 80, Lunge = 90, Potency = 100, Looting = 110}
 
     [HorizontalGroup("Stats")]
     [VerticalGroup("Stats/Left")] public int Str;
@@ -30,6 +30,7 @@ public class SkillStats
     [VerticalGroup("Stats/Right")] public Stat Knockback = new("Knockback");
     [VerticalGroup("Stats/Right")] public Stat Lunge = new("Lunge");
     [VerticalGroup("Stats/Right")] public Stat Potency = new("Potency", "%");
+    [VerticalGroup("Stats/Right")] public Stat Looting = new("Looting", 1f);
     public float HitboxDelay => Constants.SkillStats.HitboxDelay;
 
     public void Init()
@@ -80,6 +81,8 @@ public class SkillStats
                 return Lunge;
             case SkillStatTypes.Potency:
                 return Potency;
+            case SkillStatTypes.Looting:
+                return Looting;
             case SkillStatTypes.Pyro:
                 return Pyro;
             case SkillStatTypes.Frost:

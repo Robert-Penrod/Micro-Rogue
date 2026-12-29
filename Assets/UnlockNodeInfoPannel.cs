@@ -18,6 +18,8 @@ public class UnlockNodeInfoPannel : MonoBehaviour
     Color _baseColor;
     bool _autoSize;
     float _fontSize, _minSize, _maxSize;
+    TextMeshProUGUI _rightColumn;
+    Vector2 _fullAnchorMax, _fullOffsetMax;
 
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -42,6 +44,8 @@ public class UnlockNodeInfoPannel : MonoBehaviour
         _fontSize = _description.fontSize;
         _minSize = _description.fontSizeMin;
         _maxSize = _description.fontSizeMax;
+        _fullAnchorMax = _description.rectTransform.anchorMax;
+        _fullOffsetMax = _description.rectTransform.offsetMax;
         EventSystemSingleton.I.OnSelectionChange += UpdateGFX;
         _mapMenu.OnOpenChanged += OnMenuChanged;
         _upgradeMenu.OnOpenChanged += OnMenuChanged;
@@ -66,6 +70,12 @@ public class UnlockNodeInfoPannel : MonoBehaviour
 
     void SetCharacterSizing(bool character)
     {
+        if (_rightColumn && _rightColumn.gameObject.activeSelf)
+        {
+            _rightColumn.gameObject.SetActive(false);
+            _description.rectTransform.anchorMax = _fullAnchorMax;
+            _description.rectTransform.offsetMax = _fullOffsetMax;
+        }
         _description.enableAutoSizing = character || _autoSize;
         if (!character) _description.fontSize = _fontSize;
         _description.fontSizeMin = character ? 10 : _minSize;
@@ -80,12 +90,38 @@ public class UnlockNodeInfoPannel : MonoBehaviour
         transform.GetChild(0).gameObject.SetActive(true);
         SetCharacterSizing(true);
         _title.text = shown ? actor.GetName() : "???";
-        _description.text = shown ? message ?? _characterMenu.GetStatDifferences(actor) : "Hidden character";
+        SetCharacterDescription(shown ? message ?? _characterMenu.GetStatDifferences(actor) : "Hidden character");
         _typeText.text = !shown ? string.Empty : entry.UsesRelics ? $"Boss\nTier {actor.Tier}" : $"Tier {actor.Tier}";
         _icon.sprite = actor.Sprite;
         _icon.enabled = actor.Sprite != null;
         _icon.color = shown ? actor.Color : Color.black;
         _bg.color = shown ? _baseColor.Lerp(actor.Color, 0.05f).Alpha(_baseColor.a) : _baseColor;
+    }
+
+    void SetCharacterDescription(string text)
+    {
+        var lines = text.Split('\n');
+        if (lines.Length <= 3)
+        {
+            _description.text = text;
+            return;
+        }
+
+        var left = _description.rectTransform;
+        if (!_rightColumn)
+        {
+            _rightColumn = Instantiate(_description, left.parent);
+            _rightColumn.name = "Character Description Right";
+            var right = _rightColumn.rectTransform;
+            right.anchorMin = new Vector2(0.5f, right.anchorMin.y);
+            right.offsetMin = new Vector2(4f, right.offsetMin.y);
+        }
+        left.anchorMax = new Vector2(0.5f, _fullAnchorMax.y);
+        left.offsetMax = new Vector2(-4f, _fullOffsetMax.y);
+        int split = (lines.Length + 1) / 2;
+        _description.text = string.Join("\n", lines, 0, split);
+        _rightColumn.text = string.Join("\n", lines, split, lines.Length - split);
+        _rightColumn.gameObject.SetActive(true);
     }
 
     void ShowMap(MapButton button)

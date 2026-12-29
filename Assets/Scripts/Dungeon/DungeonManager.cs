@@ -28,7 +28,8 @@ public class DungeonManager : Singleton<DungeonManager>
     public Transform DungeonTransform { get; private set; }
     PlayerManager _playerManager;
 
-    bool _isPortalVoteReady => _playerManager.PlayerList.Count > 0 && !_playerManager.PlayerList.Find(p => p.SelectedPortal == null);
+    bool _isPortalVoteReady => _playerManager.PlayerList.Exists(p => p.Actor && p.Actor.IsAlive) &&
+        !_playerManager.PlayerList.Exists(p => p.Actor && p.Actor.IsAlive && p.SelectedPortal == null);
 
     public Portal SelectedPortal { get; private set; }
     public float PortalPercent { get; private set; }
@@ -394,7 +395,7 @@ public class DungeonManager : Singleton<DungeonManager>
 
         if (PlayerManager.I.PlayerList.Count == 0)
         {
-            PlayerManager.I.JoinPlayerByLastInputDevice();
+            PlayerManager.I.CreateFirstPlayer();
         }
 
         // TROVE Upgrade
@@ -581,7 +582,9 @@ public class DungeonManager : Singleton<DungeonManager>
             {
                 // Clear Scent
                 player.Actor.transform.position = spawnPos;// (Vector3)SpawnSystem.GetRandomEmptyPos(spawnPos, 2f) + Vector3.forward * player.Actor.transform.position.z;
-                player.Actor.GetComponentInChildren<ScentSystem>().ClearScentSystem();
+                player.SelectedPortal = null;
+                player.Actor.SetInPortal(false);
+                player.Actor.GetComponentInChildren<ScentSystem>(true).ClearScentSystem();
 
                 // Shuffle Cooldowns
                 new List<Skill>(player.Actor.GetComponentsInChildren<Skill>()).ForEach(playerSkill =>
@@ -636,6 +639,7 @@ public class DungeonManager : Singleton<DungeonManager>
 
         // Group by portal and compute counts
         var groups = _playerManager.PlayerList
+            .Where(p => p.Actor && p.Actor.IsAlive)
             .GroupBy(p => p.SelectedPortal)
             .Select(g => new { Portal = g.Key, Count = g.Count() })
             .ToList();

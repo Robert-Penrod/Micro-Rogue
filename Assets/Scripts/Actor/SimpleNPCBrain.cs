@@ -90,8 +90,13 @@ public class SimpleNPCBrain : ActorBrain
         NoticeMag = -0.5f;
     }
 
+    // A player can temporarily take control without resetting awareness or dodge charge.
+    internal Func<bool> CanThink;
+
     private void Update()
     {
+        if (CanThink != null && !CanThink()) return;
+
         debugAiAttackMag = _actor?.SkillSystem?.GetAI_AttackChase() ?? 0.5f;
         debugPassiveDistMult = _actor?.SkillSystem?.GetAI_PassiveDistMult() ?? 1f;
         //PrototypeBrainUpdate(Time.deltaTime);
@@ -360,8 +365,8 @@ public class SimpleNPCBrain : ActorBrain
             // Avoidance Dodge
             if (_dodgeEvadeCharge >= 1f && avoidanceVector.magnitude >= 0.7f && _actor.MoveController.IsDodgeCooledDown)
             {
-                _dodgeEvadeCharge = 0f;
-                _actor.MoveController.Ctrl_Dodge(avoidanceVector.normalized);
+                if (_actor.MoveController.Ctrl_Dodge(avoidanceVector.normalized) || !_actor.MoveController.UsesBurrow)
+                    _dodgeEvadeCharge = 0f;
             }
 
             // Apply Evasion
@@ -373,8 +378,8 @@ public class SimpleNPCBrain : ActorBrain
         // Sprint Dodge
         if (_dodgeSprintCharge >= 1f && sprintMult > 1 && _actor.MoveController.IsDodgeCooledDown)
         {
-            _dodgeSprintCharge = 0f;
-            _actor.MoveController.Ctrl_Dodge(moveDir.normalized);
+            if (_actor.MoveController.Ctrl_Dodge(moveDir.normalized) || !_actor.MoveController.UsesBurrow)
+                _dodgeSprintCharge = 0f;
         }
 
 

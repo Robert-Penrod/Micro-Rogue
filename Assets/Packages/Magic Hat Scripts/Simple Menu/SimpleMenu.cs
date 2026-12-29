@@ -15,6 +15,21 @@ public class SimpleMenu : MonoBehaviour
     [SerializeField] protected SimpleMenu _prevMenu;
     float _lerpSpeed = 12f;
     public bool IsOpen { get; private set; }
+    bool _suspended;
+    int _resumeFrame = -1;
+
+    // Preserve menu state without firing close/open callbacks during pause.
+    public void SetSuspended(bool suspended)
+    {
+        if (_suspended == suspended || (suspended && !IsOpen)) return;
+        _suspended = suspended;
+        IsOpen = !suspended;
+        _canvasGroup.interactable = _canvasGroup.blocksRaycasts = IsOpen;
+        if (!suspended) _resumeFrame = Time.frameCount;
+    }
+
+    public bool HandleEscape { get; set; } = true;
+    public bool HandleRightClickAndGamepadBack { get; set; } = true;
     bool _wentBackThisFrame = false;
 
     CanvasGroup _canvasGroup;
@@ -68,6 +83,7 @@ public class SimpleMenu : MonoBehaviour
 
     protected virtual void Update()
     {
+        if (_suspended || _resumeFrame == Time.frameCount) return;
         _canvasGroup.alpha = _canvasGroup.alpha.Lerp(IsOpen ? 1f : 0f, _lerpSpeed * _deltaTime);
         //if (!IsOpen && _canvasGroup.alpha < 0.001f) this.gameObject.SetActive(false); 
 
@@ -80,8 +96,11 @@ public class SimpleMenu : MonoBehaviour
             }
 
             // Back
-            bool backInput = Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape);
-            if (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame) backInput = true; 
+            bool backInput = HandleEscape && PlayerManager.MenuDevice(Keyboard.current)?.escapeKey.wasPressedThisFrame == true ||
+                (HandleRightClickAndGamepadBack &&
+                    (PlayerManager.MenuDevice(Mouse.current)?.rightButton.wasPressedThisFrame == true ||
+                     PlayerManager.MenuDevice(Gamepad.current)?.buttonEast.wasPressedThisFrame == true));
+
             if (EventSystem.current.sendNavigationEvents && !_wentBackThisFrame && _prevMenu != null && backInput)
             {
                 _prevMenu._wentBackThisFrame = true;
@@ -127,7 +146,7 @@ public class SimpleMenu : MonoBehaviour
         this.SetOpen(false);
         foreach (var menu in FindObjectsByType<SimpleMenu>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) 
         {
-            menu.SetOpen(false);
+            if (!menu._suspended) menu.SetOpen(false);
         }
         otherMenu.SetOpen(true);
     }

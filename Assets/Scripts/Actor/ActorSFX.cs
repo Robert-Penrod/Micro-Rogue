@@ -45,7 +45,7 @@ public class ActorSFX : MonoBehaviour
             };
         }
 
-        _actor.OnDeath += () =>
+        _actor.OnDeath += _ =>
         {
             PlayAudio(0.75f, 0.75f);
         };
